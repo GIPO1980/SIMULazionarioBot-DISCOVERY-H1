@@ -1,0 +1,30 @@
+name: Character color proof masks
+on:
+  workflow_dispatch:
+  # Expensive experimental color-lab run paused; manual dispatch only.
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: python -m pip install --upgrade pillow numpy torch transformers
+      - name: Run safety tests
+        run: python -m unittest tests.test_character_color_lab -v
+      - name: Generate semantic masks and provisional proofs
+        run: python tools/character_color_lab.py
+      - name: Package review ZIP
+        run: |
+          cd build
+          zip -qr ../SIMULazionario_character_color_review.zip character-color-review
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SIMULazionario-character-color-review
+          path: SIMULazionario_character_color_review.zip
+          if-no-files-found: error
+          retention-days: 1

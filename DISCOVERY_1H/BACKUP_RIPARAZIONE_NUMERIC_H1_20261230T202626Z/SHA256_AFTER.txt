@@ -1,0 +1,2 @@
+5f61df59c839606b38d5ce7eef12675703d556e87d83b49eee29ee482e55db4f  /data/data/com.termux/files/home/DISCOVERY_1H/numeric_format_H1.py
+5f61df59c839606b38d5ce7eef12675703d556e87d83b49eee29ee482e55db4f  /data/data/com.termux/files/home/DISCOVERY_1H/numeric_format_m15.py

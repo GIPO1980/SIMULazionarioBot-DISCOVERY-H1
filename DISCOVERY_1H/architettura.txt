@@ -1,0 +1,217 @@
+SIMULazionario — Regola operativa obbligatoria per i codici consegnati
+Aggiornato: 2026-12-14
+
+TERMUX REMOTE AGENT v1.2.0
+- Il Termux Remote Agent v1.2.0 usa esclusivamente i branch:
+  - ops/termux-agent-requests
+  - ops/termux-agent-responses
+- Ogni codice/CAC consegnato per essere eseguito in Termux deve integrare questo protocollo per le richieste e le risposte remote, quando è previsto l'uso dell'agente.
+- Non usare né indicare branch alternativi per questo agente.
+- Non confondere Termux Remote Agent v1.2.0 con il vecchio bridge (incluso ops/frattab-monitor-bridge): sono sistemi distinti.
+- Non dichiarare il collegamento funzionante sulla sola base dell'esistenza dei branch o di un heartbeat storico. Verificare una richiesta e la relativa risposta aggiornata prima di attestare che l'agente è operativo.
+- Le richieste devono rispettare il protocollo effettivo dell'agente e usare operazioni pre-approvate; non attribuire all'agente capacità non verificate.
+- Se il collegamento non è verificabile, dichiararlo chiaramente e non fingere un'esecuzione remota.
+
+Questa regola va considerata in ogni futura consegna di codice/CAC destinata a Termux, senza chiedere all'utente di ricordarla nuovamente.
+
+## Verifica SDK 0.5.0 — risoluzione listing e quotazioni (2026-12-14)
+
+Verifiche runtime eseguite in Termux, in sola lettura, senza acquisizioni H1 né scritture MEGA.
+
+- SDK installato: `tradingview-sdk==0.5.0`.
+- API confermate:
+  - `TradingView(*, credentials=None, timeout=15.0, retries=2)`
+  - `get_bars(self, symbol, interval='1D', *, bars=300, start=None, end=None, adjustment='splits', session=None, timeout=5.0, deadline=None, strict=False)`
+  - `search_symbols(self, text, *, search_type='stocks', exchange='', country='US')`
+  - `close(self)`
+- `search_symbols()` restituisce oggetti `SymbolInfo` con campi osservati: `symbol`, `exchange`, `description`, `type`, `typespecs`, `currency`, `country`, `isin`, `cusip`, `prefix`.
+- AAPL: ricerca NASDAQ/US ha restituito match esatto `AAPL`, ISIN `US0378331005`, USD, tipo stock.
+- Alibaba HK: ricerca HKEX/HK ha restituito match esatto `9988`, ISIN `KYG017191142`, HKD, tipo stock. Deve restare autonomo e distinto da BABA NYSE (ISIN `US01609W1027`).
+- adidas: catalogo `ADS.DE`, ISIN `DE000A1EWWW0`, MIC XETR, EUR, candidato `XETR:ADS`. Ricerca SDK per ticker `ADS` e per ISIN, filtrata separatamente su XETR e GETTEX, ha restituito match esatti su entrambi:
+  - XETR / ADS / DE000A1EWWW0 / EUR / stock
+  - GETTEX / ADS / DE000A1EWWW0 / EUR / stock
+  Questo prova che un ISIN può corrispondere a più quotazioni. Non scegliere il primo risultato: identificare prima il titolo via ISIN, poi la quotazione via MIC/exchange, valuta e classe, quindi applicare la gerarchia del listino principale rispetto ai secondari/GEM. Per adidas, XETR è il listing principale preferito rispetto a GETTEX.
+- La ricerca testuale `ADS.DE` su XETR non ha identificato il titolo, mentre `ADS` e l'ISIN hanno prodotto il match esatto. Interrogare `search_symbols()` con ticker nativo e ISIN separatamente; non assumere che il ticker sorgente con suffisso sia il simbolo SDK.
+- Il CAC precedente ha respinto 214/214 listing perché ha richiesto campi `mic` e `symbol` già valorizzati. È un difetto di flusso: identità del listing, risoluzione del simbolo e verifica SDK sono fasi distinte. Un MIC presente con simbolo vuoto (es. ADS.DE) indica simbolo da risolvere, non identità necessariamente incompleta. Non inventare MIC/simboli né promuovere automaticamente candidati a verificati.
+- Per equities, validare ISIN, ticker nativo, exchange/MIC, currency e tipo strumento. Conservare tutti i match alternativi; selezionare il listing secondo gerarchia verificabile dei mercati. Per indici/commodities/futures, usare criteri di classe e mercato/provider appropriati; non imporre ISIN.
+- `get_bars()` firma verificata ma non ancora testata in questa sessione sui tre casi AAPL, ADS e 9988. Nessuna barra H1 è stata acquisita e nessuna scrittura MEGA è stata effettuata in queste verifiche.
+- Queste prove sono evidenza di ricerca/identità SDK, non certificazione di quote o disponibilità H1. Prima di dichiarare acquisito un listing occorrono test quote e barre H1, verifica intervallo/copertura/troncamento e integrità SHA-256 del file remoto.
+
+## VAM get_bars H1 — 2026-12-15
+
+Verifica runtime in sola lettura con tradingview-sdk==0.5.0, finestra 2026-12-10 UTC inclusivo fino al 2026-12-13 UTC esclusivo, intervallo "15", strict=False. Nessuna scrittura MEGA.
+
+Risultati:
+- NASDAQ:AAPL: BarSet, symbol risolto NASDAQ:AAPL, timezone America/New_York, 52 barre, raw.truncated=False, timestamp ordinati.
+- XETR:ADS: BarSet, symbol risolto XETR:ADS, timezone Europe/Berlin, 68 barre, raw.truncated=False, timestamp ordinati.
+- HKEX:9988: BarSet, symbol risolto HKEX:9988, timezone Asia/Hong_Kong, 44 barre, raw.truncated=False, timestamp ordinati.
+
+Struttura osservata:
+- get_bars restituisce BarSet iterabile; ogni elemento osservato è Bar.
+- Bar espone time (Unix timestamp), open, high, low, close, volume.
+- BarSet espone symbol, timezone e raw; raw contiene chart_session_rounds, bar_count, truncated, symbol_resolved.
+- Nei tre casi: primo/ultimo timestamp presenti, ordine non decrescente, troncamento falso.
+
+Conclusione limitata: get_bars H1 e la struttura BarSet/Bar sono verificati runtime su tre simboli e tre fusi orari. Questa prova breve NON certifica copertura storica completa 2026-08-16–2026-12-12, paginazione su intervalli lunghi, gestione dei buchi/duplicati o pipeline checkpoint/SHA/upload MEGA. Il CAC definitivo deve ancora testare tali aspetti prima di dichiarare acquisizioni complete.
+
+
+## MRC-MATH8 — Otto principi matematici per il calcolo e la dinamica
+
+Inserimento architetturale approvato il 2026-12-20.
+
+> Otto simboli racchiudono quasi tutto il calcolo.
+>
+> I quattro integrali sommano pezzi. Le strisce sotto sin x danno 2, gli anelli sotto un paraboloide danno π/2, le fette di una palla danno 4π/3 e un giro di dz/z dà 2πi.
+>
+> Gli altri quattro scompongono le cose. ∂/∂x di x² − y² è 2x, il gradiente di x² + 2y² è (2x, 4y), sin x / x tende a 1 e la derivata di sin x è cos x.
+
+### Gli otto riferimenti matematici
+
+1. **Integrale definito — accumulazione di area:**  
+   \(\int_0^\pi \sin x\,dx=2\).
+2. **Integrale radiale — accumulazione su anelli:**  
+   \(\int_0^1 2\pi r\cdot r^2\,dr=\pi/2\), volume sotto la superficie \(z=r^2\) sul disco unitario.
+3. **Integrazione per sezioni — volume della sfera unitaria:**  
+   \(\int_{-1}^{1}\pi(1-z^2)\,dz=4\pi/3\).
+4. **Integrale complesso di contorno — circolazione attorno all'origine:**  
+   \(\oint_{|z|=1}\frac{dz}{z}=2\pi i\), con orientamento antiorario e un giro.
+5. **Derivata parziale — variazione rispetto a una coordinata:**  
+   \(\partial_x(x^2-y^2)=2x\).
+6. **Gradiente — direzione e intensità della variazione:**  
+   \(\nabla(x^2+2y^2)=(2x,4y)\).
+7. **Limite — comportamento locale:**  
+   \(\lim_{x\to0}\frac{\sin x}{x}=1\).
+8. **Derivata — variazione istantanea:**  
+   \(\frac{d}{dx}\sin x=\cos x\).
+
+Gli otto esempi sono riferimenti concettuali, non formule da applicare letteralmente ai prezzi. Le identità geometriche e complesse mantengono le proprie ipotesi matematiche.
+
+### Collocazione nella pipeline MRC
+
+Ordine architetturale:
+
+1. **MEGA:** archivio persistente delle evidenze.
+2. **MSCYF:** dati finanziari validati e organizzati, con serie originali preservate.
+3. **MRC-MATH8:** livello matematico autonomo che calcola caratteristiche interpretabili di accumulazione, variazione, sensibilità, gradienti, limiti e transizioni.
+4. **TENSOR ENGINE:** costruzione dei tensori usando, quando appropriato, dati originali e caratteristiche MATH8 come canali distinti.
+5. **WAE:** apprendimento di rappresentazioni e strutture latenti; può essere valutato sia con sia senza caratteristiche MATH8.
+6. **MRC CORE:** integrazione, apprendimento, confronto e validazione dei risultati.
+
+### Moduli MRC-MATH8
+
+- **MATH8-I1 — Integrale definito:** accumulazioni temporali, rendimenti, volumi, flussi e pressioni.
+- **MATH8-I2 — Integrale radiale/pesato:** aggregazioni con pesi di distanza, intensità o tempo, con kernel e unità dichiarati.
+- **MATH8-I3 — Integrazione per sezioni:** aggregazione di distribuzioni, profili e stati di mercato.
+- **MATH8-I4 — Integrale complesso di contorno:** ricerca sperimentale su cicli, fase e percorsi complessi; non è un indicatore finanziario già validato.
+- **MATH8-D1 — Derivata parziale:** sensibilità di una variabile rispetto a un'altra.
+- **MATH8-D2 — Gradiente:** direzione e intensità delle variazioni congiunte.
+- **MATH8-L1 — Limite:** stabilità locale, soglie e comportamento vicino a condizioni critiche.
+- **MATH8-D3 — Derivata:** velocità e, tramite variazioni successive, accelerazione delle grandezze.
+
+### Interfacce e vincoli
+
+- MRC-MATH8 è indipendente dai motori Tensor e WAE: espone caratteristiche documentate, non impone loro una specifica implementazione interna.
+- I valori MATH8 originali e le rappresentazioni apprese da WAE restano distinguibili e tracciabili.
+- Nessuna modifica alle serie OHLCV originali; ogni trasformazione è derivata, versionata e riproducibile.
+- Finestre e operatori devono essere causali: nessun dato futuro, leakage o uso involontario di informazioni successive al timestamp.
+- Specificare unità, normalizzazione, discretizzazione, dominio, condizioni al contorno e gestione dei dati mancanti.
+- Evitare duplicazioni inconsapevoli tra caratteristiche MATH8 e canali già presenti nei tensori.
+- Valutare il contributo incrementale con confronti ablation (con/senza MATH8), test fuori campione, robustezza temporale e costi di transazione quando si valutano strategie.
+- Nessuna caratteristica è considerata predittiva per il solo fatto di derivare da un'identità matematica.
+- Il teorema fondamentale del calcolo costituisce un ponte tra operatori integrali e differenziali e potrà essere usato per controlli di coerenza tra accumulazioni e variazioni.
+
+Stato: **MRC-MATH8 approvato come livello architetturale**. La presente annotazione specifica il progetto; non attesta che il modulo sia già implementato o che abbia superato validazioni empiriche.
+
+## Modelli quantitativi avanzati — opzione architetturale
+
+**Stato: OPZIONE ARCHITETTURALE / NON ATTIVA.** Questa sezione registra una possibile estensione quantitativa di MRC. Non costituisce autorizzazione a installare dipendenze, acquisire nuovi dati, eseguire strategie, modificare la pipeline operativa o dichiarare validati i modelli. L'eventuale attivazione richiede una fase progettuale e una validazione separata.
+
+### Finalità e collocazione
+
+I dieci modelli sono strumenti complementari per stimare stato, incertezza, dinamica degli ordini e costi di esecuzione. Non sostituiscono MRC-MATH8, i tensori o WAE. Se approvati e implementati, operano come livello quantitativo separato sui dati validati, con output tracciabili e senza leakage:
+
+MEGA / dati verificati → feature e modelli quantitativi → eventuale costruzione dei tensori → WAE → MRC Core.
+
+L'Interaction Discovery Engine è una possibile componente di orchestrazione/analisi: studia dipendenze e interazioni tra modelli, senza assumere che la combinazione migliori automaticamente le previsioni.
+
+### Catalogo dei dieci modelli
+
+1. **Order Flow Imbalance (OFI)** — misura lo squilibrio tra pressione in acquisto e in vendita. La differenza ΔBidSize − ΔAskSize è una semplificazione: una definizione robusta deve considerare variazioni di prezzo e profondità, ordini aggiunti/cancellati ed esecuzioni ai diversi livelli del book. Richiede dati L2/event-level adeguati.
+2. **Processo di Hawkes** — modella il clustering temporale degli eventi. La forma esponenziale h(t)=αe^(−βt) è un kernel elementare; il processo completo include intensità di base e contributi degli eventi precedenti. Richiede timestamp e classificazione degli eventi.
+3. **Filtro di Kalman** — stima uno stato latente (ad esempio fair value o trend) combinando previsione e osservazione. Il guadagno è determinato dal modello e dalle covarianze del rumore, non è un coefficiente fisso universale.
+4. **GARCH(1,1)** — stima la volatilità condizionale a partire da shock e varianza passata. Parametri, distribuzione degli errori e adeguatezza del modello devono essere stimati e verificati.
+5. **Hidden Markov Model (HMM)** — stima regimi latenti e probabilità di transizione. Gli stati non hanno significato economico intrinseco: vanno interpretati, stabilizzati e verificati fuori campione; valutare HSMM se la durata dei regimi è rilevante.
+6. **Inferenza bayesiana** — aggiorna probabilità e incertezza alla luce dei dati. La stima (W+1)/(N+2) è il caso Beta-Binomiale con prior uniforme; verificare dipendenza tra segnali, scelta del prior e calibrazione.
+7. **Modello di Kyle** — stima la relazione tra flusso degli ordini e variazione di prezzo (impatto/illiquidità). La stima di λ richiede definizioni coerenti di Q e ΔP e dati di mercato adeguati.
+8. **Avellaneda–Stoikov** — framework per quotazione bid/ask e gestione dell'inventario in market making. Quote e skew dipendono da inventario, volatilità, avversione al rischio, orizzonte e intensità degli ordini; non è un semplice segnale direzionale.
+9. **Almgren–Chriss** — ottimizza il compromesso tra costo atteso e rischio di esecuzione nel tempo. Richiede stime realistiche di liquidità, impatto, volatilità e vincoli operativi.
+10. **Simulazione Monte Carlo** — valuta distribuzioni di esiti, probabilità di superare costi e rischio. Le simulazioni devono preservare, quando necessario, autocorrelazione, clustering della volatilità, regimi e code (ad esempio bootstrap a blocchi o modelli condizionati); non assumere indipendenza senza verifica.
+
+### Priorità proposta, subordinata all'approvazione
+
+- **Fase A — dati OHLCV:** Kalman, GARCH, HMM/HSMM, Bayes e Monte Carlo. Sono candidati iniziali, non automaticamente idonei: frequenza, qualità e profondità storica devono essere sufficienti.
+- **Fase B — microstruttura:** OFI, Hawkes e Kyle, soltanto quando siano disponibili dati di book, transazioni o eventi con granularità e copertura adeguate. Le barre OHLCV da sole non ricostruiscono il flusso degli ordini.
+- **Fase C — esecuzione:** Avellaneda–Stoikov e Almgren–Chriss, in ambiente di ricerca/simulazione separato; nessun collegamento a ordini reali senza autorizzazione e controlli dedicati.
+
+### Validazione e condizioni di utilizzo
+
+Ogni modello deve avere specifica, dati e provenienza, parametri, versione, intervallo temporale, output, limiti e log riproducibili. La valutazione deve usare split temporali (come schema iniziale 60% sviluppo / 20% validazione / 20% test intatto), walk-forward e, quando necessari, purging/embargo. Evitare leakage, selezione opportunistica, sovra-adattamento e contaminazione del test; correggere per test multipli quando si confrontano molte varianti.
+
+Confrontare con benchmark semplici e misurare stabilità, calibrazione probabilistica, robustezza per strumento/regime e risultati netti di costi, spread, slippage e impatto. Monte Carlo non sostituisce la verifica empirica. Un modello può essere mantenuto come descrittivo o sperimentale anche se non ha valore predittivo dimostrato.
+
+**Regola di astensione:** se dati, identità, copertura, calibrazione o validazione non soddisfano i criteri prefissati, il sistema restituisce “non determinabile / astensione”, non una previsione forzata. Nessun modello o combinazione è considerato predittivo o operativo prima di una validazione indipendente e documentata.
+
+**Vincolo di separazione:** questa opzione non modifica OHLCV originali, cataloghi, serie canoniche, MATH8, tensori o WAE; non autorizza acquisizioni L2, installazioni, backtest operativi o trading. Le sperimentazioni devono restare isolate e riproducibili.
+
+
+
+## Strumenti software quantitativi — opzione architetturale
+
+**Stato: OPZIONE ARCHITETTURALE / NON ATTIVA.** L'elenco registra strumenti da valutare per MSCYF e MRC. Non autorizza installazioni, servizi a pagamento, acquisizioni, deploy o modifiche alle basi operative.
+
+| Strumento | Ruolo previsto |
+|---|---|
+| DuckDB | Analisi e interrogazione massiva dei dati |
+| TA-Lib | Indicatori e trasformazioni delle serie |
+| VectorBT | Ricerca vettorializzata e strategie in ambiente di test |
+| QuantStats | Report, metriche e analisi delle performance |
+| skfolio | Costruzione e ottimizzazione di portafogli |
+| NautilusTrader | Simulazione event-driven, tick, quote e order book |
+| QuantConnect LEAN | Motore multi-asset per backtesting e simulazione delle esecuzioni |
+
+### Collocazione e criteri
+
+- Gli strumenti sono componenti specialistiche opzionali: non sostituiscono MEGA, MSCYF, le basi canoniche o i controlli di identità e qualità.
+- Consumano dati MSCYF normalizzati e verificati; output, trasformazioni e risultati devono essere separati dalle serie originali e tracciabili.
+- NautilusTrader e QuantConnect LEAN dovranno essere confrontati su dataset e regole equivalenti, includendo commissioni, spread, slippage, latenza e ipotesi di esecuzione. La scelta potrà essere complementare e non è predeterminata.
+- NautilusTrader può elaborare TradeTick, QuoteTick, eventi e dati di profondità/order book, ma non genera lo storico tick: occorrono fonti esterne adeguate, copertura verificata e diritti d'uso. Le barre M1 non equivalgono a dati tick o L2.
+- La compatibilità con Termux/Android, Python, Rust, risorse hardware, dipendenze, licenze e manutenzione deve essere verificata prima di qualsiasi installazione. Per motori complessi potrà essere preferibile un ambiente Linux/server isolato.
+- Ogni eventuale backtest deve essere riproducibile, fuori campione e corretto per costi e limiti dei dati. Nessun risultato simulato equivale a performance reali.
+
+## Pacchetto di skill operative MSCYF — opzione architetturale
+
+**Stato: PROPOSTA DI ADATTAMENTO / NON INSTALLATA.** Il pacchetto indipendente di cinque skill e il relativo installer non sono approvati per l'esecuzione diretta. Si propone di ricavarne competenze specialistiche, previa acquisizione e verifica dei file completi originali, licenze e dipendenze. I riepiloghi o le descrizioni non sostituiscono i contenuti integrali delle skill.
+
+### Nucleo operativo proposto
+
+1. **mscyf-codebase-tutor** — mappatura e comprensione del codice e dei flussi MSCYF. Deve seguire catalogo, identità, listing, acquisizione, validazione, database, audit e pubblicazione MEGA. Sola lettura per impostazione predefinita; cita file, righe, versione/commit e distingue fatti verificati da inferenze. Non crea branch, documenti o esperimenti senza autorizzazione.
+2. **mscyf-prompt-auditor** — verifica di prompt, istruzioni, script e agenti. Prevede casi normali, edge e ostili, baseline congelate, confronti A/B ripetibili, rubriche osservabili e registrazione di modello, parametri e versioni. Integra controlli deterministici (hash, conteggi, SQL, compilazione, test); le violazioni critiche producono hard-fail. Nessun accesso automatico alla produzione.
+3. **mscyf-ship-in-one-run** — gestione controllata del ciclo di sviluppo, test e rilascio di strumenti MSCYF. Richiede piano, decisioni documentate, ambiente isolato, test effettivi e revisione indipendente. Deploy, commit, scritture MEGA e modifiche alle basi operative avvengono soltanto nei limiti delle autorizzazioni esplicite; niente scadenze artificiali o deploy automatici.
+
+### Skill separate / sviluppi successivi
+
+- **weekend-saas:** da conservare come ausilio per eventuali prodotti commerciali indipendenti. Non appartiene al nucleo dati MSCYF e non riceve accesso automatico ai database. Pagamenti, email, pubblicazioni e uso commerciale dei dati richiedono approvazione e verifica preventiva di privacy, licenze e diritti di redistribuzione.
+- **personal-agent:** possibile evoluzione separata in **mscyf-agent-core**, per coordinamento, routing delle skill, memoria operativa, checkpoint e coda di approvazione. Non deve duplicare database, evidenze o release MEGA. Da progettare con privilegi minimi, sandbox, autenticazione, audit e compatibilità verificata con l'ambiente scelto.
+
+### Regole comuni e confini di sicurezza
+
+- Le skill sono competenze coordinate da un'unica architettura, non agenti indipendenti autorizzati a operare liberamente sul database.
+- MEGA resta l'archivio persistente delle basi, evidenze e release; MSCYF resta il riferimento operativo dei dati finanziari verificati.
+- Nessuna skill può cancellare, sovrascrivere, promuovere o alterare dati certificati senza autorizzazione esplicita. Le scritture autorizzate devono essere verificabili, con SHA-256 e read-back.
+- Non creare copie integrali, archivi paralleli o snapshot ridondanti; mantenere soltanto checkpoint, audit e manifest necessari.
+- Gli errori devono essere classificati, documentati e recuperabili. Le attività lunghe devono prevedere checkpoint, ripresa e condizioni di arresto.
+- Nessuna skill può dichiarare disponibile un collegamento a Termux, MEGA o GitHub senza averlo verificato tramite un connettore realmente autorizzato.
+- Prima dell'adozione valutare licenze, provenienza, dipendenze, compatibilità Python/Termux/Linux, consumo di RAM/CPU, manutenzione e superficie d'attacco.
+- L'installer originale non deve essere eseguito alla cieca: le istruzioni in conflitto vanno corrette, i backup devono essere dichiarati e localizzati, e i test devono concludersi prima di dichiarare completata un'installazione.
+
+**Priorità proposta:** adattare e verificare prima le tre skill del nucleo operativo; mantenere weekend-saas separata e rinviare personal-agent. Questa annotazione descrive una direzione architetturale e non attesta installazioni, modifiche al codice o validazioni già eseguite.

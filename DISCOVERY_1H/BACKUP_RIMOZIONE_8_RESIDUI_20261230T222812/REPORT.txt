@@ -1,0 +1,22 @@
+RIMOZIONE RESIDUI VIDEO DISCOVERY H1
+Data: 20261230T222812
+Root: /data/data/com.termux/files/home/DISCOVERY_1H
+
+RIMOSSI DALLA COPIA OPERATIVA:
+- assets/animation/tools/build_combo.py | SHA256 290a24c4a969b21b74cd367af435d7d23cd427a7359ec39e27e2c6b425e48582 | 4290 byte
+- DISCOVERY_1H/assets/animation/tools/build_combo.py | SHA256 290a24c4a969b21b74cd367af435d7d23cd427a7359ec39e27e2c6b425e48582 | 4290 byte
+- assets/animation/ANIMATION_ENGINE_HIERARCHY.md | SHA256 20a455f31a55f529abc573d146e0fa20dc8a2a626a1544abda88fcc1af42dad9 | 10509 byte
+- assets/animation/COMBO_PRODUCTION_BOARD.md | SHA256 117daf9ce8b6b8621dae8ccae1c3667795a31750ec437c7042623865fb6b1e21 | 8896 byte
+- assets/animation/EVOLUTION_TEMPLATE_WORKFLOW.md | SHA256 00dc27d10745f12604510ad1eaf6c54b2efb4fa82d28777fd4a2f1c0be6eb07f | 6776 byte
+- assets/animation/routines/2026-12-11_nightly_report.md | SHA256 9f716082ec122c81218390e60d2821df16a1f8281a8043bb352be26bbf191aa3 | 3142 byte
+- tests/test_combo_builder.py | SHA256 82879fa84e740d06eea73065bd6e7a259589045cdde2159ba2d9ebf56e790660 | 3002 byte
+- DISCOVERY_1H/tests/test_combo_builder.py | SHA256 82879fa84e740d06eea73065bd6e7a259589045cdde2159ba2d9ebf56e790660 | 3002 byte
+
+VERIFICHE:
+- Tutti i percorsi rimossi risultano assenti.
+- Hash dei moduli BUSINESS/RDX invariati.
+- Hash delle 12 pose Fernan invariati.
+- Sintassi dei moduli protetti valida.
+- Nessuna lista ticker o dato storico modificato.
+
+Copia di recupero: /data/data/com.termux/files/home/DISCOVERY_1H/BACKUP_RIMOZIONE_8_RESIDUI_20261230T222812/RECUPERO

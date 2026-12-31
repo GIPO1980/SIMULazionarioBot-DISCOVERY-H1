@@ -1,0 +1,2 @@
+/data/data/com.termux/files/home/DISCOVERY_1H/assets/animation/tools/build_combo.py:74:        "-c:v", "libx264", "-preset", "medium", "-crf", "20",
+/data/data/com.termux/files/home/DISCOVERY_1H/DISCOVERY_1H/assets/animation/tools/build_combo.py:74:        "-c:v", "libx264", "-preset", "medium", "-crf", "20",

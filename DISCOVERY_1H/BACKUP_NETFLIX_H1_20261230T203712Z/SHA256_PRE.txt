@@ -1,0 +1,3 @@
+a377d8ea7ead593f28db63d67d9ab2b953eae64fe044d19ff0d1a72974be816a  /data/data/com.termux/files/home/DISCOVERY_1H/rdx_m15_structure.py
+b515c7ce0a0eeafcbf98af11d07462cbd373f746243be5bdbfb2a444f9a349ed  /data/data/com.termux/files/home/DISCOVERY_1H/rdx_strategy_pro.py
+e70b714c05491ee51deef2dcc4e9dfe63bc02d98a2d8fbfe917b5eb5f24372dc  /data/data/com.termux/files/home/storage/shared/Download/SIMULAZIONARIO_RDX/NFLX_BARRE_H1_20261230T203502Z.csv

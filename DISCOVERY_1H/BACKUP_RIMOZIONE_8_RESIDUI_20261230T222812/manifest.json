@@ -1,0 +1,68 @@
+{
+  "timestamp": "20261230T222812",
+  "root": "/data/data/com.termux/files/home/DISCOVERY_1H",
+  "removed": [
+    {
+      "path": "assets/animation/tools/build_combo.py",
+      "sha256": "290a24c4a969b21b74cd367af435d7d23cd427a7359ec39e27e2c6b425e48582",
+      "bytes": 4290
+    },
+    {
+      "path": "DISCOVERY_1H/assets/animation/tools/build_combo.py",
+      "sha256": "290a24c4a969b21b74cd367af435d7d23cd427a7359ec39e27e2c6b425e48582",
+      "bytes": 4290
+    },
+    {
+      "path": "assets/animation/ANIMATION_ENGINE_HIERARCHY.md",
+      "sha256": "20a455f31a55f529abc573d146e0fa20dc8a2a626a1544abda88fcc1af42dad9",
+      "bytes": 10509
+    },
+    {
+      "path": "assets/animation/COMBO_PRODUCTION_BOARD.md",
+      "sha256": "117daf9ce8b6b8621dae8ccae1c3667795a31750ec437c7042623865fb6b1e21",
+      "bytes": 8896
+    },
+    {
+      "path": "assets/animation/EVOLUTION_TEMPLATE_WORKFLOW.md",
+      "sha256": "00dc27d10745f12604510ad1eaf6c54b2efb4fa82d28777fd4a2f1c0be6eb07f",
+      "bytes": 6776
+    },
+    {
+      "path": "assets/animation/routines/2026-12-11_nightly_report.md",
+      "sha256": "9f716082ec122c81218390e60d2821df16a1f8281a8043bb352be26bbf191aa3",
+      "bytes": 3142
+    },
+    {
+      "path": "tests/test_combo_builder.py",
+      "sha256": "82879fa84e740d06eea73065bd6e7a259589045cdde2159ba2d9ebf56e790660",
+      "bytes": 3002
+    },
+    {
+      "path": "DISCOVERY_1H/tests/test_combo_builder.py",
+      "sha256": "82879fa84e740d06eea73065bd6e7a259589045cdde2159ba2d9ebf56e790660",
+      "bytes": 3002
+    }
+  ],
+  "protected_sha256": {
+    "rdx_strategy_pro.py": "b515c7ce0a0eeafcbf98af11d07462cbd373f746243be5bdbfb2a444f9a349ed",
+    "business_structure_engine.py": "3b7652df0deaba538e97bd206f7b0a10564ec3d1fb8419d16ed88cb85fd5f083",
+    "business_fernand_oroscopo.py": "30af4f770a297ccff39d8dcc0925f891413bfc36ed3b0556735a641731a0f08d",
+    "business_pose_scoring.py": "8963e0ba7d77104c4c7edc90de6b275d782a6a23795eb3853cff487934c4dce8",
+    "rdx_H1_structure.py": "8e48bbfb229e026814a3ff6fd3804467bc9b9805dee6e3f7ff2c6cebea35629d",
+    "rdx_m15_structure.py": "a377d8ea7ead593f28db63d67d9ab2b953eae64fe044d19ff0d1a72974be816a"
+  },
+  "fernand_poses_sha256": {
+    "assets/characters/FERNAN_DALIO/ZODIAC_PREVIEW/FERNAN_POSE_01.png": "81c4210a2277c40f32f4ec0d6a57c7326119ea9ebeaec98bb7659e9b9d135c34",
+    "assets/characters/FERNAN_DALIO/ZODIAC_PREVIEW/FERNAN_POSE_02.png": "ec3dccff4a65643a66ab0560dfa514b34a37124378afa06c89f460df89ade96d",
+    "assets/characters/FERNAN_DALIO/ZODIAC_PREVIEW/FERNAN_POSE_03.png": "9605751651973202e1fa35b4c0485421e1e4816b42b5d78369e3515def874e89",
+    "assets/characters/FERNAN_DALIO/ZODIAC_PREVIEW/FERNAN_POSE_04.png": "af8a1978af97582a02bc4fea57c987724835457d20a002ee8ec05d6a45ee7fad",
+    "assets/characters/FERNAN_DALIO/ZODIAC_PREVIEW/FERNAN_POSE_05.png": "18efd7fb73e263ace16f6fb90f2474130d01f7b896c928d65abda5b1645668f1",
+    "assets/characters/FERNAN_DALIO/ZODIAC_PREVIEW/FERNAN_POSE_06.png": "df19a883054074c40413bc81a0658f3e800414f39230b74a053f3eeeb8840251",
+    "assets/characters/FERNAN_DALIO/ZODIAC_PREVIEW/FERNAN_POSE_07.png": "662aef1a41e05f3d71b9c5410345288c8b54cb3b033a7079765aa14a47a27348",
+    "assets/characters/FERNAN_DALIO/ZODIAC_PREVIEW/FERNAN_POSE_08.png": "1d62b36ad72159c8da22c97d241bcb1ef17e4e4d61944e4f69c557e20eaf4a51",
+    "assets/characters/FERNAN_DALIO/ZODIAC_PREVIEW/FERNAN_POSE_09.png": "c89c917be8710e495d90fde5f48c4ec605691287ed007bb36bc553a3402076a6",
+    "assets/characters/FERNAN_DALIO/ZODIAC_PREVIEW/FERNAN_POSE_10.png": "06400c9e995ca4bad5cc2acee06a971835b3cdbc4571f3e21be37bcd0b478b8d",
+    "assets/characters/FERNAN_DALIO/ZODIAC_PREVIEW/FERNAN_POSE_11.png": "09614f6bf7d1b331b23889f0187a25f47b3010a04ee61966af36437e91e325e4",
+    "assets/characters/FERNAN_DALIO/ZODIAC_PREVIEW/FERNAN_POSE_12.png": "20cf9d46f3f2793a9d6b4811e17e2ac8545ed47ee59dbbf06085e31d65dc3aac"
+  }
+}

@@ -1,0 +1,36 @@
+name: Fake-move scan every 30 minutes
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: simulazionario-main-writer
+  cancel-in-progress: false
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Scan intraday false breaks and append confirmed observations
+        run: |
+          python - <<'PY'
+          items=scan(60)
+          added=append_events(items)
+          print(f"Confirmed false-break observations={len(items)}; newly archived={added}")
+          PY
+      - name: Commit append-only fake ledger
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/fake_move_archive.jsonl
+          if ! git diff --cached --quiet; then
+            git commit -m "data: append confirmed fake-move observations"
+            git push
+          fi

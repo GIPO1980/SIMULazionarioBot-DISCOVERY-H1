@@ -1,0 +1,2 @@
+5f61df59c839606b38d5ce7eef12675703d556e87d83b49eee29ee482e55db4f  /data/data/com.termux/files/home/DISCOVERY_1H/numeric_format_m15.py
+ea97fe940e67fa3babcbb800c8cff735298837d0f39431e077c874b593b6cb5a  /data/data/com.termux/files/home/DISCOVERY_1H/rdx_strategy_pro.py

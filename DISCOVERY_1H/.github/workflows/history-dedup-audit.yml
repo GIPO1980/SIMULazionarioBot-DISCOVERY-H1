@@ -1,0 +1,23 @@
+name: Read-only equity history uniqueness audit
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Audit source ledger and create a non-destructive deduplicated candidate
+        run: python history_dedup_audit.py --candidate build/equity_price_history.dedup_candidate.jsonl
+      - name: Verify candidate uniqueness; conflicts and invalid rows must be resolved separately
+        run: python history_dedup_audit.py --history build/equity_price_history.dedup_candidate.jsonl --fail-on-duplicates

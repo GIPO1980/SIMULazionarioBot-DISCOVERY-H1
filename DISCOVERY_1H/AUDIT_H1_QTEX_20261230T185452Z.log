@@ -1,0 +1,225 @@
+==================================================
+ DISCOVERY_1H - AUDIT E COLLAUDO QTEX
+==================================================
+Data UTC: 20261230T185452Z
+Root: /data/data/com.termux/files/home/DISCOVERY_1H
+
+FASE 1 - PREFLIGHT
+3.14.11 (main, Dec 19 2026, 23:18:53) [Clang 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 9f872551d
+PANDAS 3.1.2
+YFINANCE 0.2.66
+PYTEST 8.3.5
+
+FASE 2 - LETTURA E VERIFICA FILE
+----- discovery_h1_data.py -----
+"""Acquisizione Yahoo Finance H1 indipendente da Discovery H1."""
+
+from __future__ import annotations
+
+from datetime import datetime, timedelta, timezone
+
+import pandas as pd
+import yfinance as yf
+
+H1_DAYS = 729
+H1_INTERVAL = "1h"
+H1_STEP = pd.Timedelta(hours=1)
+
+
+def _clock_utc(now=None):
+    clock = pd.Timestamp(now or datetime.now(timezone.utc))
+    if clock.tzinfo is None:
+        clock = clock.tz_localize("UTC")
+    else:
+        clock = clock.tz_convert("UTC")
+    return clock
+
+
+def fetch_h1(symbol: str, ticker_factory=None, now=None) -> pd.DataFrame:
+    """Scarica fino a 729 giorni di dati orari Yahoo e conserva barre chiuse."""
+
+    symbol = str(symbol or "").strip()
+
+    if not symbol or any(ch.isspace() for ch in symbol):
+        raise ValueError("Ticker Yahoo non valido")
+
+    clock = _clock_utc(now)
+    start = clock - pd.Timedelta(days=H1_DAYS)
+
+    factory = ticker_factory or yf.Ticker
+
+    raw = factory(symbol).history(
+        start=start.to_pydatetime(),
+        end=clock.to_pydatetime(),
+        interval=H1_INTERVAL,
+        auto_adjust=False,
+        actions=False,
+        raise_errors=True,
+    )
+
+    # Riutilizza la validazione OHLCV già collaudata nel modulo H1.
+    from discovery_H1_data import validate_frame
+
+    frame = validate_frame(raw, symbol)
+
+    # Limite temporale rigoroso: non accettare barre fuori dal periodo richiesto.
+    frame = frame.loc[
+        (frame.index >= start) & (frame.index < clock)
+    ].copy()
+
+    # Una barra H1 è chiusa soltanto dopo 60 minuti dal suo timestamp.
+    frame = frame.loc[
+        frame.index + H1_STEP <= clock
+    ].copy()
+
+    if frame.empty:
+        raise ValueError(
+            f"{symbol}: Yahoo non ha restituito barre H1 chiuse valide"
+        )
+
+    frame.attrs["timeframe"] = "H1"
+    frame.attrs["history_days_requested"] = H1_DAYS
+    frame.attrs["interval"] = H1_INTERVAL
+    frame.attrs["start_requested_utc"] = start.isoformat()
+    frame.attrs["end_requested_utc"] = clock.isoformat()
+    frame.attrs["closed_bars_only"] = True
+    frame.attrs["provider"] = "Yahoo Finance / yfinance"
+
+    frame.attrs["bars_returned"] = len(frame)
+
+    return frame
+SHA256:
+6264c424e8d56c33335b885812c9a92f788f048ed95ddbae52e340965e25683b  discovery_h1_data.py
+----- tests/test_discovery_h1_data.py -----
+from datetime import datetime, timezone
+
+import pandas as pd
+import pytest
+
+from discovery_h1_data import fetch_h1
+
+
+class FakeTicker:
+    def __init__(self, frame, calls):
+        self.frame = frame
+        self.calls = calls
+
+    def history(self, **kwargs):
+        self.calls.update(kwargs)
+        return self.frame.copy()
+
+
+def make_frame():
+    index = pd.DatetimeIndex([
+        "2026-12-30 16:00:00+00:00",
+        "2026-12-30 17:00:00+00:00",
+    ])
+
+    return pd.DataFrame({
+        "Open": [100.0, 101.0],
+        "High": [102.0, 103.0],
+        "Low": [99.0, 100.0],
+        "Close": [101.0, 102.0],
+        "Volume": [1000, 1200],
+    }, index=index)
+
+
+def test_h1_requests_729_days_and_one_hour():
+    calls = {}
+    frame = make_frame()
+
+    def factory(symbol):
+        assert symbol == "QTEX"
+        return FakeTicker(frame, calls)
+
+    now = datetime(2026, 12, 30, 17, 0, tzinfo=timezone.utc)
+
+    result = fetch_h1("QTEX", ticker_factory=factory, now=now)
+
+    assert calls["interval"] == "1h"
+    assert calls["auto_adjust"] is False
+    assert calls["actions"] is False
+    assert calls["raise_errors"] is True
+
+    start = pd.Timestamp(calls["start"])
+    end = pd.Timestamp(calls["end"])
+
+    assert (end - start).total_seconds() == 729 * 86400
+    assert result.attrs["timeframe"] == "H1"
+    assert result.attrs["history_days_requested"] == 729
+    assert result.attrs["closed_bars_only"] is True
+
+
+def test_h1_excludes_incomplete_bar():
+    calls = {}
+    frame = make_frame()
+
+    result = fetch_h1(
+        "QTEX",
+        ticker_factory=lambda symbol: FakeTicker(frame, calls),
+        now=datetime(2026, 12, 30, 17, 0, tzinfo=timezone.utc),
+    )
+
+    assert len(result) == 1
+    assert result.index[0] == pd.Timestamp("2026-12-30 16:00:00+00:00")
+
+
+def test_h1_rejects_empty_ticker():
+    with pytest.raises(ValueError):
+        fetch_h1("")
+
+
+def test_h1_rejects_empty_yahoo_response():
+    calls = {}
+    empty = pd.DataFrame()
+
+    with pytest.raises(ValueError):
+        fetch_h1(
+            "QTEX",
+            ticker_factory=lambda symbol: FakeTicker(empty, calls),
+            now=datetime(2026, 12, 30, 17, 0, tzinfo=timezone.utc),
+        )
+
+
+def test_h1_rejects_invalid_ohlcv():
+    calls = {}
+    invalid = make_frame()
+    invalid["High"] = 1.0
+
+    with pytest.raises(ValueError):
+        fetch_h1(
+            "QTEX",
+            ticker_factory=lambda symbol: FakeTicker(invalid, calls),
+            now=datetime(2026, 12, 30, 17, 0, tzinfo=timezone.utc),
+        )
+SHA256:
+1a523ec2344c7d8b54b7e805914f3bf8eafca6fc7fb3f61a4bb3a4ee20799c20  tests/test_discovery_h1_data.py
+
+FASE 3 - IMPORT E COMPILAZIONE
+IMPORT_H1_OK
+H1_INTERVAL: 1h
+FETCH_H1: True
+
+FASE 4 - TEST AUTOMATICI H1
+.....                                                                    [100%]
+5 passed in 1.67s
+
+FASE 5 - ACQUISIZIONE REALE QTEX
+Nessuna modifica ai file del progetto.
+/data/data/com.termux/files/usr/lib/python3.14/site-packages/yfinance/scrapers/history.py:204: Pandas4Warning: Timestamp.utcnow is deprecated and will be removed in a future version. Use Timestamp.now('UTC') instead.
+  dt_now = pd.Timestamp.utcnow()
+/data/data/com.termux/files/usr/lib/python3.14/site-packages/yfinance/utils.py:508: Pandas4Warning: The inplace keyword in DataFrame.sort_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  quotes.sort_index(inplace=True)
+Avvio fetch_h1('QTEX')...
+
+RISULTATO QTEX
+RIGHE: 1073
+COLONNE: ['open', 'high', 'low', 'close', 'volume']
+INDICE_TIPO: DatetimeIndex
+PRIMA_BARRA: 2026-05-20 13:30:00+00:00
+ULTIMA_BARRA: 2026-12-30 17:30:00+00:00
+DUPLICATI: 0
+TIMEZONE: UTC
+ATTRIBUTI: {"timeframe": "H1", "history_days_requested": 729, "interval": "1h", "start_requested_utc": "2024-12-31T18:55:04.830546+00:00", "end_requested_utc": "2026-12-30T18:55:04.830546+00:00", "closed_bars_only": true, "provider": "Yahoo Finance / yfinance", "bars_returned": 1073}
+COLONNE_MANCANTI:Close,High,Low,Open,Volume

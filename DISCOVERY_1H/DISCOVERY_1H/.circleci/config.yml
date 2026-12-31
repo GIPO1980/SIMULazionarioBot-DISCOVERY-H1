@@ -1,0 +1,31 @@
+version: 2.1
+
+jobs:
+  pr84-tests:
+    docker:
+      - image: cimg/python:3.12.8
+    resource_class: small
+    steps:
+      - checkout
+      - restore_cache:
+          keys:
+            - pr84-pip-v1-{{ checksum "requirements-ci.txt" }}
+      - run:
+          name: Install only PR84 test dependencies
+          command: python -m pip install --disable-pip-version-check -r requirements-ci.txt
+      - save_cache:
+          key: pr84-pip-v1-{{ checksum "requirements-ci.txt" }}
+          paths:
+            - ~/.cache/pip
+      - run:
+          name: Deterministic PR84 tests (no Yahoo market requests)
+          command: python -m pytest -q tests/test_crypto_shadow_monitor.py tests/test_crypto_shadow_discovery.py tests/test_monitor_gap_direction.py tests/test_telegram_discovery.py tests/test_instrument_presentation.py
+
+workflows:
+  pr84-validation:
+    jobs:
+      - pr84-tests:
+          filters:
+            branches:
+              only:
+                - feat/crypto-btc-shadow-monitor-pr84-20261221

@@ -1,0 +1,16 @@
+name: Animation routine tests
+
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install animation test dependencies
+        run: python -m pip install --upgrade pillow cairosvg imageio imageio-ffmpeg numpy requests
+      - name: Run animation, lipsync and Hedra adapter tests
+        run: python -m unittest tests.test_animation_camera tests.test_animation_mouth_engine tests.test_animation_lipsync_bridge tests.test_animation_colab_ltx tests.test_animation_colab_runtime tests.test_hedra_v3_adapter tests.test_newspaper_routine tests.test_newspaper_closeup tests.test_production_pipeline tests.test_dalio_combo_routing -v

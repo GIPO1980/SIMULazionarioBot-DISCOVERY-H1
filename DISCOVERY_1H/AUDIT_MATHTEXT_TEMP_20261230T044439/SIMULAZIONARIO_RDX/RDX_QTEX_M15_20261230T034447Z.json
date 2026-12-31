@@ -1,0 +1,1644 @@
+{
+  "symbol": "QTEX",
+  "label": "QTEX",
+  "provider": "Yahoo Finance via yfinance (dataframe Discovery già acquisito)",
+  "timeframe": "H1",
+  "bars_closed": 782,
+  "first_bar_utc": "2026-11-13T14:30:00+00:00",
+  "last_bar_open_utc": "2026-12-29T20:45:00+00:00",
+  "last_close": 0.7429999709129333,
+  "direction": "MIXED",
+  "bullish_pairs": 2,
+  "bearish_pairs": 2,
+  "pairs": {
+    "3/7": {
+      "fast": 0.7431090430184457,
+      "slow": 0.7405628626394547,
+      "vote": "BULLISH",
+      "cross": "NONE",
+      "quality": "WARMUP_COMPLETE_NOT_SIGNAL_CERTIFICATION"
+    },
+    "9/21": {
+      "fast": 0.739864402067482,
+      "slow": 0.7392188044889655,
+      "vote": "BULLISH",
+      "cross": "NONE",
+      "quality": "WARMUP_COMPLETE_NOT_SIGNAL_CERTIFICATION"
+    },
+    "50/100": {
+      "fast": 0.7427794010425458,
+      "slow": 0.7522299937628039,
+      "vote": "BEARISH",
+      "cross": "NONE",
+      "quality": "WARMUP_COMPLETE_NOT_SIGNAL_CERTIFICATION"
+    },
+    "150/200": {
+      "fast": 0.7614862825410164,
+      "slow": 0.7700347891732829,
+      "vote": "BEARISH",
+      "cross": "NONE",
+      "quality": "WARMUP_COMPLETE_NOT_SIGNAL_CERTIFICATION"
+    }
+  },
+  "ema": {
+    "3": {
+      "value": 0.7431090430184457,
+      "bars_available": 782,
+      "warmup_required_for_stability": 9,
+      "quality": "WARMUP_COMPLETE_NOT_SIGNAL_CERTIFICATION"
+    },
+    "7": {
+      "value": 0.7405628626394547,
+      "bars_available": 782,
+      "warmup_required_for_stability": 21,
+      "quality": "WARMUP_COMPLETE_NOT_SIGNAL_CERTIFICATION"
+    },
+    "9": {
+      "value": 0.739864402067482,
+      "bars_available": 782,
+      "warmup_required_for_stability": 27,
+      "quality": "WARMUP_COMPLETE_NOT_SIGNAL_CERTIFICATION"
+    },
+    "21": {
+      "value": 0.7392188044889655,
+      "bars_available": 782,
+      "warmup_required_for_stability": 63,
+      "quality": "WARMUP_COMPLETE_NOT_SIGNAL_CERTIFICATION"
+    },
+    "50": {
+      "value": 0.7427794010425458,
+      "bars_available": 782,
+      "warmup_required_for_stability": 150,
+      "quality": "WARMUP_COMPLETE_NOT_SIGNAL_CERTIFICATION"
+    },
+    "100": {
+      "value": 0.7522299937628039,
+      "bars_available": 782,
+      "warmup_required_for_stability": 300,
+      "quality": "WARMUP_COMPLETE_NOT_SIGNAL_CERTIFICATION"
+    },
+    "150": {
+      "value": 0.7614862825410164,
+      "bars_available": 782,
+      "warmup_required_for_stability": 450,
+      "quality": "WARMUP_COMPLETE_NOT_SIGNAL_CERTIFICATION"
+    },
+    "200": {
+      "value": 0.7700347891732829,
+      "bars_available": 782,
+      "warmup_required_for_stability": 600,
+      "quality": "WARMUP_COMPLETE_NOT_SIGNAL_CERTIFICATION"
+    }
+  },
+  "rsi14": 52.986258811691215,
+  "macd": -0.0003182503353409416,
+  "macd_signal": -0.0017404808495873468,
+  "atr14": 0.009220454445862766,
+  "volume_ratio_20": 2.194799144270516,
+  "fibonacci": {
+    "status": "CONFIRMED_SWING",
+    "direction": "BULLISH_IMPULSE",
+    "low": {
+      "price": 0.722000002861023,
+      "time": "2026-12-29T17:30:00+00:00"
+    },
+    "high": {
+      "price": 0.7458999752998352,
+      "time": "2026-12-29T19:00:00+00:00"
+    },
+    "swing_range": 0.023899972438812256,
+    "pivots": [
+      {
+        "index": 3,
+        "kind": "LOW",
+        "price": 1.1399999856948853,
+        "time": "2026-11-13T15:15:00+00:00"
+      },
+      {
+        "index": 10,
+        "kind": "HIGH",
+        "price": 1.2599999904632568,
+        "time": "2026-11-13T17:00:00+00:00"
+      },
+      {
+        "index": 18,
+        "kind": "LOW",
+        "price": 1.190000057220459,
+        "time": "2026-11-13T19:00:00+00:00"
+      },
+      {
+        "index": 26,
+        "kind": "HIGH",
+        "price": 1.350000023841858,
+        "time": "2026-11-16T14:30:00+00:00"
+      },
+      {
+        "index": 30,
+        "kind": "LOW",
+        "price": 1.1299999952316284,
+        "time": "2026-11-16T15:30:00+00:00"
+      },
+      {
+        "index": 33,
+        "kind": "HIGH",
+        "price": 1.2000000476837158,
+        "time": "2026-11-16T16:15:00+00:00"
+      },
+      {
+        "index": 42,
+        "kind": "LOW",
+        "price": 1.131500005722046,
+        "time": "2026-11-16T18:30:00+00:00"
+      },
+      {
+        "index": 48,
+        "kind": "HIGH",
+        "price": 1.1699999570846558,
+        "time": "2026-11-16T20:00:00+00:00"
+      },
+      {
+        "index": 57,
+        "kind": "LOW",
+        "price": 1.0499999523162842,
+        "time": "2026-11-17T15:45:00+00:00"
+      },
+      {
+        "index": 59,
+        "kind": "HIGH",
+        "price": 1.1200000047683716,
+        "time": "2026-11-17T16:15:00+00:00"
+      },
+      {
+        "index": 62,
+        "kind": "LOW",
+        "price": 1.0800000429153442,
+        "time": "2026-11-17T17:00:00+00:00"
+      },
+      {
+        "index": 78,
+        "kind": "HIGH",
+        "price": 1.1200000047683716,
+        "time": "2026-11-18T14:30:00+00:00"
+      },
+      {
+        "index": 79,
+        "kind": "LOW",
+        "price": 1.0399999618530273,
+        "time": "2026-11-18T14:45:00+00:00"
+      },
+      {
+        "index": 92,
+        "kind": "HIGH",
+        "price": 1.190000057220459,
+        "time": "2026-11-18T18:00:00+00:00"
+      },
+      {
+        "index": 126,
+        "kind": "LOW",
+        "price": 1.100000023841858,
+        "time": "2026-11-19T20:00:00+00:00"
+      },
+      {
+        "index": 129,
+        "kind": "HIGH",
+        "price": 1.1299999952316284,
+        "time": "2026-11-19T20:45:00+00:00"
+      },
+      {
+        "index": 138,
+        "kind": "LOW",
+        "price": 1.0099999904632568,
+        "time": "2026-11-20T16:30:00+00:00"
+      },
+      {
+        "index": 156,
+        "kind": "HIGH",
+        "price": 1.0950000286102295,
+        "time": "2026-11-23T14:30:00+00:00"
+      },
+      {
+        "index": 164,
+        "kind": "LOW",
+        "price": 0.9301000237464905,
+        "time": "2026-11-23T16:30:00+00:00"
+      },
+      {
+        "index": 171,
+        "kind": "HIGH",
+        "price": 0.9404000043869019,
+        "time": "2026-11-23T18:15:00+00:00"
+      },
+      {
+        "index": 173,
+        "kind": "LOW",
+        "price": 0.9010999798774719,
+        "time": "2026-11-23T18:45:00+00:00"
+      },
+      {
+        "index": 183,
+        "kind": "HIGH",
+        "price": 1.0149999856948853,
+        "time": "2026-11-24T14:45:00+00:00"
+      },
+      {
+        "index": 197,
+        "kind": "LOW",
+        "price": 0.8733000159263611,
+        "time": "2026-11-24T18:15:00+00:00"
+      },
+      {
+        "index": 234,
+        "kind": "HIGH",
+        "price": 0.948199987411499,
+        "time": "2026-11-27T14:30:00+00:00"
+      },
+      {
+        "index": 236,
+        "kind": "LOW",
+        "price": 0.8799999952316284,
+        "time": "2026-11-27T15:00:00+00:00"
+      },
+      {
+        "index": 242,
+        "kind": "HIGH",
+        "price": 0.9235000014305115,
+        "time": "2026-11-27T16:30:00+00:00"
+      },
+      {
+        "index": 248,
+        "kind": "LOW",
+        "price": 0.75,
+        "time": "2026-11-30T14:30:00+00:00"
+      },
+      {
+        "index": 249,
+        "kind": "HIGH",
+        "price": 0.9368000030517578,
+        "time": "2026-11-30T14:45:00+00:00"
+      },
+      {
+        "index": 255,
+        "kind": "LOW",
+        "price": 0.8474000096321106,
+        "time": "2026-11-30T16:15:00+00:00"
+      },
+      {
+        "index": 263,
+        "kind": "HIGH",
+        "price": 0.9150000214576721,
+        "time": "2026-11-30T18:15:00+00:00"
+      },
+      {
+        "index": 280,
+        "kind": "LOW",
+        "price": 0.7799999713897705,
+        "time": "2026-12-01T16:00:00+00:00"
+      },
+      {
+        "index": 287,
+        "kind": "HIGH",
+        "price": 0.8449000120162964,
+        "time": "2026-12-01T17:45:00+00:00"
+      },
+      {
+        "index": 301,
+        "kind": "LOW",
+        "price": 0.7616999745368958,
+        "time": "2026-12-02T14:45:00+00:00"
+      },
+      {
+        "index": 304,
+        "kind": "HIGH",
+        "price": 0.7937999963760376,
+        "time": "2026-12-02T15:30:00+00:00"
+      },
+      {
+        "index": 307,
+        "kind": "LOW",
+        "price": 0.7716000080108643,
+        "time": "2026-12-02T16:15:00+00:00"
+      },
+      {
+        "index": 322,
+        "kind": "HIGH",
+        "price": 0.8500000238418579,
+        "time": "2026-12-02T20:00:00+00:00"
+      },
+      {
+        "index": 324,
+        "kind": "LOW",
+        "price": 0.8209999799728394,
+        "time": "2026-12-02T20:30:00+00:00"
+      },
+      {
+        "index": 326,
+        "kind": "HIGH",
+        "price": 1.090000033378601,
+        "time": "2026-12-03T14:30:00+00:00"
+      },
+      {
+        "index": 343,
+        "kind": "LOW",
+        "price": 0.9101999998092651,
+        "time": "2026-12-03T18:45:00+00:00"
+      },
+      {
+        "index": 348,
+        "kind": "HIGH",
+        "price": 0.9793000221252441,
+        "time": "2026-12-03T20:00:00+00:00"
+      },
+      {
+        "index": 355,
+        "kind": "LOW",
+        "price": 0.8700000047683716,
+        "time": "2026-12-04T15:15:00+00:00"
+      },
+      {
+        "index": 361,
+        "kind": "HIGH",
+        "price": 0.9279999732971191,
+        "time": "2026-12-04T16:45:00+00:00"
+      },
+      {
+        "index": 369,
+        "kind": "LOW",
+        "price": 0.8966000080108643,
+        "time": "2026-12-04T18:45:00+00:00"
+      },
+      {
+        "index": 371,
+        "kind": "HIGH",
+        "price": 0.9158999919891357,
+        "time": "2026-12-04T19:15:00+00:00"
+      },
+      {
+        "index": 374,
+        "kind": "LOW",
+        "price": 0.8910999894142151,
+        "time": "2026-12-04T20:00:00+00:00"
+      },
+      {
+        "index": 377,
+        "kind": "HIGH",
+        "price": 0.9158999919891357,
+        "time": "2026-12-04T20:45:00+00:00"
+      },
+      {
+        "index": 378,
+        "kind": "LOW",
+        "price": 0.8399999737739563,
+        "time": "2026-12-07T14:30:00+00:00"
+      },
+      {
+        "index": 385,
+        "kind": "HIGH",
+        "price": 0.8662999868392944,
+        "time": "2026-12-07T16:15:00+00:00"
+      },
+      {
+        "index": 386,
+        "kind": "LOW",
+        "price": 0.835099995136261,
+        "time": "2026-12-07T16:30:00+00:00"
+      },
+      {
+        "index": 390,
+        "kind": "HIGH",
+        "price": 0.8499000072479248,
+        "time": "2026-12-07T17:30:00+00:00"
+      },
+      {
+        "index": 396,
+        "kind": "LOW",
+        "price": 0.8359000086784363,
+        "time": "2026-12-07T19:00:00+00:00"
+      },
+      {
+        "index": 403,
+        "kind": "HIGH",
+        "price": 0.8499000072479248,
+        "time": "2026-12-07T20:45:00+00:00"
+      },
+      {
+        "index": 406,
+        "kind": "LOW",
+        "price": 0.7775999903678894,
+        "time": "2026-12-08T15:00:00+00:00"
+      },
+      {
+        "index": 418,
+        "kind": "HIGH",
+        "price": 0.8100000023841858,
+        "time": "2026-12-08T18:00:00+00:00"
+      },
+      {
+        "index": 424,
+        "kind": "LOW",
+        "price": 0.7901999950408936,
+        "time": "2026-12-08T19:30:00+00:00"
+      },
+      {
+        "index": 433,
+        "kind": "HIGH",
+        "price": 0.8937000036239624,
+        "time": "2026-12-09T15:15:00+00:00"
+      },
+      {
+        "index": 439,
+        "kind": "LOW",
+        "price": 0.8300999999046326,
+        "time": "2026-12-09T16:45:00+00:00"
+      },
+      {
+        "index": 441,
+        "kind": "HIGH",
+        "price": 0.8743000030517578,
+        "time": "2026-12-09T17:15:00+00:00"
+      },
+      {
+        "index": 453,
+        "kind": "LOW",
+        "price": 0.8202999830245972,
+        "time": "2026-12-09T20:15:00+00:00"
+      },
+      {
+        "index": 455,
+        "kind": "HIGH",
+        "price": 0.8676000237464905,
+        "time": "2026-12-09T20:45:00+00:00"
+      },
+      {
+        "index": 481,
+        "kind": "LOW",
+        "price": 0.7728000283241272,
+        "time": "2026-12-10T20:45:00+00:00"
+      },
+      {
+        "index": 482,
+        "kind": "HIGH",
+        "price": 0.8392999768257141,
+        "time": "2026-12-11T14:30:00+00:00"
+      },
+      {
+        "index": 488,
+        "kind": "LOW",
+        "price": 0.8001000285148621,
+        "time": "2026-12-11T16:00:00+00:00"
+      },
+      {
+        "index": 490,
+        "kind": "HIGH",
+        "price": 0.8248999714851379,
+        "time": "2026-12-11T16:30:00+00:00"
+      },
+      {
+        "index": 507,
+        "kind": "LOW",
+        "price": 0.7768999934196472,
+        "time": "2026-12-11T20:45:00+00:00"
+      },
+      {
+        "index": 509,
+        "kind": "HIGH",
+        "price": 0.8450000286102295,
+        "time": "2026-12-14T14:45:00+00:00"
+      },
+      {
+        "index": 523,
+        "kind": "LOW",
+        "price": 0.8040000200271606,
+        "time": "2026-12-14T18:15:00+00:00"
+      },
+      {
+        "index": 527,
+        "kind": "HIGH",
+        "price": 0.8306999802589417,
+        "time": "2026-12-14T19:15:00+00:00"
+      },
+      {
+        "index": 530,
+        "kind": "LOW",
+        "price": 0.8112000226974487,
+        "time": "2026-12-14T20:00:00+00:00"
+      },
+      {
+        "index": 541,
+        "kind": "HIGH",
+        "price": 0.8464999794960022,
+        "time": "2026-12-15T16:15:00+00:00"
+      },
+      {
+        "index": 546,
+        "kind": "LOW",
+        "price": 0.8097000122070312,
+        "time": "2026-12-15T17:30:00+00:00"
+      },
+      {
+        "index": 552,
+        "kind": "HIGH",
+        "price": 0.8295999765396118,
+        "time": "2026-12-15T19:00:00+00:00"
+      },
+      {
+        "index": 557,
+        "kind": "LOW",
+        "price": 0.7900999784469604,
+        "time": "2026-12-15T20:15:00+00:00"
+      },
+      {
+        "index": 560,
+        "kind": "HIGH",
+        "price": 0.8274000287055969,
+        "time": "2026-12-16T14:30:00+00:00"
+      },
+      {
+        "index": 561,
+        "kind": "LOW",
+        "price": 0.7796000242233276,
+        "time": "2026-12-16T14:45:00+00:00"
+      },
+      {
+        "index": 570,
+        "kind": "HIGH",
+        "price": 0.8169000148773193,
+        "time": "2026-12-16T17:00:00+00:00"
+      },
+      {
+        "index": 576,
+        "kind": "LOW",
+        "price": 0.8058000206947327,
+        "time": "2026-12-16T18:30:00+00:00"
+      },
+      {
+        "index": 586,
+        "kind": "HIGH",
+        "price": 0.8399999737739563,
+        "time": "2026-12-17T14:30:00+00:00"
+      },
+      {
+        "index": 596,
+        "kind": "LOW",
+        "price": 0.7799999713897705,
+        "time": "2026-12-17T17:00:00+00:00"
+      },
+      {
+        "index": 606,
+        "kind": "HIGH",
+        "price": 0.8600000143051147,
+        "time": "2026-12-17T19:30:00+00:00"
+      },
+      {
+        "index": 613,
+        "kind": "LOW",
+        "price": 0.7958999872207642,
+        "time": "2026-12-18T14:45:00+00:00"
+      },
+      {
+        "index": 627,
+        "kind": "HIGH",
+        "price": 0.8299999833106995,
+        "time": "2026-12-18T18:15:00+00:00"
+      },
+      {
+        "index": 629,
+        "kind": "LOW",
+        "price": 0.7900000214576721,
+        "time": "2026-12-18T18:45:00+00:00"
+      },
+      {
+        "index": 637,
+        "kind": "HIGH",
+        "price": 0.8378999829292297,
+        "time": "2026-12-18T20:45:00+00:00"
+      },
+      {
+        "index": 656,
+        "kind": "LOW",
+        "price": 0.7670000195503235,
+        "time": "2026-12-21T19:00:00+00:00"
+      },
+      {
+        "index": 659,
+        "kind": "HIGH",
+        "price": 0.800000011920929,
+        "time": "2026-12-21T19:45:00+00:00"
+      },
+      {
+        "index": 664,
+        "kind": "LOW",
+        "price": 0.7651000022888184,
+        "time": "2026-12-22T14:30:00+00:00"
+      },
+      {
+        "index": 665,
+        "kind": "HIGH",
+        "price": 0.7986000180244446,
+        "time": "2026-12-22T14:45:00+00:00"
+      },
+      {
+        "index": 700,
+        "kind": "LOW",
+        "price": 0.7419999837875366,
+        "time": "2026-12-23T17:00:00+00:00"
+      },
+      {
+        "index": 703,
+        "kind": "HIGH",
+        "price": 0.7738000154495239,
+        "time": "2026-12-23T17:45:00+00:00"
+      },
+      {
+        "index": 706,
+        "kind": "LOW",
+        "price": 0.753000020980835,
+        "time": "2026-12-23T18:30:00+00:00"
+      },
+      {
+        "index": 717,
+        "kind": "HIGH",
+        "price": 0.7717000246047974,
+        "time": "2026-12-24T14:45:00+00:00"
+      },
+      {
+        "index": 732,
+        "kind": "LOW",
+        "price": 0.699999988079071,
+        "time": "2026-12-28T15:00:00+00:00"
+      },
+      {
+        "index": 742,
+        "kind": "HIGH",
+        "price": 0.7799999713897705,
+        "time": "2026-12-28T17:30:00+00:00"
+      },
+      {
+        "index": 745,
+        "kind": "LOW",
+        "price": 0.7419000267982483,
+        "time": "2026-12-28T18:15:00+00:00"
+      },
+      {
+        "index": 754,
+        "kind": "HIGH",
+        "price": 0.7669000029563904,
+        "time": "2026-12-28T20:30:00+00:00"
+      },
+      {
+        "index": 755,
+        "kind": "LOW",
+        "price": 0.734000027179718,
+        "time": "2026-12-28T20:45:00+00:00"
+      },
+      {
+        "index": 760,
+        "kind": "HIGH",
+        "price": 0.760200023651123,
+        "time": "2026-12-29T15:30:00+00:00"
+      },
+      {
+        "index": 768,
+        "kind": "LOW",
+        "price": 0.722000002861023,
+        "time": "2026-12-29T17:30:00+00:00"
+      },
+      {
+        "index": 774,
+        "kind": "HIGH",
+        "price": 0.7458999752998352,
+        "time": "2026-12-29T19:00:00+00:00"
+      }
+    ],
+    "levels": [
+      {
+        "ratio": 1.0,
+        "label": "100%",
+        "price": 0.722000002861023,
+        "kind": "RETRACEMENT",
+        "standard": true
+      },
+      {
+        "ratio": 0.9,
+        "label": "90%",
+        "price": 0.7243900001049042,
+        "kind": "RETRACEMENT",
+        "standard": false
+      },
+      {
+        "ratio": 0.8,
+        "label": "80%",
+        "price": 0.7267799973487854,
+        "kind": "RETRACEMENT",
+        "standard": false
+      },
+      {
+        "ratio": 0.786,
+        "label": "78,6%",
+        "price": 0.7271145969629288,
+        "kind": "RETRACEMENT",
+        "standard": true
+      },
+      {
+        "ratio": 0.7,
+        "label": "70%",
+        "price": 0.7291699945926666,
+        "kind": "RETRACEMENT",
+        "standard": false
+      },
+      {
+        "ratio": 0.618,
+        "label": "61,8%",
+        "price": 0.7311297923326492,
+        "kind": "RETRACEMENT",
+        "standard": true
+      },
+      {
+        "ratio": 0.6,
+        "label": "60%",
+        "price": 0.7315599918365479,
+        "kind": "RETRACEMENT",
+        "standard": false
+      },
+      {
+        "ratio": 0.5,
+        "label": "50%",
+        "price": 0.7339499890804291,
+        "kind": "RETRACEMENT",
+        "standard": true
+      },
+      {
+        "ratio": 0.4,
+        "label": "40%",
+        "price": 0.7363399863243103,
+        "kind": "RETRACEMENT",
+        "standard": false
+      },
+      {
+        "ratio": 0.382,
+        "label": "38,2%",
+        "price": 0.736770185828209,
+        "kind": "RETRACEMENT",
+        "standard": true
+      },
+      {
+        "ratio": 0.3,
+        "label": "30%",
+        "price": 0.7387299835681915,
+        "kind": "RETRACEMENT",
+        "standard": false
+      },
+      {
+        "ratio": 0.236,
+        "label": "23,6%",
+        "price": 0.7402595818042755,
+        "kind": "RETRACEMENT",
+        "standard": true
+      },
+      {
+        "ratio": 0.2,
+        "label": "20%",
+        "price": 0.7411199808120728,
+        "kind": "RETRACEMENT",
+        "standard": false
+      },
+      {
+        "ratio": 0.1,
+        "label": "10%",
+        "price": 0.743509978055954,
+        "kind": "RETRACEMENT",
+        "standard": false
+      },
+      {
+        "ratio": 0.0,
+        "label": "0%",
+        "price": 0.7458999752998352,
+        "kind": "RETRACEMENT",
+        "standard": true
+      },
+      {
+        "ratio": 1.272,
+        "label": "127,2%",
+        "price": 0.7524007678031921,
+        "kind": "EXTENSION",
+        "standard": true
+      },
+      {
+        "ratio": 1.618,
+        "label": "161,8%",
+        "price": 0.7606701582670212,
+        "kind": "EXTENSION",
+        "standard": true
+      }
+    ]
+  },
+  "current_zone": {
+    "zone": "prossimità Fibonacci 10%",
+    "market_state": "CONGESTION",
+    "range_low": 0.7099999785423279,
+    "range_high": 0.7799999713897705,
+    "range_position_pct": 47.14285106074991,
+    "nearest_fibonacci": {
+      "label": "10%",
+      "price": 0.743509978055954,
+      "distance": 0.0005100071430206299
+    },
+    "comment": "Incrocio in prossimità Fibonacci 10%; posizione 47,143% del range delle 48 barre precedenti. Livello vicino: 10% a 0,743."
+  },
+  "crossover_history": [
+    {
+      "time_utc": "2026-12-22T17:30:00+00:00",
+      "pair": "3/7",
+      "direction": "CROSS_UP",
+      "price": 0.7797999978065491,
+      "zone": "prossimità Fibonacci 60%",
+      "comment": "Incrocio in prossimità Fibonacci 60%; posizione 20,192% del range delle 48 barre precedenti. Livello vicino: 60% a 0,778.",
+      "range_low": 0.7651000022888184,
+      "range_high": 0.8378999829292297,
+      "nearest_fibonacci": {
+        "label": "60%",
+        "price": 0.7785000085830689,
+        "distance": 0.0012999892234801802
+      }
+    },
+    {
+      "time_utc": "2026-12-22T19:00:00+00:00",
+      "pair": "3/7",
+      "direction": "CROSS_DOWN",
+      "price": 0.7778000235557556,
+      "zone": "prossimità Fibonacci 61,8%",
+      "comment": "Incrocio in prossimità Fibonacci 61,8%; posizione 17,445% del range delle 48 barre precedenti. Livello vicino: 61,8% a 0,778.",
+      "range_low": 0.7651000022888184,
+      "range_high": 0.8378999829292297,
+      "nearest_fibonacci": {
+        "label": "61,8%",
+        "price": 0.7778970082998276,
+        "distance": 9.698474407193736e-05
+      }
+    },
+    {
+      "time_utc": "2026-12-22T19:30:00+00:00",
+      "pair": "3/7",
+      "direction": "CROSS_UP",
+      "price": 0.7870000004768372,
+      "zone": "prossimità Fibonacci 38,2%",
+      "comment": "Incrocio in prossimità Fibonacci 38,2%; posizione 30,082% del range delle 48 barre precedenti. Livello vicino: 38,2% a 0,786.",
+      "range_low": 0.7651000022888184,
+      "range_high": 0.8378999829292297,
+      "nearest_fibonacci": {
+        "label": "38,2%",
+        "price": 0.7858030120134354,
+        "distance": 0.0011969884634017713
+      }
+    },
+    {
+      "time_utc": "2026-12-22T19:45:00+00:00",
+      "pair": "3/7",
+      "direction": "CROSS_DOWN",
+      "price": 0.7789000272750854,
+      "zone": "prossimità Fibonacci 60%",
+      "comment": "Incrocio in prossimità Fibonacci 60%; posizione 24,21% del range delle 48 barre precedenti. Livello vicino: 60% a 0,778.",
+      "range_low": 0.7651000022888184,
+      "range_high": 0.8220999836921692,
+      "nearest_fibonacci": {
+        "label": "60%",
+        "price": 0.7785000085830689,
+        "distance": 0.00040001869201655715
+      }
+    },
+    {
+      "time_utc": "2026-12-23T17:30:00+00:00",
+      "pair": "3/7",
+      "direction": "CROSS_UP",
+      "price": 0.7563999891281128,
+      "zone": "area di congestione / compressione",
+      "comment": "Incrocio in area di congestione / compressione; posizione 24,827% del range delle 48 barre precedenti.",
+      "range_low": 0.7419999837875366,
+      "range_high": 0.800000011920929,
+      "nearest_fibonacci": null
+    },
+    {
+      "time_utc": "2026-12-23T18:30:00+00:00",
+      "pair": "3/7",
+      "direction": "CROSS_DOWN",
+      "price": 0.7530999779701233,
+      "zone": "prossimità Fibonacci 61,8%",
+      "comment": "Incrocio in prossimità Fibonacci 61,8%; posizione 19,138% del range delle 48 barre precedenti. Livello vicino: 61,8% a 0,754.",
+      "range_low": 0.7419999837875366,
+      "range_high": 0.800000011920929,
+      "nearest_fibonacci": {
+        "label": "61,8%",
+        "price": 0.7541475958824158,
+        "distance": 0.0010476179122924645
+      }
+    },
+    {
+      "time_utc": "2026-12-23T19:00:00+00:00",
+      "pair": "3/7",
+      "direction": "CROSS_UP",
+      "price": 0.7662000060081482,
+      "zone": "prossimità Fibonacci 23,6%",
+      "comment": "Incrocio in prossimità Fibonacci 23,6%; posizione 42,756% del range delle 48 barre precedenti. Livello vicino: 23,6% a 0,766.",
+      "range_low": 0.7419999837875366,
+      "range_high": 0.7986000180244446,
+      "nearest_fibonacci": {
+        "label": "23,6%",
+        "price": 0.7662952079772949,
+        "distance": 9.520196914669654e-05
+      }
+    },
+    {
+      "time_utc": "2026-12-23T19:30:00+00:00",
+      "pair": "3/7",
+      "direction": "CROSS_DOWN",
+      "price": 0.7601000070571899,
+      "zone": "prossimità Fibonacci 38,2%",
+      "comment": "Incrocio in prossimità Fibonacci 38,2%; posizione 31,979% del range delle 48 barre precedenti. Livello vicino: 38,2% a 0,761.",
+      "range_low": 0.7419999837875366,
+      "range_high": 0.7986000180244446,
+      "nearest_fibonacci": {
+        "label": "38,2%",
+        "price": 0.7609456188678742,
+        "distance": 0.0008456118106842103
+      }
+    },
+    {
+      "time_utc": "2026-12-23T19:45:00+00:00",
+      "pair": "3/7",
+      "direction": "CROSS_UP",
+      "price": 0.7688999772071838,
+      "zone": "prossimità Fibonacci 78,6%",
+      "comment": "Incrocio in prossimità Fibonacci 78,6%; posizione 47,526% del range delle 48 barre precedenti. Livello vicino: 78,6% a 0,769.",
+      "range_low": 0.7419999837875366,
+      "range_high": 0.7986000180244446,
+      "nearest_fibonacci": {
+        "label": "78,6%",
+        "price": 0.7693488166332245,
+        "distance": 0.0004488394260406814
+      }
+    },
+    {
+      "time_utc": "2026-12-23T20:00:00+00:00",
+      "pair": "3/7",
+      "direction": "CROSS_DOWN",
+      "price": 0.7573999762535095,
+      "zone": "prossimità Fibonacci 20%",
+      "comment": "Incrocio in prossimità Fibonacci 20%; posizione 27,208% del range delle 48 barre precedenti. Livello vicino: 20% a 0,757.",
+      "range_low": 0.7419999837875366,
+      "range_high": 0.7986000180244446,
+      "nearest_fibonacci": {
+        "label": "20%",
+        "price": 0.7571600198745727,
+        "distance": 0.000239956378936812
+      }
+    },
+    {
+      "time_utc": "2026-12-24T14:45:00+00:00",
+      "pair": "3/7",
+      "direction": "CROSS_UP",
+      "price": 0.7692999839782715,
+      "zone": "prossimità Fibonacci 78,6%",
+      "comment": "Incrocio in prossimità Fibonacci 78,6%; posizione 56,639% del range delle 48 barre precedenti. Livello vicino: 78,6% a 0,769.",
+      "range_low": 0.7419999837875366,
+      "range_high": 0.7901999950408936,
+      "nearest_fibonacci": {
+        "label": "78,6%",
+        "price": 0.7693488166332245,
+        "distance": 4.8832654953034904e-05
+      }
+    },
+    {
+      "time_utc": "2026-12-24T15:15:00+00:00",
+      "pair": "3/7",
+      "direction": "CROSS_DOWN",
+      "price": 0.7544999718666077,
+      "zone": "prossimità Fibonacci 10%",
+      "comment": "Incrocio in prossimità Fibonacci 10%; posizione 25,933% del range delle 48 barre precedenti. Livello vicino: 10% a 0,755.",
+      "range_low": 0.7419999837875366,
+      "range_high": 0.7901999950408936,
+      "nearest_fibonacci": {
+        "label": "10%",
+        "price": 0.7550800204277038,
+        "distance": 0.0005800485610961692
+      }
+    },
+    {
+      "time_utc": "2026-12-24T15:45:00+00:00",
+      "pair": "3/7",
+      "direction": "CROSS_UP",
+      "price": 0.7664499878883362,
+      "zone": "prossimità Fibonacci 30%",
+      "comment": "Incrocio in prossimità Fibonacci 30%; posizione 58,91% del range delle 48 barre precedenti. Livello vicino: 30% a 0,766.",
+      "range_low": 0.7324000000953674,
+      "range_high": 0.7901999950408936,
+      "nearest_fibonacci": {
+        "label": "30%",
+        "price": 0.7660900235176087,
+        "distance": 0.00035996437072749465
+      }
+    },
+    {
+      "time_utc": "2026-12-24T16:15:00+00:00",
+      "pair": "9/21",
+      "direction": "CROSS_UP",
+      "price": 0.7685999870300293,
+      "zone": "prossimità Fibonacci 90%",
+      "comment": "Incrocio in prossimità Fibonacci 90%; posizione 62,63% del range delle 48 barre precedenti. Livello vicino: 90% a 0,768.",
+      "range_low": 0.7324000000953674,
+      "range_high": 0.7901999950408936,
+      "nearest_fibonacci": {
+        "label": "90%",
+        "price": 0.7677700221538544,
+        "distance": 0.0008299648761749268
+      }
+    },
+    {
+      "time_utc": "2026-12-24T16:30:00+00:00",
+      "pair": "3/7",
+      "direction": "CROSS_DOWN",
+      "price": 0.7563999891281128,
+      "zone": "prossimità Fibonacci 61,8%",
+      "comment": "Incrocio in prossimità Fibonacci 61,8%; posizione 41,522% del range delle 48 barre precedenti. Livello vicino: 61,8% a 0,756.",
+      "range_low": 0.7324000000953674,
+      "range_high": 0.7901999950408936,
+      "nearest_fibonacci": {
+        "label": "61,8%",
+        "price": 0.7566874152421952,
+        "distance": 0.0002874261140823897
+      }
+    },
+    {
+      "time_utc": "2026-12-24T16:45:00+00:00",
+      "pair": "9/21",
+      "direction": "CROSS_DOWN",
+      "price": 0.7578999996185303,
+      "zone": "prossimità Fibonacci 61,8%",
+      "comment": "Incrocio in prossimità Fibonacci 61,8%; posizione 44,117% del range delle 48 barre precedenti. Livello vicino: 61,8% a 0,756.",
+      "range_low": 0.7324000000953674,
+      "range_high": 0.7901999950408936,
+      "nearest_fibonacci": {
+        "label": "61,8%",
+        "price": 0.7566874152421952,
+        "distance": 0.0012125843763350908
+      }
+    },
+    {
+      "time_utc": "2026-12-24T17:30:00+00:00",
+      "pair": "3/7",
+      "direction": "CROSS_UP",
+      "price": 0.7638999819755554,
+      "zone": "prossimità Fibonacci 80%",
+      "comment": "Incrocio in prossimità Fibonacci 80%; posizione 56,859% del range delle 48 barre precedenti. Livello vicino: 80% a 0,764.",
+      "range_low": 0.7324000000953674,
+      "range_high": 0.7878000140190125,
+      "nearest_fibonacci": {
+        "label": "80%",
+        "price": 0.7638400197029114,
+        "distance": 5.996227264404297e-05
+      }
+    },
+    {
+      "time_utc": "2026-12-24T17:30:00+00:00",
+      "pair": "9/21",
+      "direction": "CROSS_UP",
+      "price": 0.7638999819755554,
+      "zone": "prossimità Fibonacci 80%",
+      "comment": "Incrocio in prossimità Fibonacci 80%; posizione 56,859% del range delle 48 barre precedenti. Livello vicino: 80% a 0,764.",
+      "range_low": 0.7324000000953674,
+      "range_high": 0.7878000140190125,
+      "nearest_fibonacci": {
+        "label": "80%",
+        "price": 0.7638400197029114,
+        "distance": 5.996227264404297e-05
+      }
+    },
+    {
+      "time_utc": "2026-12-24T17:45:00+00:00",
+      "pair": "3/7",
+      "direction": "CROSS_DOWN",
+      "price": 0.7534000277519226,
+      "zone": "prossimità Fibonacci 50%",
+      "comment": "Incrocio in prossimità Fibonacci 50%; posizione 38,182% del range delle 48 barre precedenti. Livello vicino: 50% a 0,752.",
+      "range_low": 0.7324000000953674,
+      "range_high": 0.7874000072479248,
+      "nearest_fibonacci": {
+        "label": "50%",
+        "price": 0.7520500123500824,
+        "distance": 0.00135001540184021
+      }
+    },
+    {
+      "time_utc": "2026-12-24T17:45:00+00:00",
+      "pair": "9/21",
+      "direction": "CROSS_DOWN",
+      "price": 0.7534000277519226,
+      "zone": "prossimità Fibonacci 50%",
+      "comment": "Incrocio in prossimità Fibonacci 50%; posizione 38,182% del range delle 48 barre precedenti. Livello vicino: 50% a 0,752.",
+      "range_low": 0.7324000000953674,
+      "range_high": 0.7874000072479248,
+      "nearest_fibonacci": {
+        "label": "50%",
+        "price": 0.7520500123500824,
+        "distance": 0.00135001540184021
+      }
+    },
+    {
+      "time_utc": "2026-12-28T16:30:00+00:00",
+      "pair": "3/7",
+      "direction": "CROSS_UP",
+      "price": 0.7311000227928162,
+      "zone": "prossimità Fibonacci 40%",
+      "comment": "Incrocio in prossimità Fibonacci 40%; posizione 39,367% del range delle 48 barre precedenti. Livello vicino: 40% a 0,728.",
+      "range_low": 0.699999988079071,
+      "range_high": 0.7789999842643738,
+      "nearest_fibonacci": {
+        "label": "40%",
+        "price": 0.7286800026893616,
+        "distance": 0.0024200201034545454
+      }
+    },
+    {
+      "time_utc": "2026-12-28T17:30:00+00:00",
+      "pair": "9/21",
+      "direction": "CROSS_UP",
+      "price": 0.7730000019073486,
+      "zone": "prossimità Fibonacci 100%",
+      "comment": "Incrocio in prossimità Fibonacci 100%; posizione 98,916% del range delle 48 barre precedenti. Livello vicino: 100% a 0,772.",
+      "range_low": 0.699999988079071,
+      "range_high": 0.7738000154495239,
+      "nearest_fibonacci": {
+        "label": "100%",
+        "price": 0.7717000246047974,
+        "distance": 0.0012999773025512695
+      }
+    },
+    {
+      "time_utc": "2026-12-28T18:45:00+00:00",
+      "pair": "3/7",
+      "direction": "CROSS_DOWN",
+      "price": 0.7458000183105469,
+      "zone": "prossimità Fibonacci 40%",
+      "comment": "Incrocio in prossimità Fibonacci 40%; posizione 57,25% del range delle 48 barre precedenti. Livello vicino: 40% a 0,748.",
+      "range_low": 0.699999988079071,
+      "range_high": 0.7799999713897705,
+      "nearest_fibonacci": {
+        "label": "40%",
+        "price": 0.7479999780654907,
+        "distance": 0.0021999597549438032
+      }
+    },
+    {
+      "time_utc": "2026-12-28T19:15:00+00:00",
+      "pair": "3/7",
+      "direction": "CROSS_UP",
+      "price": 0.7526000142097473,
+      "zone": "prossimità Fibonacci 30%",
+      "comment": "Incrocio in prossimità Fibonacci 30%; posizione 65,75% del range delle 48 barre precedenti. Livello vicino: 30% a 0,753.",
+      "range_low": 0.699999988079071,
+      "range_high": 0.7799999713897705,
+      "nearest_fibonacci": {
+        "label": "30%",
+        "price": 0.753330010175705,
+        "distance": 0.000729995965957686
+      }
+    },
+    {
+      "time_utc": "2026-12-28T20:30:00+00:00",
+      "pair": "3/7",
+      "direction": "CROSS_DOWN",
+      "price": 0.7444999814033508,
+      "zone": "prossimità Fibonacci 10%",
+      "comment": "Incrocio in prossimità Fibonacci 10%; posizione 55,625% del range delle 48 barre precedenti. Livello vicino: 10% a 0,746.",
+      "range_low": 0.699999988079071,
+      "range_high": 0.7799999713897705,
+      "nearest_fibonacci": {
+        "label": "10%",
+        "price": 0.7457100212574005,
+        "distance": 0.0012100398540496604
+      }
+    },
+    {
+      "time_utc": "2026-12-29T15:00:00+00:00",
+      "pair": "9/21",
+      "direction": "CROSS_DOWN",
+      "price": 0.7429999709129333,
+      "zone": "prossimità Fibonacci 30%",
+      "comment": "Incrocio in prossimità Fibonacci 30%; posizione 53,75% del range delle 48 barre precedenti. Livello vicino: 30% a 0,744.",
+      "range_low": 0.699999988079071,
+      "range_high": 0.7799999713897705,
+      "nearest_fibonacci": {
+        "label": "30%",
+        "price": 0.7438700199127197,
+        "distance": 0.000870048999786377
+      }
+    },
+    {
+      "time_utc": "2026-12-29T18:15:00+00:00",
+      "pair": "3/7",
+      "direction": "CROSS_UP",
+      "price": 0.7359009981155396,
+      "zone": "prossimità Fibonacci 38,2%",
+      "comment": "Incrocio in prossimità Fibonacci 38,2%; posizione 44,876% del range delle 48 barre precedenti. Livello vicino: 38,2% a 0,736.",
+      "range_low": 0.699999988079071,
+      "range_high": 0.7799999713897705,
+      "nearest_fibonacci": {
+        "label": "38,2%",
+        "price": 0.7365924108028412,
+        "distance": 0.0006914126873016624
+      }
+    },
+    {
+      "time_utc": "2026-12-29T18:30:00+00:00",
+      "pair": "3/7",
+      "direction": "CROSS_DOWN",
+      "price": 0.7335000038146973,
+      "zone": "prossimità Fibonacci 30%",
+      "comment": "Incrocio in prossimità Fibonacci 30%; posizione 41,875% del range delle 48 barre precedenti. Livello vicino: 30% a 0,733.",
+      "range_low": 0.699999988079071,
+      "range_high": 0.7799999713897705,
+      "nearest_fibonacci": {
+        "label": "30%",
+        "price": 0.733460009098053,
+        "distance": 3.999471664428711e-05
+      }
+    },
+    {
+      "time_utc": "2026-12-29T18:45:00+00:00",
+      "pair": "3/7",
+      "direction": "CROSS_UP",
+      "price": 0.7412989735603333,
+      "zone": "prossimità Fibonacci 50%",
+      "comment": "Incrocio in prossimità Fibonacci 50%; posizione 51,624% del range delle 48 barre precedenti. Livello vicino: 50% a 0,741.",
+      "range_low": 0.699999988079071,
+      "range_high": 0.7799999713897705,
+      "nearest_fibonacci": {
+        "label": "50%",
+        "price": 0.741100013256073,
+        "distance": 0.0001989603042602539
+      }
+    },
+    {
+      "time_utc": "2026-12-29T19:45:00+00:00",
+      "pair": "3/7",
+      "direction": "CROSS_DOWN",
+      "price": 0.7350500226020813,
+      "zone": "prossimità Fibonacci 50%",
+      "comment": "Incrocio in prossimità Fibonacci 50%; posizione 43,812% del range delle 48 barre precedenti. Livello vicino: 50% a 0,734.",
+      "range_low": 0.699999988079071,
+      "range_high": 0.7799999713897705,
+      "nearest_fibonacci": {
+        "label": "50%",
+        "price": 0.7339499890804291,
+        "distance": 0.0011000335216522217
+      }
+    },
+    {
+      "time_utc": "2026-12-29T20:30:00+00:00",
+      "pair": "3/7",
+      "direction": "CROSS_UP",
+      "price": 0.7504000067710876,
+      "zone": "prossimità Fibonacci 127,2%",
+      "comment": "Incrocio in prossimità Fibonacci 127,2%; posizione 57,714% del range delle 48 barre precedenti. Livello vicino: 127,2% a 0,752.",
+      "range_low": 0.7099999785423279,
+      "range_high": 0.7799999713897705,
+      "nearest_fibonacci": {
+        "label": "127,2%",
+        "price": 0.7524007678031921,
+        "distance": 0.0020007610321044478
+      }
+    },
+    {
+      "time_utc": "2026-12-29T20:30:00+00:00",
+      "pair": "9/21",
+      "direction": "CROSS_UP",
+      "price": 0.7504000067710876,
+      "zone": "prossimità Fibonacci 127,2%",
+      "comment": "Incrocio in prossimità Fibonacci 127,2%; posizione 57,714% del range delle 48 barre precedenti. Livello vicino: 127,2% a 0,752.",
+      "range_low": 0.7099999785423279,
+      "range_high": 0.7799999713897705,
+      "nearest_fibonacci": {
+        "label": "127,2%",
+        "price": 0.7524007678031921,
+        "distance": 0.0020007610321044478
+      }
+    }
+  ],
+  "bar_policy": "ONLY_CLOSED_H1_BARS",
+  "acquisition_count_by_rdx": 0,
+  "volume_intelligence": {
+    "bars": 782,
+    "last_volume": 162764.0,
+    "mean20": 74158.95,
+    "median20": 68123.0,
+    "rvol20": 2.194799144270516,
+    "rvol_median20": 2.3892664738781324,
+    "volume_zscore50": 0.9296045191868942,
+    "participation": "HIGH_PARTICIPATION",
+    "volume_anomaly": "NO_EXTREME_ANOMALY",
+    "obv": 11079434.0,
+    "obv_change_5": -147314.0,
+    "cmf20": -0.18106270577466702,
+    "mfi14": 58.033488033161966,
+    "up_volume20": 471096.0,
+    "down_volume20": 1012083.0,
+    "flat_volume20": 0.0,
+    "up_volume_share20": 0.31762585635314416,
+    "down_volume_share20": 0.6823741436468559,
+    "vwap_session": 0.7412553900509554,
+    "vwap_position": "ABOVE_VWAP",
+    "interpretation": "Proxy OHLCV: non equivale a flussi aggressor bid/ask né prova assorbimento istituzionale."
+  },
+  "structure_H1": {
+    "timeframe": "H1",
+    "bars": 782,
+    "last_close": 0.7429999709129333,
+    "patterns": [
+      {
+        "code": 4,
+        "name": "Higher Low",
+        "direction": "bullish",
+        "status": "detected",
+        "explanation": "Un minimo crescente segnala pressione d'acquisto; serve conferma successiva.",
+        "evidence": {
+          "previous_low": 0.7300000190734863,
+          "latest_low": 0.7335000038146973
+        }
+      },
+      {
+        "code": 5,
+        "name": "Lower High",
+        "direction": "bearish",
+        "status": "detected",
+        "explanation": "Un massimo decrescente segnala pressione venditrice.",
+        "evidence": {
+          "previous_high": 0.760200023651123,
+          "latest_high": 0.7458999752998352
+        }
+      },
+      {
+        "code": 6,
+        "name": "Sideways Chop",
+        "direction": "neutral",
+        "status": "detected",
+        "explanation": "Mercato laterale: prezzo compresso in un intervallo ristretto.",
+        "evidence": {
+          "range_high": 0.7595000267028809,
+          "range_low": 0.722000002861023
+        }
+      },
+      {
+        "code": 9,
+        "name": "Yesterday's Range",
+        "direction": "both",
+        "status": "detected",
+        "explanation": "Confronto del prezzo con massimo e minimo della precedente data presente nei dati.",
+        "evidence": {
+          "previous_range_high": 0.7799999713897705,
+          "previous_range_low": 0.699999988079071,
+          "last_close": 0.7429999709129333
+        }
+      },
+      {
+        "code": 10,
+        "name": "Bullish Break & Retest",
+        "direction": "bullish",
+        "status": "awaiting_confirmation",
+        "explanation": "Rottura della resistenza seguita da ritorno sul livello.",
+        "evidence": {
+          "resistance": 0.7483000159263611,
+          "last_close": 0.7429999709129333
+        }
+      },
+      {
+        "code": 11,
+        "name": "Bearish Break & Retest",
+        "direction": "bearish",
+        "status": "awaiting_confirmation",
+        "explanation": "Rottura del supporto seguita da ritorno sul livello.",
+        "evidence": {
+          "support": 0.722000002861023,
+          "last_close": 0.7429999709129333
+        }
+      },
+      {
+        "code": 12,
+        "name": "Failed Breakout",
+        "direction": "both",
+        "status": "detected",
+        "explanation": "La rottura non è stata mantenuta in chiusura.",
+        "evidence": {
+          "failed_up": true,
+          "failed_down": false
+        }
+      },
+      {
+        "code": 17,
+        "name": "Opening Range Breakout",
+        "direction": "bullish",
+        "status": "awaiting_confirmation",
+        "explanation": "Prezzo sopra il massimo della prima barra della data corrente; riferimento prudenziale, non sessione ufficiale.",
+        "evidence": {
+          "opening_high": 0.7598000168800354,
+          "last_close": 0.7429999709129333
+        }
+      },
+      {
+        "code": 18,
+        "name": "Opening Range Breakdown",
+        "direction": "bearish",
+        "status": "awaiting_confirmation",
+        "explanation": "Prezzo sotto il minimo della prima barra della data corrente; riferimento prudenziale, non sessione ufficiale.",
+        "evidence": {
+          "opening_low": 0.7364000082015991,
+          "last_close": 0.7429999709129333
+        }
+      },
+      {
+        "code": 19,
+        "name": "Wick vs. Close",
+        "direction": "both",
+        "status": "awaiting_confirmation",
+        "explanation": "Confronto tra estensione dell'ombra e posizione della chiusura.",
+        "evidence": {
+          "upper_wick_ratio": 0.5294113522174655,
+          "lower_wick_ratio": 0.029409599141694102
+        }
+      }
+    ],
+    "support_resistance": [
+      {
+        "price": 0.7799000144004822,
+        "type": "resistance",
+        "pivot_bar": "2026-12-22 20:30:00+00:00"
+      },
+      {
+        "price": 0.7789999842643738,
+        "type": "resistance",
+        "pivot_bar": "2026-12-23 14:45:00+00:00"
+      },
+      {
+        "price": 0.7738000154495239,
+        "type": "resistance",
+        "pivot_bar": "2026-12-23 17:45:00+00:00"
+      },
+      {
+        "price": 0.7698000073432922,
+        "type": "resistance",
+        "pivot_bar": "2026-12-23 19:00:00+00:00"
+      },
+      {
+        "price": 0.7698000073432922,
+        "type": "resistance",
+        "pivot_bar": "2026-12-23 19:15:00+00:00"
+      },
+      {
+        "price": 0.7717000246047974,
+        "type": "resistance",
+        "pivot_bar": "2026-12-24 14:45:00+00:00"
+      },
+      {
+        "price": 0.7692000269889832,
+        "type": "resistance",
+        "pivot_bar": "2026-12-24 15:45:00+00:00"
+      },
+      {
+        "price": 0.7638999819755554,
+        "type": "resistance",
+        "pivot_bar": "2026-12-24 17:30:00+00:00"
+      },
+      {
+        "price": 0.7324000000953674,
+        "type": "resistance",
+        "pivot_bar": "2026-12-28 15:15:00+00:00"
+      },
+      {
+        "price": 0.7799999713897705,
+        "type": "resistance",
+        "pivot_bar": "2026-12-28 17:30:00+00:00"
+      },
+      {
+        "price": 0.7669000029563904,
+        "type": "resistance",
+        "pivot_bar": "2026-12-28 20:30:00+00:00"
+      },
+      {
+        "price": 0.760200023651123,
+        "type": "resistance",
+        "pivot_bar": "2026-12-29 15:30:00+00:00"
+      },
+      {
+        "price": 0.7458999752998352,
+        "type": "resistance",
+        "pivot_bar": "2026-12-29 19:00:00+00:00"
+      },
+      {
+        "price": 0.7656000256538391,
+        "type": "support",
+        "pivot_bar": "2026-12-22 20:15:00+00:00"
+      },
+      {
+        "price": 0.757099986076355,
+        "type": "support",
+        "pivot_bar": "2026-12-23 14:30:00+00:00"
+      },
+      {
+        "price": 0.7551000118255615,
+        "type": "support",
+        "pivot_bar": "2026-12-23 15:15:00+00:00"
+      },
+      {
+        "price": 0.7419999837875366,
+        "type": "support",
+        "pivot_bar": "2026-12-23 17:00:00+00:00"
+      },
+      {
+        "price": 0.753000020980835,
+        "type": "support",
+        "pivot_bar": "2026-12-23 18:30:00+00:00"
+      },
+      {
+        "price": 0.745199978351593,
+        "type": "support",
+        "pivot_bar": "2026-12-24 14:30:00+00:00"
+      },
+      {
+        "price": 0.7324000000953674,
+        "type": "support",
+        "pivot_bar": "2026-12-24 15:15:00+00:00"
+      },
+      {
+        "price": 0.7493000030517578,
+        "type": "support",
+        "pivot_bar": "2026-12-24 17:00:00+00:00"
+      },
+      {
+        "price": 0.699999988079071,
+        "type": "support",
+        "pivot_bar": "2026-12-28 15:00:00+00:00"
+      },
+      {
+        "price": 0.7099999785423279,
+        "type": "support",
+        "pivot_bar": "2026-12-28 15:45:00+00:00"
+      },
+      {
+        "price": 0.7419000267982483,
+        "type": "support",
+        "pivot_bar": "2026-12-28 18:15:00+00:00"
+      },
+      {
+        "price": 0.734000027179718,
+        "type": "support",
+        "pivot_bar": "2026-12-28 20:45:00+00:00"
+      },
+      {
+        "price": 0.7360000014305115,
+        "type": "support",
+        "pivot_bar": "2026-12-29 16:00:00+00:00"
+      },
+      {
+        "price": 0.722000002861023,
+        "type": "support",
+        "pivot_bar": "2026-12-29 17:30:00+00:00"
+      },
+      {
+        "price": 0.7300000190734863,
+        "type": "support",
+        "pivot_bar": "2026-12-29 19:00:00+00:00"
+      },
+      {
+        "price": 0.7300000190734863,
+        "type": "support",
+        "pivot_bar": "2026-12-29 19:15:00+00:00"
+      },
+      {
+        "price": 0.7335000038146973,
+        "type": "support",
+        "pivot_bar": "2026-12-29 20:00:00+00:00"
+      }
+    ],
+    "trendlines": [
+      {
+        "type": "resistance",
+        "start": {
+          "bar": "2026-12-29 15:30:00+00:00",
+          "price": 0.760200023651123
+        },
+        "end": {
+          "bar": "2026-12-29 19:00:00+00:00",
+          "price": 0.7458999752998352
+        }
+      },
+      {
+        "type": "support",
+        "start": {
+          "bar": "2026-12-29 19:15:00+00:00",
+          "price": 0.7300000190734863
+        },
+        "end": {
+          "bar": "2026-12-29 20:00:00+00:00",
+          "price": 0.7335000038146973
+        }
+      }
+    ]
+  }
+}

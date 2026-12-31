@@ -1,0 +1,1 @@
+2ffb57e6017c4cc5e5525356c78b15cb80eae12c58a28a67c8731094e29be4f9  /data/data/com.termux/files/home/SIMULAZIONARIO_H1_COLLAUDO/rdx_strategy_pro.py

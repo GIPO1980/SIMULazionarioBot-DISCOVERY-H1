@@ -1,0 +1,152 @@
+SIMULAZIONARIO — PERCORSI TABELLE DEFINITIVE
+Versione: 1.0
+Data: 2026-12-06
+Repository di riferimento: GIPO1980/simulazionario-bot
+Branch canonico: main
+
+SCOPO E CRITERIO
+Questo file distingue percorsi verificati nel repository, percorsi MEGA riportati/creati ma non ancora verificati come archivio definitivo, sorgenti di acquisizione e destinazioni ancora da assegnare. Non trasformare un percorso candidato in un percorso canonico senza verifica dell'oggetto e del contenuto.
+
+A) GITHUB MAIN — FILE VERIFICATI
+
+1. MASTER STRUMENTI (CANONICO)
+Percorso repository:
+data/equity_master.csv
+URL:
+https://github.com/GIPO1980/simulazionario-bot/blob/main/data/equity_master.csv
+Stato: file esistente e letto su main il 2026-12-06.
+Perimetro verificato nello snapshot: 161 righe dati; 145 EQUITY, 7 INDEX, 9 COMMODITY; 101 strumenti con exchange Borsa Italiana.
+Questo è il riferimento canonico per il perimetro, non la copia divergente da 167 righe presente nella PR #59.
+
+2. PREMIUM UNDERLYINGS
+Percorso repository:
+data/premium_underlyings.csv
+URL:
+https://github.com/GIPO1980/simulazionario-bot/blob/main/data/premium_underlyings.csv
+Stato: file esistente e letto su main il 2026-12-06.
+È la lista separata dei sottostanti PREMIUM; non sostituisce il master strumenti.
+
+3. STORICO PREZZI / YEAR ZERO ESISTENTE
+Percorso repository:
+data/equity_price_history.jsonl
+URL:
+https://github.com/GIPO1980/simulazionario-bot/blob/main/data/equity_price_history.jsonl
+Stato: file esistente e letto su main il 2026-12-06.
+Contenuto osservato: record baseline YEAR_ZERO / daily reference price. NON dichiararlo come tabella OHLCV Daily completa né come archivio storico unificato definitivo.
+
+4. OSSERVAZIONI DI MERCATO ESISTENTI
+Percorso repository:
+data/market_observations.jsonl
+URL:
+https://github.com/GIPO1980/simulazionario-bot/blob/main/data/market_observations.jsonl
+Stato: file esistente e letto su main il 2026-12-06.
+Contiene osservazioni di contesto mercato/BNP. NON è la tabella OHLCV Daily.
+
+5. WORKBOOK DI CONSULTAZIONE GENERATO DAL CODICE
+Percorso di output definito in market_history_workbook.py:
+reports/simulazionario_storico_mercati.xlsx
+Stato: percorso configurato nel codice su main; non attestare la presenza del file generato senza controllare l'artifact o il filesystem.
+
+B) MEGA — PERCORSI RIPORTATI, DA NON CONFONDERE CON FILE CANONICI VERIFICATI
+
+Remote alias noto: mega:
+
+1. MASTER
+Percorso riportato:
+mega:SIMULAZIONARIO_STORICO/MASTER/equity_master.csv
+Stato: percorso riportato nelle verifiche precedenti; identità byte-per-byte con data/equity_master.csv su main da riconfermare con SHA-256 completo.
+
+2. DIRECTORY DI ORGANIZZAZIONE CREATE IN PRECEDENZA
+Percorsi:
+mega:SIMULAZIONARIO_STORICO/data/DAILY/
+mega:SIMULAZIONARIO_STORICO/data/INTRADAY_5M/
+mega:SIMULAZIONARIO_STORICO/data/MASTER/
+mega:SIMULAZIONARIO_STORICO/data/INDICI/
+Stato: directory riportate come create; in una verifica precedente risultavano senza oggetti dati. Non sono prova di archivi canonici presenti.
+
+3. BORSA ITALIANA DAILY — SORGENTE / DESTINAZIONE PROPOSTA
+Percorso sorgente riportato nel codice fornito dall'utente:
+mega:ARCHIVIO_IMMUTABILE/BORSA_ITALIANA_DAILY/borsa_italiana_daily.jsonl
+Report associato:
+mega:ARCHIVIO_IMMUTABILE/BORSA_ITALIANA_DAILY/report_borsa_italiana.json
+Percorso precedentemente proposto come destinazione:
+mega:SIMULAZIONARIO_STORICO/BORSA_ITALIANA_DAILY/borsa_italiana_daily.jsonl
+Stato: sono percorsi riportati/proposti; non attestano da soli che il file esista o che sia la tabella Daily canonica unificata. La copia locale indicata in precedenza era:
+~/storage/shared/Documents/SIMULazionario/ARCHIVIO STORICO/BORSA_ITALIANA_DAILY/borsa_italiana_daily.jsonl
+
+4. AETHEREAL S&P 500 — SORGENTE
+Percorso riportato nel codice fornito dall'utente:
+mega:SIMULAZIONARIO_STORICO/ACQUISIZIONI_DAILY_20150102_20261206_000316/aethereal_sp500_daily.jsonl
+Stato: sorgente di acquisizione riferita; non promuovere automaticamente a archivio canonico. Il registro precedente segnalava che il file non era stato trovato ai percorsi locali ricercati: verificare l'oggetto remoto prima dell'uso.
+
+5. COMMODITIES — SORGENTE
+Percorso riportato nel codice fornito dall'utente:
+mega:ARCHIVIO_IMMUTABILE/COMMODITIES_4_DAILY_20150102_20261206/commodities_4_daily.jsonl
+Stato: sorgente candidata; verificare contenuto, ticker, contratto, scadenza, unità e valuta. Il nome della cartella non certifica quali serie siano presenti.
+
+6. AETHEREAL AUDIT — REPORT SORGENTE
+Percorso riportato nel codice fornito dall'utente:
+mega:SIMULAZIONARIO_STORICO/ACQUISIZIONI_DAILY_20150102_20261206_000316/audit_aethereal_indici_commodities.json
+Stato: report di acquisizione, non tabella storica.
+
+C) DIRECTORY LOCALE TERMUX
+
+Cartella archivio locale:
+~/storage/shared/Documents/SIMULazionario/ARCHIVIO STORICO/
+
+Repository locale:
+~/simulazionario-sync/simulazionario-bot/
+
+Tabella master locale:
+~/simulazionario-sync/simulazionario-bot/data/equity_master.csv
+
+Tabella PREMIUM locale:
+~/simulazionario-sync/simulazionario-bot/data/premium_underlyings.csv
+
+Staging GetMarketHistory BABA/CLRB:
+~/storage/shared/Documents/SIMULazionario/ARCHIVIO STORICO/STAGING_GETMARKET_BABA_CLRB_<timestamp>/
+File previsti dallo script di acquisizione:
+BABA_DAILY_USD.jsonl
+CLRB_DAILY_USD.jsonl
+REPORT_GETMARKET.json
+REGISTRO_ESECUZIONE.txt
+Stato: staging, non archivio canonico; l'acquisizione va considerata completata solo dopo esecuzione e verifica di hash, barre, date, ticker, valuta e qualità.
+
+D) TABELLA OHLCV DAILY CANONICA UNIFICATA — PERCORSO NON ANCORA DEFINITO/VERIFICATO
+
+Al 2026-12-06 non è stato verificato su main né su MEGA un file che possa essere dichiarato la tabella OHLCV Daily completa, unificata e canonica.
+La specifica di progetto prevede una sola tabella logica Daily, append-only e idempotente, con Parquet ZSTD come formato ottimizzato, CSV come export leggibile, manifest e report di copertura.
+Il percorso definitivo del file Parquet/CSV e del manifest deve essere fissato soltanto quando il builder e il layout di archivio saranno approvati e il percorso effettivo verificato. Non inventare nomi o percorsi.
+Le cartelle DAILY/INDICI/INTRADAY_5M sono contenitori organizzativi, non tabelle definitive.
+
+E) REGOLE DI UTILIZZO DEI PERCORSI
+- Verificare sempre esistenza, dimensione, SHA-256 e schema prima di leggere o scrivere.
+- Distinguere master, dati OHLCV, osservazioni di contesto, workbook derivato, report e staging.
+- Non sovrascrivere file o oggetti esistenti; creare versioni nuove soltanto se autorizzato.
+- Non usare percorsi della PR #59 come fonte del perimetro: il master canonico è main/data/equity_master.csv.
+- REGOLA DEFINITIVI: ogni archivio/file/dataset dichiarato definitivo, dopo il superamento documentato delle verifiche a monte, deve essere caricato sia su GitHub sia su MEGA. Il lavoro non è concluso finché entrambe le destinazioni non sono verificate con confronto SHA-256 e controlli sul contenuto.
+- L'autorizzazione permanente riguarda esclusivamente artefatti definitivi verificati e percorsi approvati. Non autorizza upload automatici di staging, prove, acquisizioni intermedie o candidati non validati.
+- Per i definitivi è ammesso usare rclone se configurato; usare copy, mai sync, proteggere gli oggetti esistenti e verificare ogni upload. Se una destinazione fallisce, segnalare stato parziale e non dichiarare completato il rilascio.
+- Per qualsiasi trasferimento MEGA diverso dai definitivi verificati serve un'istruzione esplicita.
+- Nessun percorso qui etichettato come riportato/proposto/candidato è automaticamente canonico.
+
+
+## REGOLA VINCOLANTE — FILE LOCALI, NESSUN UPLOAD MANUALE IN CHAT
+- L'utente NON carica file in chat e non deve essere invitato a farlo. Non chiedere allegati, screenshot, copie del contenuto o trasferimenti manuali per rendere accessibili file che sono già nel suo ambiente Termux/MEGA/GitHub.
+- Quando i dati sono già stati acquisiti e si trovano in staging locale, proseguire da quei file: non rifare acquisizioni e non chiedere all'utente di ripetere il lavoro.
+- Se l'assistente dichiara che serve un "ponte operativo", uno script, un comando o un intervento locale per leggere/validare/trasferire file, DEVE allegare nello stesso messaggio il codice completo, autosufficiente e pronto all'esecuzione. Il codice va consegnato in un solo blocco, senza rinviare a messaggi successivi.
+- Lo script deve individuare in sicurezza i file già esistenti usando i percorsi noti e una ricerca controllata; verificare unicità dei risultati, nomi, dimensioni, schema e SHA-256; non sovrascrivere né cancellare; produrre manifest e log. Se trova zero o più corrispondenze del previsto, fermarsi e spiegare l'ambiguità senza richiedere un nuovo download.
+- Preferire strumenti già collegati e accesso diretto a GitHub/MEGA quando disponibili. Se è necessario Termux, fornire il codice completo che opera sui file locali; non chiedere mai all'utente di allegarli alla chat.
+- La limitazione di accesso diretto alla memoria del telefono non giustifica una risposta senza codice: ogni volta che viene menzionato un ponte operativo, il relativo codice deve essere incluso immediatamente.
+
+
+F) REGISTRO OPERATIVO TERMUX / GITHUB
+
+Percorso repository:
+OPERAZIONI_TERMUX_GITHUB.txt
+URL:
+https://github.com/GIPO1980/simulazionario-bot/blob/main/OPERAZIONI_TERMUX_GITHUB.txt
+Stato: documento operativo creato su main il 2026-12-06.
+Contiene errori Termux/GitHub già riscontrati, correzioni obbligatorie, gestione dei 404, pubblicazione riprendibile/idempotente, verifica SHA-256, log e report. Consultarlo prima di preparare script Termux che scrivono su GitHub.
+
+FINE FILE

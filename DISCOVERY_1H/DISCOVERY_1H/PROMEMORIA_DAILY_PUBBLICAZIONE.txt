@@ -1,0 +1,52 @@
+SIMULAZIONARIO — PROMEMORIA DEDICATO: VERIFICA DAILY SU GITHUB MAIN E MEGA
+Data verifica: 2026-12-06
+Repository: GIPO1980/simulazionario-bot
+Branch: main
+Stato complessivo: NON VERIFICATO / NON DICHIARABILE COMPLETATO
+
+SCOPO
+Questo promemoria registra esclusivamente lo stato verificabile della tabella storica OHLCV Daily completa e unificata, richiesta come unico archivio logico canonico e da pubblicare su entrambe le destinazioni: GitHub main e MEGA.
+
+ESITO GITHUB MAIN
+Verifica eseguita direttamente sul contenuto della directory data/ del branch main.
+File presenti rilevanti:
+- data/equity_price_history.jsonl (13.959.838 byte; Git blob SHA 4164e351388cd13baca0a5ef75ce76030009fa2a)
+- data/equity_price_history_us.jsonl (577.899 byte; Git blob SHA 769183bfe28dffabf66c3ff681a133ea9051ecb9)
+- data/equity_price_history_us_recent.jsonl (577.899 byte; Git blob SHA 326fd8440ebe576511992c1f89be2cecc5ef2d8f)
+- data/equity_master.csv (36.797 byte; Git blob SHA 77456cbf3b826e4a567d7e300c44c55953854db1)
+
+La directory data/ NON contiene un file Parquet/CSV identificato e verificato come tabella OHLCV Daily completa e unificata, né un manifest che ne certifichi copertura per strumento, record_count, schema/versione e SHA-256.
+Il file equity_price_history.jsonl non deve essere considerato la tabella Daily completa: la documentazione canonica PERCORSI_TABELLE_DEFINITIVE.txt lo identifica come baseline YEAR_ZERO / daily reference price, non come archivio OHLCV Daily completo.
+Pertanto: DAILY COMPLETO SU GITHUB MAIN = NON DIMOSTRATO / NON CERTIFICATO.
+
+Link ai file esistenti, da non confondere con il Daily completo:
+https://github.com/GIPO1980/simulazionario-bot/blob/main/data/equity_price_history.jsonl
+https://github.com/GIPO1980/simulazionario-bot/blob/main/data/equity_master.csv
+
+ESITO MEGA
+In questa sessione non è stato possibile interrogare direttamente l'account/remote MEGA e leggere gli oggetti remoti. I percorsi MEGA citati nei documenti di progetto sono classificati come riportati/proposti e non costituiscono prova dell'esistenza del file né della sua integrità.
+Pertanto: DAILY COMPLETO SU MEGA = NON VERIFICATO.
+Non dichiarare presente, completo o integro alcun oggetto MEGA finché non siano letti il file reale e i relativi metadati/hash dal remote.
+
+CRITERI NECESSARI PER DICHIARARE IL DAILY COMPLETO
+1. Identificare un unico archivio logico OHLCV Daily canonico, non un baseline, un report, un workbook o un insieme di staging.
+2. Verificare schema e versione, identità serie (strumento/listing/venue), valuta/unità, timeframe e timestamp.
+3. Verificare copertura temporale e numero barre per ogni serie rispetto al master canonico main/data/equity_master.csv e alle regole di perimetro approvate.
+4. Controllare duplicati, chiavi, lacune e anomalie OHLCV; documentare eccezioni senza eliminare o correggere silenziosamente righe.
+5. Produrre manifest con schema_version, archive_version, record_count, byte_size, SHA-256, copertura, conteggi per strumento/valuta/fonte e run ID.
+6. Verificare il round-trip e l'hash del file canonico prima del trasferimento.
+7. Pubblicare l'artefatto definitivo su GitHub main e MEGA, senza sovrascrivere o cancellare oggetti preesistenti.
+8. Rileggere entrambe le copie remote e confrontare SHA-256 e contenuto. Solo hash e contenuto coerenti su entrambe le destinazioni consentono lo stato PUBBLICATO E VERIFICATO.
+
+VINCOLI
+- Non dichiarare completato il Daily sulla base di nomi di cartelle, percorsi proposti, conteggi aggregati o presenza di altri file storici.
+- Non confondere gli archivi intraday, osservazioni di mercato, Year Zero, master strumenti, report o staging con il Daily OHLCV canonico.
+- Non ricostruire o scaricare nuovamente dati già presenti senza aver prima localizzato e verificato le sorgenti esistenti.
+- Non sovrascrivere né cancellare archivi preesistenti.
+- Non effettuare altre modifiche a main, merge, deploy o trasferimenti non autorizzati.
+- L'utente non deve caricare file in chat. Se è necessario un passaggio Termux, fornire un unico script completo, con controlli preventivi, ricerca controllata dei file esistenti, report, log e SHA-256.
+
+CONDIZIONE DI SBLOCCO
+Nessun nuovo compito deve essere avviato finché non viene dimostrato all'utente che il DAILY OHLCV completo è presente e integro sia su MEGA sia su GitHub main, con link diretti ai due oggetti e confronto SHA-256 verificabile.
+
+FINE PROMEMORIA

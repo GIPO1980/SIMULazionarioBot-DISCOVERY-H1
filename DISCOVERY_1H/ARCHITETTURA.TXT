@@ -1,0 +1,283 @@
+SIMULAZIONARIO
+ARCHITETTURA CORRENTE — MSCYF
+======================================================================
+
+Repository: GIPO1980/simulazionario-bot
+PR di consolidamento: #79
+Branch: feature/mrc-shadow-scanner-outcomes-20261212
+Base: main
+Stato PR verificato il 20/12/2026: OPEN / DRAFT / NOT MERGED
+Scopo: descrivere infrastruttura realmente disponibile, vincoli e roadmap.
+
+REGOLA DI LETTURA
+----------------------------------------------------------------------
+Questo documento distingue:
+- OPERATIVO/VERIFICATO: componente presente e controllato;
+- PRESENTE NEL BRANCH: codice disponibile nella PR, non distribuito;
+- PIANIFICATO: lavoro approvato ma non ancora completato;
+- NON CERTIFICATO: mancano prove sufficienti per dichiarare il risultato.
+
+Nessun componente pianificato va descritto come operativo. Gli stati
+devono essere aggiornati soltanto dopo verifiche riproducibili.
+
+1. ARCHITETTURA OBIETTIVO
+----------------------------------------------------------------------
+
+MEGA (archivi persistenti)
+        |
+        v
+MSCYF data access — read-only
+        |
+        +--> DEF1d: storico Daily e 1H
+        |
+        +--> M1WEEK: storico recente M1 canonico
+        |
+        v
+Resolver ticker -> listing_id / stato identità
+        |
+        +--> se presente: serie canonica MSCYF
+        |
+        +--> se assente e non ambiguo: interrogazione online temporanea
+        |
+        v
+Scanner specialistici — Daily / 1H / M1
+        |
+        +--> stessa serie e stesso timeframe al renderer grafico
+        |
+        v
+Eventi, outcome e statistiche versionati
+        |
+        v
+MATH8 -> Tensor Engine -> WAE -> MRC Core
+        |
+        v
+MRC Olistica SHADOW
+
+Telegram coordina i comandi e gli scanner specialistici; non sostituisce
+le loro formule. MRC Olistica resta SHADOW e non modifica segnali,
+ranking, report o comandi operativi.
+
+2. ARCHIVI MSCYF — STATO VERIFICATO
+----------------------------------------------------------------------
+
+DEF1d
+- Destinazione MEGA: mega:MSC/MSCYF/RELEASES/DEF1d/DEF1d.sqlite
+- Copia locale verificata: $HOME/MSC_MACRO5Y/MSCYF_FINAL/DEF1d.sqlite
+- 76 strumenti; 273 listing preservati nel catalogo.
+- 435.940 barre Daily e 599.200 barre 1H.
+- Copertura Daily osservata: 2016-12-19 — 2026-12-19.
+- Copertura 1H osservata: 2023-12-26 — 2026-12-19.
+- Integrità SQLite OK; SHA-256 locale e read-back MEGA verificati
+  nella release DEF1d: 238ac2e97e8ce63c1daf1801c1da70bae66b1057fe4f625cf1c040d896f0a19b.
+- I listing mantengono stato identità/provenienza; approved=0 non è
+  un filtro automatico per l'accesso ai dati.
+
+M1WEEK
+- Destinazione: mega:MSC/MSCYF/INTRADAY/M1WEEK/M1WEEK.sqlite
+- Manifest: mega:MSC/MSCYF/INTRADAY/M1WEEK/manifest.json
+- Raccolta ricorrente il sabato, riferita alla settimana di mercato
+  precedente.
+- Ultima acquisizione riportata: 13–19 dicembre 2026, 273/273 listing.
+- M1WEEK_BARS_V2 canoniche preesistenti: 728.823 barre, 239 listing.
+- 292.864 nuove barre sono state acquisite in staging e restano
+  NOT_CERTIFIED: non sono input degli scanner canonici.
+- Pubblicazione: INVENTORY_PARTIAL_REVIEW_REQUIRED; acquisizione
+  conclusa non equivale a certificazione.
+- 0JT4.L: HISTORY_EMPTY, non sostituire l'assenza con barre inventate.
+
+Regole comuni:
+- MEGA è la fonte persistente prevalente per lo storico.
+- Non creare archivi storici paralleli o copie ridondanti.
+- Aggiornamenti incrementali e deduplicazione logica per
+  listing_id + timestamp.
+- Non cancellare o sovrascrivere release/dati esistenti senza
+  autorizzazione esplicita.
+- Staging NOT_CERTIFIED resta separato dalla base canonica.
+- M1 OHLCV non rappresenta tick, order book o order flow.
+
+3. ACCESSO DATI E BRIDGE
+----------------------------------------------------------------------
+
+mscyf_scanner_data.py
+- Adapter Python read-only, SQLite mode=ro e query_only=ON.
+- Espone stato listing, Daily, M1 canonico, M1 staging e disponibilità.
+- get_m1() legge soltanto M1WEEK_BARS_V2 canoniche.
+- get_m1_staging() espone separatamente NOT_CERTIFIED.
+
+mscyf_scanner_bridge.py
+- Bridge read-only che unisce stato, Daily, M1 canonico e staging.
+- Espone listing IDs, bundle per listing e classificazione disponibilità.
+- Non filtra automaticamente approved=0.
+- Il resolver ticker -> listing_id deve gestire duplicati e ambiguità
+  senza scegliere arbitrariamente un listing.
+
+Nel branch PR #79 sono ora presenti una ricostruzione repository-side
+di mscyf_scanner_data.py e mscyf_scanner_bridge.py, basata sullo schema
+SQLite verificato. Sono stati aggiunti test offline e il gate
+mscyf-hybrid.yml. Il codice è PRESENTE NEL BRANCH, ma i test non sono
+ancora certificati: il job CI è terminato FAILURE senza steps/log
+recuperabili. Il runtime Render non è ancora collegato ai database.
+La ricostruzione non sostituisce la copia locale Termux già verificata:
+il read-back sul database reale resta un gate obbligatorio.
+
+4. RUNTIME RENDER E TELEGRAM
+----------------------------------------------------------------------
+
+Servizio Render noto: simulazionario-bot-analysis-vvib.
+Il servizio attualmente serve il branch main, non la PR #79. L'ultimo
+commit live noto è c57b24212f2ea654652c3c5f4d0221798ac55b4e.
+
+Stato:
+- Il runtime usa il provider Yahoo attraverso market_data_hub.py.
+- Non è ancora dimostrato un accesso operativo read-only da Render a
+  DEF1d e M1WEEK su MEGA.
+- Il Web Service Free non offre disco persistente: non presumere che
+  copie SQLite locali sopravvivano ai riavvii.
+- Nessun deploy della PR #79 è stato effettuato.
+
+Nel branch PR #79:
+- telegram_bot.py contiene il comando /online TICKER [1d,1h,1m].
+- online_symbol_interrogator.py usa l'adapter provider Yahoo già
+  presente in market_data_hub, bypassando la cache breve per tentare
+  una nuova interrogazione a ogni richiesta.
+- È presente nel branch mscyf_hybrid_orchestrator.py: risolve il ticker,
+  carica lo storico canonico quando il listing è univoco e tenta sempre
+  l'interrogazione online anche per i listing già presenti.
+- L'orchestratore è ancora da collegare al runtime Render e ai percorsi
+  di esecuzione degli scanner; /online resta un comando esplicito.
+- L'esito del nuovo gate CI non è certificato: job FAILURE con steps/log
+  non disponibili; non dichiarare i test superati.
+- REGOLA OBBLIGATORIA DI ACQUISIZIONE ONLINE:
+  a) per ogni strumento richiesto da uno scanner, interrogare sempre il
+     provider nella seduta odierna, anche se il listing è già presente
+     nelle tabelle MEGA;
+  b) acquisire almeno M1 e/o il timeframe richiesto dallo scanner,
+     senza scendere sotto M1; usare timeframe superiori (5m/1h/1h/1d)
+     soltanto quando richiesti dal motore, evitando fetch ridondanti;
+  c) usare la risposta online per integrare temporaneamente la coda
+     recente dello storico MEGA, deduplicando per listing/timestamp e
+     risolvendo i conflitti senza sovrascrivere la fonte canonica;
+  d) se una porzione storica richiesta non è presente in DEF1d/M1WEEK,
+     interrogare il provider per quella porzione solo nei limiti di
+     copertura e granularità effettivamente offerte;
+  e) se il titolo/listing non è risolvibile nel catalogo MSCYF, proporre
+     o eseguire l'interrogazione online con identità NON_VERIFIED,
+     senza attribuire arbitrariamente ISIN/MIC/listing;
+  f) se il provider non risponde, restituire esplicitamente ONLINE_ERROR
+     o ONLINE_NO_DATA e continuare con il solo storico canonico,
+     segnalando la freschezza; non dichiarare aggiornato il dato odierno.
+- La query online odierna è quindi obbligatoria per tutti gli strumenti
+  analizzati, non soltanto per quelli assenti dal catalogo.
+- I risultati online restano temporanei in memoria; nessuna scrittura
+  automatica su MEGA o SQLite.
+- Identità listing non verificata: ticker/provider symbol non basta
+  a dimostrare ISIN, MIC, mercato e valuta.
+- Limiti dichiarati del provider esistente: M1 circa 7 giorni;
+  5m/1h 60 giorni; 1h circa 2 anni secondo il wrapper corrente.
+  Non promettere coperture superiori e non introdurre provider nuovi.
+
+5. CONTRATTO TEMPORALE E QUALITÀ
+----------------------------------------------------------------------
+
+Timeframe di riferimento:
+- Daily e 1H: trend e contesto storico da DEF1d.
+- M1: lettura intraday dettagliata dalla sola base canonica M1WEEK.
+- 5m/1h: aggregazioni derivate da M1 soltanto quando utili a uno
+  specifico scanner.
+- 60m/4h: derivazioni coerenti da serie orarie quando richieste.
+- Weekly: derivazione dal Daily quando richiesta.
+
+Ogni barra/serie deve conservare provenienza e stato:
+CANONICAL, ONLINE_VALIDATED, DERIVED_VALIDATED, INCOMPLETE,
+NOT_CERTIFIED.
+
+Regole:
+- usare barre chiuse;
+- rispettare sessioni, calendari e fusi dei mercati;
+- controllare timestamp, ordinamento, duplicati, conflitti, OHLCV,
+  freschezza e gap;
+- non sintetizzare barre durante pause o chiusure;
+- non interpretare assenza M1 come assenza di attività;
+- non promuovere staging automaticamente;
+- online temporaneo non sostituisce lo storico MEGA;
+- nessuna scrittura online persistente senza nuova autorizzazione.
+
+6. SCANNER E GRAFICI
+----------------------------------------------------------------------
+
+Gli scanner devono usare il bridge MSCYF come punto dati comune.
+La migrazione può aggiornare finestre, soglie, regole decisionali e
+report per rendere M1 una granularità effettivamente decisionale,
+senza appiattire le identità listing o confondere timeframe.
+
+I grafici devono ricevere esattamente il DataFrame/serie e il timeframe
+utilizzati dallo scanner che li genera. Non devono effettuare query
+autonome né ricostruire una serie alternativa.
+
+VINCOLO GRAFICO NON NEGOZIABILE:
+- mantenere l'impaginazione concordata per ogni grafico;
+- non modificare canvas, dimensioni, proporzioni, layout, aree di plot,
+  legenda, logo, colori, font, gerarchia visiva o disposizione;
+- non uniformare grafici diversi;
+- sono consentite modifiche alla sorgente dati e ai valori rappresentati,
+  non alla presentazione approvata;
+- ogni patch deve superare test di regressione grafica.
+
+La baseline geometrica di riferimento è documentata in
+docs/SCANNER_REBUILD_H1_PLAN.md, sezione "Baseline grafica da preservare".
+Quella sezione è normativa per la conservazione del layout.
+
+7. LIVELLI EVOLUTIVI
+----------------------------------------------------------------------
+
+Sequenza architetturale:
+MEGA -> MSCYF dati validati -> MATH8 -> Tensor Engine -> WAE -> MRC Core.
+
+MATH8 è il livello matematico di apprendimento/trasformazione distinto
+dai tensori. Tensor Engine rappresenta dati e feature con maschere di
+validità/provenienza. WAE e MRC sono livelli successivi e separati.
+L'integrazione non deve alterare le serie originali né bloccare i
+comandi Telegram in attesa di elaborazioni SHADOW.
+
+MRC Olistica:
+- SHADOW-only;
+- non modifica output degli scanner;
+- non decide segnali live;
+- non sostituisce i motori specialistici;
+- richiede replay point-in-time, outcome maturi e validazione prima
+  di qualsiasi evoluzione operativa.
+
+8. ROADMAP APPROVATA — ORDINE VINCOLANTE
+----------------------------------------------------------------------
+
+1. Rendere operativo il collegamento read-only Render -> MEGA.
+2. Integrare resolver MSCYF e orchestratore dati ibrido:
+   storico MEGA + interrogazione provider obbligatoria per la seduta
+   odierna su ogni strumento analizzato + fetch mirato delle lacune
+   storiche e dei ticker/listing assenti, con gestione ambiguità.
+3. Collegare gli scanner ai dati Daily/1H e M1 canonici, fondendo in
+   memoria la coda online odierna validata senza persistenza e rendendo
+   M1 effettivamente decisionale.
+4. Allineare i grafici alle stesse serie degli scanner, senza cambiare
+   in alcun modo l'impaginazione approvata.
+5. Risolvere i workflow GitHub Actions ed eseguire/verificare i test.
+6. Consolidare la PR #79 su main soltanto dopo il superamento dei gate.
+
+9. GOVERNANCE E STATO PR
+----------------------------------------------------------------------
+
+- La PR #79 è l'unico cantiere di sviluppo per questa migrazione.
+- Modifiche soltanto sul branch PR; main resta intatto fino al merge.
+- Nessun deploy LIVE è implicito nel merge o nella roadmap.
+- Nessuna modifica distruttiva, cancellazione o sovrascrittura di dati.
+- Nessun segreto nei sorgenti, log o documenti.
+- Non dichiarare PASS senza log riproducibili.
+- Al 20/12/2026 i workflow candle-engine-quality e mrc-olistica-tests
+  risultavano FAILURE; i dettagli dei job non erano disponibili, quindi
+  la causa non è ancora accertata.
+- La PR resta OPEN/DRAFT/NOT MERGED. Il merge è autorizzato soltanto
+  dopo completamento della roadmap e verifiche positive; il deploy
+  richiede autorizzazione separata.
+
+======================================================================
+FINE DOCUMENTO

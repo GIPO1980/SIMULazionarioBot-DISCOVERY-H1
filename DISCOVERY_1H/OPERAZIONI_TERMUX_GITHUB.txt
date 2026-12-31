@@ -1,0 +1,125 @@
+SIMULAZIONARIO — REGISTRO OPERATIVO TERMUX / GITHUB
+Versione: 1.0
+Data: 2026-12-06
+Repository: GIPO1980/simulazionario-bot
+Scopo: memoria operativa per evitare la ripetizione degli errori negli script Termux che trasferiscono file su GitHub.
+Ambito: istruzioni tecniche e casi verificati; non contiene token, credenziali o dati segreti.
+
+1. REGOLA GENERALE
+- Prima di consegnare uno script Termux, consultare questo registro e PERCORSI_TABELLE_DEFINITIVE.txt.
+- Consegnare un solo script completo, autosufficiente, in un unico blocco.
+- Distinguere sempre sorgente locale, eventuale copia MEGA, branch GitHub e percorso repository.
+- Dichiarare cosa viene letto/scritto e cosa resta intatto.
+- Non dichiarare un caricamento completato finché ogni file non è stato riletto dalla destinazione e verificato con SHA-256.
+- Non chiedere all'utente di caricare in chat file già presenti su Termux, MEGA o GitHub.
+
+2. ERRORE RISCONTRATO IL 2026-12-06 — GITHUB CONTENTS API: REF OMESSO NELLA LETTURA
+Scenario:
+- Branch staging/baba-clrb-daily-20261206.
+- Percorso: data/staging/BABA_CLRB_DAILY_20261206/.
+- La creazione di BABA_DAILY_USD.jsonl è riuscita; GitHub ha restituito il commit e0e2a8567e66bc846d4a1aceaa6a3ae4d471a864.
+- Subito dopo, lo script ha tentato di rileggere il file usando GET /repos/{owner}/{repo}/contents/{path} senza specificare il branch.
+- Senza parametro ref, GitHub legge il branch predefinito (main), non il branch staging. Il file appena creato sul branch staging non esisteva su main e la lettura ha restituito HTTP 404.
+- Quindi quel 404 NON dimostrava un upload fallito: era un errore nella verifica, perché il ref era omesso.
+Correzione obbligatoria:
+- Ogni GET del contenuto deve specificare il branch desiderato come query parameter ref.
+- Esempio concettuale: GET /repos/GIPO1980/simulazionario-bot/contents/data/staging/BABA_CLRB_DAILY_20261206/BABA_DAILY_USD.jsonl?ref=staging%2Fbaba-clrb-daily-20261206
+- Quando si costruisce l'URL in Python usare urllib.parse.urlencode({"ref": branch}) e quote(path, safe="/") per il percorso.
+- Non usare il solo commit SHA come prova di verifica contenuto: rileggere il file sullo stesso branch e confrontare il contenuto decodificato.
+
+3. ERRORE DI PROGETTAZIONE — RIPRESA DOPO PUBBLICAZIONE PARZIALE
+- Non precontrollare che tutti i file siano assenti e poi terminare se uno è già stato creato da un'esecuzione precedente.
+- La procedura deve essere idempotente e riprendibile file per file:
+  a) leggere il singolo percorso sul branch esplicito;
+  b) se presente e SHA-256 identico alla sorgente, segnare GIÀ PRESENTE / VERIFICATO e passare al successivo;
+  c) se assente (404 sul branch corretto), creare il file;
+  d) se presente ma hash differente, fermarsi senza sovrascrivere;
+  e) dopo ogni creazione, rileggere sullo stesso branch e confrontare SHA-256.
+- Distinguere un 404 sul branch corretto da un 404 causato da ref omesso, branch inesistente, percorso errato o permessi insufficienti. Prima di interpretare un 404 come file assente, verificare separatamente autenticazione, repository e branch.
+- Non ripetere PUT su un file già creato. Non cancellare per “ripartire da zero”.
+
+4. PROCEDURA GITHUB CONTENTS API
+Prerequisiti:
+- Autenticazione non interattiva già disponibile; non esporre né stampare token.
+- Verificare repository e branch prima di scrivere.
+- Verificare esistenza e SHA-256 di tutti i file sorgente.
+- Per file già presenti usare il contenuto remoto decodificato base64 per calcolare SHA-256.
+Creazione:
+- PUT /repos/{owner}/{repo}/contents/{path}
+- Payload: message, branch esplicito, content in base64.
+Verifica:
+- GET dello stesso percorso con ?ref={branch} esplicito.
+- Richiedere encoding base64, decodificare e calcolare SHA-256 sui byte.
+- Confrontare con SHA-256 locale già verificato.
+- Registrare commit SHA e hash, ma non token o intestazioni Authorization.
+Sequenza:
+- Eseguire scritture sequenzialmente, non in parallelo, per evitare conflitti GitHub Contents API.
+- Verificare ciascun file subito dopo la creazione e ripetere una verifica finale di tutti i file.
+- Se un passaggio fallisce, conservare i file già creati e riprendere in modalità idempotente; non fare rollback distruttivi.
+
+5. GESTIONE DI HTTP 404
+Un HTTP 404 non significa automaticamente “file assente”.
+Controllare nell'ordine:
+1) autenticazione e account;
+2) repository owner/name;
+3) esistenza del branch (GET git/ref/heads/{branch});
+4) percorso esatto e maiuscole/minuscole;
+5) parametro ref esplicito in ogni GET del contenuto;
+6) permessi del token/app.
+Solo dopo questi controlli interpretare 404 come file non presente sul branch richiesto.
+Non convertire automaticamente un errore di verifica in un nuovo upload.
+
+6. LOG E REPORT TERMUX
+Ogni script di pubblicazione deve:
+- creare un registro TXT locale con data/ora UTC, repository, branch, percorso, file, dimensioni, SHA-256, azioni (CREATO / GIÀ PRESENTE / VERIFICATO / ERRORE), commit SHA e risultato finale;
+- creare un report JSON leggibile da macchina;
+- non scrivere token, password o dati di autenticazione nei log;
+- conservare log e report locali senza caricarli automaticamente, salvo autorizzazione esplicita;
+- indicare separatamente stato MEGA e stato GitHub;
+- in caso di esito parziale, dichiarare precisamente quali file sono stati pubblicati e quali no.
+Il log non deve affermare “completato” se manca la verifica finale di ogni file.
+
+7. CASO BABA / CLRB — STATO VERIFICATO AL 2026-12-06
+Staging locale ponte:
+~/storage/shared/Documents/SIMULazionario/ARCHIVIO STORICO/STAGING_BRIDGE_BABA_CLRB/
+Destinazione MEGA:
+mega:SIMULAZIONARIO_STORICO/STAGING_BABA_CLRB_DAILY_20261206/
+MEGA: quattro file caricati e riletti; SHA-256 remoto coincidente con locale.
+GitHub branch:
+staging/baba-clrb-daily-20261206
+GitHub directory:
+data/staging/BABA_CLRB_DAILY_20261206/
+File BABA:
+BABA_DAILY_USD.jsonl
+SHA-256: 3b9f15b6900688a11136e72fa560b36966d9fe8934cce621cb3dbde1796509db
+Primo commit GitHub osservato per BABA: e0e2a8567e66bc846d4a1aceaa6a3ae4d471a864
+Nota: la prima verifica GitHub è fallita per omissione del parametro ref; la creazione BABA è stata comunque confermata direttamente sul branch staging. Non considerare gli altri tre file pubblicati finché non siano riletti e verificati su quel branch.
+File CLRB:
+SHA-256 atteso: 745a49703da4efb05abbbeedc1050cf9a417ec516cdb02a1cfe1854c0140ca7b
+Manifest:
+SHA-256 atteso: a7dea8b6537305df1943ab36e96e2d0e5ad9bc97b22f5b4e03c94110ccb63a75
+Checksums:
+SHA-256 atteso: 493b82d4bc7b65e9d42ba763bd5c9f956d49b9916c8b77038ba3f5ca2066d18f
+
+8. PROTEZIONE DEI RAMI E DEGLI ARCHIVI
+- Per staging usare esclusivamente il branch e il percorso staging esplicitamente autorizzati.
+- Non modificare main, PR #59, Render o archivio canonico durante questa pubblicazione.
+- Non usare git clone/push interattivi quando è già disponibile la GitHub Contents API.
+- Non usare sync per trasferimenti MEGA; preferire copy e verifiche.
+- Staging non è archivio canonico e non può essere promosso senza riconciliazione e approvazione.
+- Le istruzioni e gli errori documentati qui servono a prevenire ricadute, non costituiscono autorizzazione ad ampliare le scritture.
+
+
+9. PONTE REMOTO TERMUX — LETTURE DIAGNOSTICHE CONTROLLATE (PR #79)
+- La sede di consolidamento è la PR #79, branch feature/mrc-shadow-scanner-outcomes-20261212. Non aprire PR aggiuntive per il ponte.
+- Il lettore remoto è tools/frattab_monitor/termux_agent.py; versione 1.1.0.
+- Azione TERMINAL_READ con un solo parametro command_id ammesso.
+- Lettori fissi: workspace_status, tradingview_sdk, workspace_tree, agent_log.
+- Non è una shell remota: niente testo comando, argv, path arbitrari, espressioni Python o lettura arbitraria di variabili d'ambiente.
+- Output JSON UTF-8 redatto, massimo 256 KiB; log limitato agli ultimi 160 record di linea e lettura da file con seek limitato.
+- Il poller deve essere avviato con --repo che punta al checkout autorizzato; per il nuovo ambiente usare $HOME/simulazionario-H1-reset-20261212.
+- Prima di sostituire un poller attivo: verificare PID e comando effettivo, arrestare soltanto l'agente riconosciuto, avviare la nuova versione e verificare heartbeat e risposta end-to-end.
+- La pubblicazione del codice su GitHub non installa né riavvia l'agente Termux. Non dichiarare il ponte aggiornato/operativo finché il poller non riporta versione 1.1.0 e una risposta TERMINAL_READ verificata.
+- main resta intatto; nessun merge, deploy, acquisizione H1 o operazione MEGA è implicata.
+
+FINE REGISTRO

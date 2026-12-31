@@ -1,0 +1,34 @@
+name: Chart layout raster checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'chart*.py'
+      - 'tests/test_chart_branding.py'
+      - 'tests/test_chart_branding_raster.py'
+  push:
+    branches: [fix/chart-header-columns-25pct-20261202]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  raster:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - name: Install free test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pytest matplotlib numpy cairosvg Pillow
+      - name: Run chart branding and real PNG raster tests
+        run: python -m pytest -q tests/test_chart_branding.py tests/test_chart_branding_raster.py

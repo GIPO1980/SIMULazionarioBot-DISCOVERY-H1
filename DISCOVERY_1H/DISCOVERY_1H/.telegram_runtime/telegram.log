@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/telegram_bot.py", line 29, in <module>
+    if not TOKEN: raise RuntimeError("Set the TELEGRAM_BOT_TOKEN secret in Render environment.")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Set the TELEGRAM_BOT_TOKEN secret in Render environment.

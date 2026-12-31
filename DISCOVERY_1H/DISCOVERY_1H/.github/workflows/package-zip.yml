@@ -1,0 +1,68 @@
+name: Build definitive ZIP
+
+on:
+  # ZIP creation is on-demand only; do not rebuild/package on every main push.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test dependencies
+        run: python -m pip install -r requirements.txt pytest imageio imageio-ffmpeg openpyxl
+      - name: Syntax check
+        run: python -m compileall -q .
+      - name: Validate complete equity registry and Year Zero
+        run: |
+          python - <<'PY'
+          import csv, json
+          from pathlib import Path
+          master = list(csv.DictReader(Path("data/equity_master.csv").open(encoding="utf-8-sig")))
+          baseline = json.loads(Path("data/equity_year_zero.json").read_text(encoding="utf-8"))
+          counts = {name: sum(r["universe"] == name for r in master) for name in ("FTSE MIB", "FTSE Italia Mid Cap", "PREMIUM", "INDEX", "COMMODITY")}
+          counts["USA"] = sum(1 for r in master if r["exchange"] in {"NASDAQ", "NYSE"} and r["universe"] != "INDEX")
+          assert counts["FTSE MIB"] == 40, counts
+          assert counts["FTSE Italia Mid Cap"] == 60, counts
+          assert len([r for r in master if r["universe"] == "INDEX" and r.get("data_symbol")]) == 7, "Every index must have a collector symbol"
+          assert counts["INDEX"] == 7, counts
+          assert counts["COMMODITY"] == 9, counts
+          assert counts["PREMIUM"] == 17, counts
+          assert counts["USA"] == 28, counts
+          assert len(master) == 161, len(master)
+          assert all(r.get("yahoo_symbol") and r.get("stooq_symbol") for r in master if r["universe"] == "COMMODITY"), "Commodity feed mapping missing"
+          assert sum(1 for r in master if r["exchange"] in {"NASDAQ", "NYSE"} and r["universe"] != "INDEX") == 28, counts
+          assert len({r["ticker"] for r in master}) == len(master), "Duplicate tickers"
+          for r in master:
+              if r["universe"] in {"FTSE MIB", "FTSE Italia Mid Cap"}:
+                  assert r["isin"], "Missing Italian ISIN: " + r["ticker"]
+          master_tickers = {r["ticker"] for r in master}
+          baseline_tickers = {r["ticker"] for r in baseline["observations"]}
+          assert len(baseline["observations"]) == 143, "Immutable Year Zero count changed"
+          assert baseline_tickers <= master_tickers, "Year Zero ticker missing from current master"
+          assert baseline.get("baseline") == "YEAR_ZERO"
+          assert baseline.get("quotes_ok") + baseline.get("quotes_pending") == len(baseline["observations"]), "Year Zero status counts mismatch"
+          premium = list(csv.DictReader(Path("data/premium_underlyings.csv").open(encoding="utf-8-sig")))
+          assert len(premium) == 63 and len({r["premium_name"] for r in premium}) == 63
+          assert sum(bool(r.get("underlying_isin")) for r in premium) == 62
+          assert sum(bool(r.get("master_ticker")) for r in premium) == 62
+          assert all(r["master_ticker"] in master_tickers for r in premium if r.get("master_ticker"))
+          assert [r["premium_name"] for r in premium if not r.get("underlying_isin")] == ["SpaceX RG-A"]
+          print("Registry and YEAR_ZERO validated:", counts, "baseline observations", len(baseline["observations"]), "PREMIUM", len(premium))
+          PY
+      - name: Unit tests
+        run: python -m pytest -q tests
+      - name: Create source ZIP after tests
+        run: git archive --format=zip --output=simulazionario-bot-definitivo.zip HEAD
+      - uses: actions/upload-artifact@v4
+        with:
+          name: simulazionario-bot-definitivo
+          path: simulazionario-bot-definitivo.zip
+          if-no-files-found: error
+          retention-days: 1

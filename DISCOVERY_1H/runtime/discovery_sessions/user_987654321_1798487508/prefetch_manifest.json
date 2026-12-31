@@ -1,0 +1,12 @@
+{
+  "provider": "Yahoo Finance via YahooFinanceClient",
+  "timeframe": "5m",
+  "session_dir": "/data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/runtime/discovery_sessions/user_987654321_1798487508",
+  "items": [
+    {
+      "symbol": "STLAM.MI",
+      "status": "NOT_AVAILABLE",
+      "error": "ValueError: empty_ohlcv"
+    }
+  ]
+}

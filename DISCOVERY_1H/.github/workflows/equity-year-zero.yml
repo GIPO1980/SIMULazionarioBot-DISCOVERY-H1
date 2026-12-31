@@ -1,0 +1,43 @@
+name: Equity Year Zero capture
+on:
+  workflow_dispatch:
+  # Automatic capture paused; the existing immutable baseline is preserved.
+permissions:
+  contents: write
+
+# Shared lock: every workflow that commits to main must serialize with the other writers.
+concurrency:
+  group: simulazionario-main-writer
+  cancel-in-progress: false
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Reject manual dispatches from non-main refs
+        if: github.ref != 'refs/heads/main'
+        run: |
+          echo "Equity Year Zero may only be run from canonical main."
+          exit 1
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install yfinance
+      - name: Capture only if baseline not yet present
+        run: |
+          if [ ! -f data/equity_year_zero.json ]; then
+            python equity_year_zero.py
+          else
+            echo "Immutable Year Zero already exists; no overwrite."
+          fi
+      - name: Commit baseline
+        run: |
+          if [ -f data/equity_year_zero.json ] && ! git diff --quiet -- data/equity_year_zero.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/equity_year_zero.json
+            git commit -m "Record immutable equity Year Zero prices"
+            git push origin HEAD:main
+          fi

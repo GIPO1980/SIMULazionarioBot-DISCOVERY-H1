@@ -1,0 +1,17 @@
+Matplotlib: 3.11.2
+Cache: /data/data/com.termux/files/home/.matplotlib
+DejaVu Sans -> /data/data/com.termux/files/usr/lib/python3.14/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSans.ttf
+DejaVu Sans Mono -> /data/data/com.termux/files/usr/lib/python3.14/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSansMono.ttf
+STIXGeneral -> /data/data/com.termux/files/usr/lib/python3.14/site-packages/matplotlib/mpl-data/fonts/ttf/STIXGeneral.ttf
+STIXNonUnicode -> /data/data/com.termux/files/usr/lib/python3.14/site-packages/matplotlib/mpl-data/fonts/ttf/STIXNonUni.ttf
+Computer Modern -> NON DISPONIBILE: Failed to find font Computer Modern:style=normal:variant=normal:weight=normal:stretch=normal:size=10.0, and fallback to the default font was disabled
+
+Pesi registrati:
+DejaVu Sans Mono normal 700
+DejaVu Sans normal 400
+DejaVu Sans Mono oblique 700
+DejaVu Sans Mono normal 400
+DejaVu Sans normal 700
+DejaVu Sans Mono oblique 400
+DejaVu Sans oblique 700
+DejaVu Sans oblique 400

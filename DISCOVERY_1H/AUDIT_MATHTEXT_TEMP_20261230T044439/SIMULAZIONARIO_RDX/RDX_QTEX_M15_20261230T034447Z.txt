@@ -1,0 +1,128 @@
+RDX STRATEGY PRO · QTEX (QTEX)
+Timeframe: quindici minuti (H1) · solo barre chiuse · nessuna acquisizione aggiuntiva
+Ultima barra UTC: 2026-12-29T20:45:00+00:00
+Barre analizzate: 782
+Ultima chiusura: 0,743
+Quadro delle medie esponenziali: misto · 2 coppie rialziste e 2 ribassiste su quattro
+
+INCROCI DELLE MEDIE ESPONENZIALI
+EMA 3/7: rialzista · nessun nuovo incrocio · qualità storico sufficiente per la media, non certifica un segnale · valori 0,743/0,74
+EMA 9/21: rialzista · nessun nuovo incrocio · qualità storico sufficiente per la media, non certifica un segnale · valori 0,74/0,739
+EMA 50/100: ribassista · nessun nuovo incrocio · qualità storico sufficiente per la media, non certifica un segnale · valori 0,743/0,752
+EMA 150/200: ribassista · nessun nuovo incrocio · qualità storico sufficiente per la media, non certifica un segnale · valori 0,761/0,77
+
+QUALITÀ E DISPONIBILITÀ DELLE MEDIE
+EMA 3: 0,743 · storico sufficiente per la media, non certifica un segnale · barre disponibili 782 su 9 richieste per stabilità
+EMA 7: 0,74 · storico sufficiente per la media, non certifica un segnale · barre disponibili 782 su 21 richieste per stabilità
+EMA 9: 0,74 · storico sufficiente per la media, non certifica un segnale · barre disponibili 782 su 27 richieste per stabilità
+EMA 21: 0,739 · storico sufficiente per la media, non certifica un segnale · barre disponibili 782 su 63 richieste per stabilità
+EMA 50: 0,743 · storico sufficiente per la media, non certifica un segnale · barre disponibili 782 su 150 richieste per stabilità
+EMA 100: 0,752 · storico sufficiente per la media, non certifica un segnale · barre disponibili 782 su 300 richieste per stabilità
+EMA 150: 0,761 · storico sufficiente per la media, non certifica un segnale · barre disponibili 782 su 450 richieste per stabilità
+EMA 200: 0,77 · storico sufficiente per la media, non certifica un segnale · barre disponibili 782 su 600 richieste per stabilità
+
+RSI a quattordici periodi: 52,986
+MACD: 0 · linea di segnale: -0,002
+ATR a quattordici periodi: 0,009
+Volume relativo alla media di venti barre: 2,195 volte
+
+VOLUMI E PARTECIPAZIONE
+Partecipazione: high participation · volume relativo a venti barre: 2,195 volte
+Anomalia dei volumi: no extreme anomaly · scostamento statistico: 0,929
+Flusso Chaikin a venti periodi: -0,181 · indice di flusso monetario a quattordici periodi: 58,033
+Volume cumulativo: 11.079.434 · variazione su cinque barre: -147.314
+Volumi su barre rialziste/ribassiste (20): 471.096 / 1.012.083
+Prezzo medio ponderato per i volumi della sessione: 0,741 · posizione above vwap
+Campione non archiviato (test o analisi non persistente).
+Lettura dei volumi ricavata da OHLCV: è una stima statistica, non misura gli ordini bid/ask.
+Zona tecnica attuale: prossimità fibonacci 10% · contesto congestion
+Intervallo recente: 0,71 – 0,78
+
+LIVELLI FIBONACCI · SWING CONFERMATO
+Movimento di riferimento: bullish impulse · minimo 0,722 · massimo 0,746
+Intervallo temporale: 2026-12-29T17:30:00+00:00 → 2026-12-29T19:00:00+00:00
+retracement 100%: 0,722 · livello standard
+retracement 90%: 0,724 · livello intermedio
+retracement 80%: 0,727 · livello intermedio
+retracement 78,6%: 0,727 · livello standard
+retracement 70%: 0,729 · livello intermedio
+retracement 61,8%: 0,731 · livello standard
+retracement 60%: 0,731 · livello intermedio
+retracement 50%: 0,734 · livello standard
+retracement 40%: 0,736 · livello intermedio
+retracement 38,2%: 0,737 · livello standard
+retracement 30%: 0,739 · livello intermedio
+retracement 23,6%: 0,74 · livello standard
+retracement 20%: 0,741 · livello intermedio
+retracement 10%: 0,743 · livello intermedio
+retracement 0%: 0,746 · livello standard
+extension 127,2%: 0,752 · livello standard
+extension 161,8%: 0,76 · livello standard
+
+CRONOLOGIA DEGLI INCROCI · CONTESTO STORICO
+2026-12-22T17:30:00+00:00 · incrocio EMA 3/7 rialzista · prezzo 0,78
+  Area tecnica: prossimità Fibonacci 60%. Incrocio in prossimità Fibonacci 60%; posizione 20,192% del range delle 48 barre precedenti. Livello vicino: 60% a 0,778.
+2026-12-22T19:00:00+00:00 · incrocio EMA 3/7 ribassista · prezzo 0,778
+  Area tecnica: prossimità Fibonacci 61,8%. Incrocio in prossimità Fibonacci 61,8%; posizione 17,445% del range delle 48 barre precedenti. Livello vicino: 61,8% a 0,778.
+2026-12-22T19:30:00+00:00 · incrocio EMA 3/7 rialzista · prezzo 0,787
+  Area tecnica: prossimità Fibonacci 38,2%. Incrocio in prossimità Fibonacci 38,2%; posizione 30,082% del range delle 48 barre precedenti. Livello vicino: 38,2% a 0,786.
+2026-12-22T19:45:00+00:00 · incrocio EMA 3/7 ribassista · prezzo 0,779
+  Area tecnica: prossimità Fibonacci 60%. Incrocio in prossimità Fibonacci 60%; posizione 24,21% del range delle 48 barre precedenti. Livello vicino: 60% a 0,778.
+2026-12-23T17:30:00+00:00 · incrocio EMA 3/7 rialzista · prezzo 0,756
+  Area tecnica: area di congestione / compressione. Incrocio in area di congestione / compressione; posizione 24,827% del range delle 48 barre precedenti.
+2026-12-23T18:30:00+00:00 · incrocio EMA 3/7 ribassista · prezzo 0,753
+  Area tecnica: prossimità Fibonacci 61,8%. Incrocio in prossimità Fibonacci 61,8%; posizione 19,138% del range delle 48 barre precedenti. Livello vicino: 61,8% a 0,754.
+2026-12-23T19:00:00+00:00 · incrocio EMA 3/7 rialzista · prezzo 0,766
+  Area tecnica: prossimità Fibonacci 23,6%. Incrocio in prossimità Fibonacci 23,6%; posizione 42,756% del range delle 48 barre precedenti. Livello vicino: 23,6% a 0,766.
+2026-12-23T19:30:00+00:00 · incrocio EMA 3/7 ribassista · prezzo 0,76
+  Area tecnica: prossimità Fibonacci 38,2%. Incrocio in prossimità Fibonacci 38,2%; posizione 31,979% del range delle 48 barre precedenti. Livello vicino: 38,2% a 0,761.
+2026-12-23T19:45:00+00:00 · incrocio EMA 3/7 rialzista · prezzo 0,769
+  Area tecnica: prossimità Fibonacci 78,6%. Incrocio in prossimità Fibonacci 78,6%; posizione 47,526% del range delle 48 barre precedenti. Livello vicino: 78,6% a 0,769.
+2026-12-23T20:00:00+00:00 · incrocio EMA 3/7 ribassista · prezzo 0,757
+  Area tecnica: prossimità Fibonacci 20%. Incrocio in prossimità Fibonacci 20%; posizione 27,208% del range delle 48 barre precedenti. Livello vicino: 20% a 0,757.
+2026-12-24T14:45:00+00:00 · incrocio EMA 3/7 rialzista · prezzo 0,769
+  Area tecnica: prossimità Fibonacci 78,6%. Incrocio in prossimità Fibonacci 78,6%; posizione 56,639% del range delle 48 barre precedenti. Livello vicino: 78,6% a 0,769.
+2026-12-24T15:15:00+00:00 · incrocio EMA 3/7 ribassista · prezzo 0,754
+  Area tecnica: prossimità Fibonacci 10%. Incrocio in prossimità Fibonacci 10%; posizione 25,933% del range delle 48 barre precedenti. Livello vicino: 10% a 0,755.
+2026-12-24T15:45:00+00:00 · incrocio EMA 3/7 rialzista · prezzo 0,766
+  Area tecnica: prossimità Fibonacci 30%. Incrocio in prossimità Fibonacci 30%; posizione 58,91% del range delle 48 barre precedenti. Livello vicino: 30% a 0,766.
+2026-12-24T16:15:00+00:00 · incrocio EMA 9/21 rialzista · prezzo 0,768
+  Area tecnica: prossimità Fibonacci 90%. Incrocio in prossimità Fibonacci 90%; posizione 62,63% del range delle 48 barre precedenti. Livello vicino: 90% a 0,768.
+2026-12-24T16:30:00+00:00 · incrocio EMA 3/7 ribassista · prezzo 0,756
+  Area tecnica: prossimità Fibonacci 61,8%. Incrocio in prossimità Fibonacci 61,8%; posizione 41,522% del range delle 48 barre precedenti. Livello vicino: 61,8% a 0,756.
+2026-12-24T16:45:00+00:00 · incrocio EMA 9/21 ribassista · prezzo 0,758
+  Area tecnica: prossimità Fibonacci 61,8%. Incrocio in prossimità Fibonacci 61,8%; posizione 44,117% del range delle 48 barre precedenti. Livello vicino: 61,8% a 0,756.
+2026-12-24T17:30:00+00:00 · incrocio EMA 3/7 rialzista · prezzo 0,764
+  Area tecnica: prossimità Fibonacci 80%. Incrocio in prossimità Fibonacci 80%; posizione 56,859% del range delle 48 barre precedenti. Livello vicino: 80% a 0,764.
+2026-12-24T17:30:00+00:00 · incrocio EMA 9/21 rialzista · prezzo 0,764
+  Area tecnica: prossimità Fibonacci 80%. Incrocio in prossimità Fibonacci 80%; posizione 56,859% del range delle 48 barre precedenti. Livello vicino: 80% a 0,764.
+2026-12-24T17:45:00+00:00 · incrocio EMA 3/7 ribassista · prezzo 0,753
+  Area tecnica: prossimità Fibonacci 50%. Incrocio in prossimità Fibonacci 50%; posizione 38,182% del range delle 48 barre precedenti. Livello vicino: 50% a 0,752.
+2026-12-24T17:45:00+00:00 · incrocio EMA 9/21 ribassista · prezzo 0,753
+  Area tecnica: prossimità Fibonacci 50%. Incrocio in prossimità Fibonacci 50%; posizione 38,182% del range delle 48 barre precedenti. Livello vicino: 50% a 0,752.
+2026-12-28T16:30:00+00:00 · incrocio EMA 3/7 rialzista · prezzo 0,731
+  Area tecnica: prossimità Fibonacci 40%. Incrocio in prossimità Fibonacci 40%; posizione 39,367% del range delle 48 barre precedenti. Livello vicino: 40% a 0,728.
+2026-12-28T17:30:00+00:00 · incrocio EMA 9/21 rialzista · prezzo 0,773
+  Area tecnica: prossimità Fibonacci 100%. Incrocio in prossimità Fibonacci 100%; posizione 98,916% del range delle 48 barre precedenti. Livello vicino: 100% a 0,772.
+2026-12-28T18:45:00+00:00 · incrocio EMA 3/7 ribassista · prezzo 0,746
+  Area tecnica: prossimità Fibonacci 40%. Incrocio in prossimità Fibonacci 40%; posizione 57,25% del range delle 48 barre precedenti. Livello vicino: 40% a 0,748.
+2026-12-28T19:15:00+00:00 · incrocio EMA 3/7 rialzista · prezzo 0,752
+  Area tecnica: prossimità Fibonacci 30%. Incrocio in prossimità Fibonacci 30%; posizione 65,75% del range delle 48 barre precedenti. Livello vicino: 30% a 0,753.
+2026-12-28T20:30:00+00:00 · incrocio EMA 3/7 ribassista · prezzo 0,744
+  Area tecnica: prossimità Fibonacci 10%. Incrocio in prossimità Fibonacci 10%; posizione 55,625% del range delle 48 barre precedenti. Livello vicino: 10% a 0,746.
+2026-12-29T15:00:00+00:00 · incrocio EMA 9/21 ribassista · prezzo 0,743
+  Area tecnica: prossimità Fibonacci 30%. Incrocio in prossimità Fibonacci 30%; posizione 53,75% del range delle 48 barre precedenti. Livello vicino: 30% a 0,744.
+2026-12-29T18:15:00+00:00 · incrocio EMA 3/7 rialzista · prezzo 0,736
+  Area tecnica: prossimità Fibonacci 38,2%. Incrocio in prossimità Fibonacci 38,2%; posizione 44,876% del range delle 48 barre precedenti. Livello vicino: 38,2% a 0,736.
+2026-12-29T18:30:00+00:00 · incrocio EMA 3/7 ribassista · prezzo 0,733
+  Area tecnica: prossimità Fibonacci 30%. Incrocio in prossimità Fibonacci 30%; posizione 41,875% del range delle 48 barre precedenti. Livello vicino: 30% a 0,733.
+2026-12-29T18:45:00+00:00 · incrocio EMA 3/7 rialzista · prezzo 0,741
+  Area tecnica: prossimità Fibonacci 50%. Incrocio in prossimità Fibonacci 50%; posizione 51,624% del range delle 48 barre precedenti. Livello vicino: 50% a 0,741.
+2026-12-29T19:45:00+00:00 · incrocio EMA 3/7 ribassista · prezzo 0,735
+  Area tecnica: prossimità Fibonacci 50%. Incrocio in prossimità Fibonacci 50%; posizione 43,812% del range delle 48 barre precedenti. Livello vicino: 50% a 0,734.
+2026-12-29T20:30:00+00:00 · incrocio EMA 3/7 rialzista · prezzo 0,75
+  Area tecnica: prossimità Fibonacci 127,2%. Incrocio in prossimità Fibonacci 127,2%; posizione 57,714% del range delle 48 barre precedenti. Livello vicino: 127,2% a 0,752.
+2026-12-29T20:30:00+00:00 · incrocio EMA 9/21 rialzista · prezzo 0,75
+  Area tecnica: prossimità Fibonacci 127,2%. Incrocio in prossimità Fibonacci 127,2%; posizione 57,714% del range delle 48 barre precedenti. Livello vicino: 127,2% a 0,752.
+
+Analisi tecnica a scopo informativo e didattico; non costituisce un ordine né una previsione certa.

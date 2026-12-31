@@ -1,0 +1,139 @@
+# SIMULAZIONARIO — PROMEMORIA OPERATIVO
+Versione: 2.0
+Data: 2026-12-06
+Destinazione: main
+Stato: regole operative consolidate
+
+## 1. VINCOLI ECONOMICI E FONTI
+- Usare esclusivamente soluzioni gratuite. Non proporre abbonamenti, crediti o API a pagamento.
+- Preferire fonti ufficiali e gratuite, verificandone termini d'uso, copertura, ritardo, schema e valuta.
+- Borsa Italiana è la fonte primaria per i titoli italiani del campione autorizzato.
+- GetMarketHistory è una fonte gratuita aggiuntiva da verificare a monte per il recupero di titoli USA mancanti, inclusi BABA e CLRB. Prima di scaricare: verificare endpoint reale, disponibilità ticker, timeframe, intervallo storico, limiti gratuiti, schema e valuta. Non presumere endpoint o campi e non dichiarare l'acquisizione completata senza file e controlli.
+- Aethereal è fonte integrativa, non un archivio parallelo. Usare soltanto strumenti ammessi dal master e rispettare le limitazioni di ogni dataset.
+- Non usare Yahoo/Stooq per ricostruire o sostituire storico BNP mancante.
+- Una fonte trovata non è automaticamente autorizzata: verificare sempre diritti d'uso e idoneità per il singolo strumento.
+
+## 2. REGOLE DI ESECUZIONE E CODICE TERMUX
+- Quando un'attività richiede un'operazione locale, non fermarsi a una dichiarazione generica di impossibilità: fornire un blocco di codice completo, pronto da copiare in Termux, con controlli preventivi automatici.
+- Se nella risposta si afferma che per procedere serve uno script, un comando o un intervento sul dispositivo dell'utente, allegare nello stesso messaggio il codice completo e immediatamente utilizzabile: non limitarsi a prometterlo o a descriverlo per un messaggio successivo.
+- Quando viene richiesto o fornito codice da copiare/eseguire (in particolare Termux), consegnare SEMPRE un unico file completo, autosufficiente e pronto all'uso, in un solo blocco di codice, così che l'utente possa copiarlo con un unico tasto/azione. Non spezzare il codice in più blocchi, non distribuirlo tra messaggi e non richiedere assemblaggi manuali. Eventuali istruzioni d'uso essenziali vanno fuori dal blocco; il contenuto del file deve essere completo. Se il codice è troppo lungo per un singolo blocco/file, creare un file scaricabile unico quando gli strumenti lo consentono; altrimenti dichiarare chiaramente il limite e proporre la soluzione più vicina senza frammentare silenziosamente.
+- Non chiedere all'utente di scrivere da sé il codice, ricostruire passaggi già noti o cercare manualmente file che lo script può individuare in sicurezza.
+- Il codice deve usare i percorsi e i nomi file già verificati nel contesto; se un percorso non è verificato, includere una ricerca controllata e interrompersi in caso di ambiguità, senza inventare percorsi.
+- Per operazioni di trasferimento, includere nel codice controlli di autenticazione e destinazione, protezione da sovrascrittura/cancellazione, verifica post-trasferimento e report con SHA-256. Usare copy e non sync quando la finalità è aggiungere file senza eliminare oggetti remoti.
+- Prima di fornire codice che esegue scritture, commit, push o upload, rispettare le autorizzazioni esplicite e indicare con precisione quali destinazioni modifica e quali lascia intatte. Il codice non deve ampliare autonomamente il perimetro autorizzato.
+- Il codice deve verificare a monte percorsi, file, dipendenze, connessione/endpoint, identità strumento, schema, limiti della fonte e destinazioni.
+- Se un prerequisito non è soddisfatto, fermarsi prima di scrivere o scaricare dati e indicare il problema preciso.
+- Dopo l'esecuzione, verificare realmente output, conteggi, date, valute, qualità OHLCV, duplicati e SHA-256. Produrre report e registro.
+- Distinguere sempre preparazione, esecuzione e verifica. Non dichiarare completato ciò che non è stato eseguito e verificato.
+- Non chiedere all'utente di ripetere verifiche già disponibili nel contesto.
+- Preferire una procedura unica, integrata e idempotente; evitare cicli di audit ridondanti e passaggi manuali non necessari.
+- Ogni blocco deve dichiarare chiaramente cosa legge, cosa scrive e cosa NON modifica.
+
+## 3. AUTONOMIA E AUTORIZZAZIONI
+- Autonomia tecnica non significa autonomia decisionale.
+- Eseguire il perimetro richiesto, senza ampliarlo. In caso di ambiguità sostanziale, chiedere una sola chiarificazione mirata.
+- Una richiesta di analisi o preparazione non autorizza automaticamente scritture, upload, commit, push, merge o deploy.
+- Questa richiesta autorizza la creazione di questo PROMEMORIA.TXT e del file PERCORSI_TABELLE_DEFINITIVE.txt direttamente su main. Non autorizza altre modifiche a main, merge della PR #59, deploy Render o scritture su MEGA.
+- Per future modifiche a main, attendere un'autorizzazione esplicita che indichi il perimetro.
+
+## 4. GIT, MAIN E RENDER
+- Repository canonico: GIPO1980/simulazionario-bot.
+- main è la base stabile e canonica, non un'area di test.
+- PR #59 resta separata e in shadow/draft finché non approvata. Non effettuare merge o deploy per effetto di questa modifica documentale.
+- Prima di ogni operazione Git, verificare branch, stato, file coinvolti e destinazione.
+- Non modificare Render LIVE, secret o configurazioni senza autorizzazione esplicita.
+- Non eseguire commit/push/merge/deploy non richiesti.
+
+## 5. ARCHIVIO STORICO E INTEGRITÀ
+- Lo storico canonico è append-only e idempotente.
+- Non riscrivere, cancellare, sostituire o riordinare righe storiche esistenti.
+- Non creare archivi prezzi, cataloghi, database, cache, acquisitori, scanner o processi paralleli.
+- Non duplicare barre per la stessa identità di serie e periodo.
+- Conservare ticker, ISIN, venue/listing, mercato, asset class, valuta originale, timeframe, timestamp, fonte, timestamp di acquisizione e metadati di qualità quando disponibili.
+- Nessuna interpolazione, barra sintetica o prezzo inventato.
+- Le correzioni sono copy-forward/versionate; gli originali restano immutati.
+- Prima di integrare dati esterni verificare identità, schema, licenza, copertura per strumento, valuta, OHLCV, date, duplicati e conflitti.
+- La presenza di un file o il conteggio totale delle righe non dimostrano completezza: verificare per singolo strumento/serie.
+
+## 6. IDENTITÀ, PIAZZE E ADR
+- Non deduplicare per nome dell'emittente.
+- Quotazioni su piazze diverse, listing diversi e ADR distinti sono serie distinte e possono avere acquisizioni distinte.
+- BABA NYSE ADR e una eventuale quotazione Alibaba su altra piazza non vanno accorpate.
+- BABA e CLRB devono essere recuperati con una fonte gratuita idonea se assenti dalle fonti già disponibili; non vanno semplicemente esclusi perché una fonte precedente non li conteneva.
+- Una stessa serie ripetuta in report di fonti diverse è una ripetizione di evidenza/acquisizione, non prova che le serie di piazze diverse siano duplicati.
+- Deduplicare soltanto osservazioni della stessa identità di serie e periodo, dopo aver verificato venue/listing, valuta, fonte e compatibilità OHLCV.
+- NASDAQ Composite e NASDAQ-100 sono due benchmark distinti. Non confonderli con le azioni componenti né con la membership storica.
+
+## 7. VALUTE E STRUMENTI
+- Conservare i prezzi nella valuta originale; non convertire valute.
+- USD resta USD. EUR resta EUR.
+- Valute diverse possono riempire esclusivamente campi già esistenti vuoti o a zero secondo le regole specifiche approvate; non creare nuove serie in valuta non autorizzata.
+- Per gli indici conservare l'unità in punti indice e currency nulla/non applicabile quando la fonte non espone una valuta. Non assegnare USD per deduzione.
+- Non confondere azioni, ADR, indici, spot, futures, certificati o altri strumenti.
+- Futures/commodities sono ammessi solo con identità del contratto, exchange, expiry, unità, valuta e metodologia di roll verificate. Un dataset front-month privo di scadenze non è un archivio contract-level.
+
+## 8. CAMPIONE E PRIORITÀ
+- Il perimetro di riferimento è il master canonico main: data/equity_master.csv.
+- Snapshot verificato 2026-12-06: 161 righe dati; 145 EQUITY, 7 INDEX, 9 COMMODITY; 101 strumenti con exchange Borsa Italiana.
+- Le 9 commodities del master main sono BRENT, COPPER, GASOLINE, GOLD, NATGAS, PALLADIUM, PLATINUM, SILVER e WTI. Non aggiungere COCOA, WHEAT o altri strumenti presenti soltanto in branch o dataset esterni.
+- Campione italiano: componenti FTSE MIB e FTSE Italia Mid Cap e gli altri strumenti approvati nel master.
+- Universo Fineco FIXLEV: universo distinto e dinamico, secondo le condizioni già approvate.
+- Un titolo che esce da un indice resta nello storico ma cessa l'alimentazione come componente attivo di quell'indice.
+- Un sottostante che esce dall'universo Fineco resta nello storico e continua a essere alimentato secondo la regola approvata.
+- Priorità di ricostruzione: completare lo storico del campione autorizzato; poi estendere secondo le istruzioni dell'utente. Non proiettare la composizione attuale degli indici sul passato.
+
+## 9. DAILY — TABELLA LOGICA UNICA
+- Obiettivo: una sola tabella storica Daily canonica, con schema documentato e versionato; nessun archivio parallelo per fonte o gruppo.
+- Parquet ZSTD è il formato ottimizzato previsto; CSV è export leggibile/di controllo. Partizioni tecniche sono consentite solo come rappresentazione fisica della stessa tabella logica.
+- Manifest con schema_version, archive_version, record_count, byte_size, SHA-256, copertura temporale, conteggi per strumento/valuta/fonte e run ID.
+- Prima del trasferimento: staging nuovo, rilettura round-trip, confronto chiavi/valori/hash, copertura per serie, test idempotenza e report anomalie.
+- Non promuovere tabelle di staging come canoniche. Non escludere o accorpare righe in base al solo conteggio: listing e ADR distinti restano separati.
+- Gli indici NASDAQ Composite e NASDAQ-100 vanno conservati distinti, dal 2015-01-02 quando la copertura verificata lo consente, in punti indice e senza conversioni.
+- Le quattro commodities già trovate non sono automaticamente approvate: verificare identità e semantica dei contratti rispetto al master.
+
+## 10. MEGA E FILE LOCALI
+- MEGA è destinazione/archivio secondo i percorsi effettivamente verificati nel file PERCORSI_TABELLE_DEFINITIVE.txt.
+- REGOLA PER I DEFINITIVI: quando un archivio/file/dataset viene dichiarato DEFINITIVO e ha superato tutte le verifiche a monte, il trasferimento deve comprendere entrambe le destinazioni: GitHub e MEGA. Non considerare concluso il caricamento definitivo finché entrambe le copie non sono state caricate e verificate (integrità/hash e contenuto).
+- Questa è un'autorizzazione permanente dell'utente per il caricamento su MEGA dei soli artefatti definitivi verificati, nel perimetro e nei percorsi approvati. Non si applica a staging, prove, acquisizioni intermedie o candidati non validati: questi richiedono un'istruzione esplicita separata.
+- Per i definitivi usare la procedura automatizzata disponibile (es. rclone se configurato) con controlli preventivi, destinazione verificata, protezione da sovrascrittura/cancellazione e verifica post-upload SHA-256. Preferire copy e non sync. Se MEGA non è raggiungibile o la verifica fallisce, dichiarare il definitivo NON COMPLETAMENTE PUBBLICATO e non attestare il completamento.
+- Non configurare o usare rclone per trasferimenti diversi dai definitivi verificati senza istruzione esplicita.
+- Non dichiarare un file remoto presente sulla base di un percorso proposto o di un nome cartella.
+- Non sovrascrivere oggetti esistenti; usare versioni nuove e verificare hash dopo il trasferimento.
+- Percorsi locali Termux devono essere controllati prima dell'uso; non presumere che staging con timestamp precedente esista.
+
+## 11. REPORT E REGISTRO
+Ogni procedura deve produrre, quando pertinente:
+- report JSON strutturato;
+- registro TXT leggibile;
+- conteggi per strumento e fonte;
+- prima/ultima data e numero barre;
+- valuta e unità;
+- duplicati, lacune e anomalie OHLCV;
+- SHA-256 dei file prodotti;
+- stato separato per prerequisiti, acquisizione, verifica e trasferimento.
+Non certificare completezza sulla base di totali aggregati.
+
+## 12. PULIZIA E MODIFICHE
+- Non cancellare, spostare, rinominare o sovrascrivere file preesistenti senza autorizzazione specifica.
+- Prima di proporre pulizia, identificare funzione, provenienza, dipendenze, stato Git e utilizzo.
+- Attendere approvazione prima di rimuovere file preesistenti.
+- Correggere soltanto artefatti temporanei creati dall'assistente, senza toccare dati dell'utente.
+
+## 13. COMPORTAMENTO
+- Risposte operative, dirette e concise.
+- Non riproporre soluzioni già scartate.
+- Ammettere gli errori e fornire subito il codice corretto e completo.
+- Non confondere assenza di dati in una fonte con assenza dello strumento.
+- Non confondere righe di report provenienti da fonti diverse con duplicati di listing.
+- Non presentare come completata un'attività non eseguita.
+
+
+## REGOLA VINCOLANTE — FILE LOCALI, NESSUN UPLOAD MANUALE IN CHAT
+- L'utente NON carica file in chat e non deve essere invitato a farlo. Non chiedere allegati, screenshot, copie del contenuto o trasferimenti manuali per rendere accessibili file che sono già nel suo ambiente Termux/MEGA/GitHub.
+- Quando i dati sono già stati acquisiti e si trovano in staging locale, proseguire da quei file: non rifare acquisizioni e non chiedere all'utente di ripetere il lavoro.
+- Se l'assistente dichiara che serve un "ponte operativo", uno script, un comando o un intervento locale per leggere/validare/trasferire file, DEVE allegare nello stesso messaggio il codice completo, autosufficiente e pronto all'esecuzione. Il codice va consegnato in un solo blocco, senza rinviare a messaggi successivi.
+- Lo script deve individuare in sicurezza i file già esistenti usando i percorsi noti e una ricerca controllata; verificare unicità dei risultati, nomi, dimensioni, schema e SHA-256; non sovrascrivere né cancellare; produrre manifest e log. Se trova zero o più corrispondenze del previsto, fermarsi e spiegare l'ambiguità senza richiedere un nuovo download.
+- Preferire strumenti già collegati e accesso diretto a GitHub/MEGA quando disponibili. Se è necessario Termux, fornire il codice completo che opera sui file locali; non chiedere mai all'utente di allegarli alla chat.
+- La limitazione di accesso diretto alla memoria del telefono non giustifica una risposta senza codice: ogni volta che viene menzionato un ponte operativo, il relativo codice deve essere incluso immediatamente.
+
+FINE PROMEMORIA

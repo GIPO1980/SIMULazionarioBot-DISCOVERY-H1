@@ -1,0 +1,2290 @@
+AUDIT ABBINAMENTO PALETTE BUSINESS
+MODALITA: SOLA LETTURA
+ROOT: /data/data/com.termux/files/home/DISCOVERY_1H
+
+==========================================================================================
+FILE: /data/data/com.termux/files/home/DISCOVERY_1H/rdx_strategy_pro.py
+STATO: PRESENTE
+BYTE: 99299
+SHA256: b515c7ce0a0eeafcbf98af11d07462cbd373f746243be5bdbfb2a444f9a349ed
+RIGHE: 2270
+
+--- GENERAZIONE PDF: 23 corrispondenze ---
+...
+  424:     from matplotlib.lines import Line2D
+  425:     from matplotlib.patches import Rectangle
+  426:     from reportlab.lib.pagesizes import A4, landscape
+  427:     from reportlab.lib import colors
+  428:     from reportlab.lib.styles import ParagraphStyle
+  429:     from reportlab.lib.enums import TA_CENTER, TA_LEFT
+  430:     from reportlab.pdfgen import canvas
+  431:     from reportlab.platypus import Paragraph
+  432:     from reportlab.lib.utils import ImageReader
+  433: 
+  434:     # Una sola analisi: tutti gli elementi del documento dipendono
+...
+ 1692:     pdf.setSubject("Analisi tecnica H1 - barre chiuse")
+ 1693: 
+ 1694:     title_style = ParagraphStyle(
+ 1695:         "RDXTitle", fontName="Helvetica-Bold", fontSize=19,
+ 1696:         leading=23, textColor=colors.HexColor("#18334D"),
+ 1697:         spaceAfter=8,
+ 1698:     )
+ 1699:     subtitle_style = ParagraphStyle(
+ 1700:         "RDXSubtitle", fontName="Helvetica", fontSize=10,
+ 1701:         leading=14, textColor=colors.HexColor("#536779"),
+ 1702:     )
+ 1703:     body_style = ParagraphStyle(
+ 1704:         "RDXBody", fontName="Helvetica", fontSize=9.2,
+ 1705:         leading=13.2, textColor=colors.HexColor("#263746"),
+ 1706:         spaceAfter=8,
+ 1707:     )
+ 1708:     small_style = ParagraphStyle(
+ 1709:         "RDXSmall", fontName="Helvetica", fontSize=8,
+ 1710:         leading=11, textColor=colors.HexColor("#536779"),
+ 1711:     )
+ 1712:     chart_text_style = ParagraphStyle(
+ 1713:         "RDXChartText", fontName="Helvetica", fontSize=8.5,
+ 1714:         leading=11.2, textColor=colors.HexColor("#263746"),
+ 1715:     )
+ 1716:     center_style = ParagraphStyle(
+ 1717:         "RDXCenter", parent=title_style, alignment=TA_CENTER,
+ 1718:     )
+ 1719: 
+ 1720:     def paragraph(text, x, y_top, width, style=body_style):
+ 1721:         p = Paragraph(text, style)
+ 1722:         _, height = p.wrap(width, page_h)
+ 1723:         p.drawOn(pdf, x, y_top - height)
+ 1724:         return y_top - height
+ 1725: 
+...
+ 1734:         pdf.setFont("Helvetica", 7)
+ 1735:         pdf.setFillColor(colors.HexColor("#647687"))
+ 1736:         pdf.drawString(36, 17, "SIMULazionario · RDX Strategy Pro · H1")
+ 1737:         if page_number is not None:
+ 1738:             pdf.drawRightString(page_w - 36, 17, f"Pagina {page_number}")
+ 1739: 
+ 1740:         # LOGO SMART: angolo superiore destro, bordi a filo foglio.
+...
+ 1796:         for item in paragraphs:
+ 1797:             item_text = str(item)
+ 1798:             pending = [Paragraph(item_text, body_style)]
+ 1799:             force_first_split = len(item_text) >= 3000
+ 1800: 
+...
+ 1829:                             )
+ 1830: 
+ 1831:                         first.drawOn(pdf, 42, y - first_height)
+ 1832:                         y -= first_height + 5
+ 1833: 
+...
+ 1839: 
+ 1840:                 if height <= available:
+ 1841:                     part.drawOn(pdf, 42, y - height)
+ 1842:                     y -= height + 5
+ 1843:                     continue
+...
+ 1863:                     )
+ 1864: 
+ 1865:                 first.drawOn(pdf, 42, y - first_height)
+ 1866:                 y -= first_height + 5
+ 1867:                 pending = list(pieces[1:]) + pending
+...
+ 1941:     pdf.setFont("Helvetica", 8)
+ 1942:     pdf.setFillColor(colors.HexColor("#667788"))
+ 1943:     pdf.drawCentredString(
+ 1944:         page_w / 2, 67,
+ 1945:         "Rapporto generato dai dati H1 già acquisiti da Yahoo Discovery",
+ 1946:     )
+ 1947:     pdf.drawCentredString(
+ 1948:         page_w / 2, 51,
+ 1949:         "Nessuna acquisizione aggiuntiva · nessuna barra incompleta",
+
+--- COLORI E STILI: 57 corrispondenze ---
+...
+   70:         return {"status": "NO_ALTERNATING_SWING", "pivots": pivots,
+   71:                 "direction": None, "levels": []}
+   72:     bullish = first["kind"] == "LOW" and last["kind"] == "HIGH"
+   73:     low_pivot, high_pivot = (first, last) if bullish else (last, first)
+   74:     low_price, high_price = low_pivot["price"], high_pivot["price"]
+   75:     span = high_price - low_price
+...
+   79:     levels: list[dict[str, Any]] = []
+   80:     for ratio, label in FIB_RETRACEMENTS + FIB_INTERMEDIATE:
+   81:         price = high_price - span * ratio if bullish else low_price + span * ratio
+   82:         levels.append({"ratio": ratio, "label": label, "price": float(price),
+   83:                        "kind": "RETRACEMENT", "standard": (ratio, label) in FIB_RETRACEMENTS})
+   84:     for ratio, label in FIB_EXTENSIONS:
+   85:         price = high_price + span * (ratio - 1.0) if bullish else low_price - span * (ratio - 1.0)
+   86:         levels.append({"ratio": ratio, "label": label, "price": float(price),
+   87:                        "kind": "EXTENSION", "standard": True})
+...
+   89:     return {
+   90:         "status": "CONFIRMED_SWING",
+   91:         "direction": "BULLISH_IMPULSE" if bullish else "BEARISH_IMPULSE",
+   92:         "low": {"price": low_price, "time": low_pivot["time"]},
+   93:         "high": {"price": high_price, "time": high_pivot["time"]},
+...
+  166: 
+  167: 
+  168: def _historical_crossovers(frame: pd.DataFrame, series: dict[int, pd.Series],
+  169:                            atr_series: pd.Series) -> list[dict[str, Any]]:
+  170:     raw_events: list[dict[str, Any]] = []
+...
+  246:         else:
+  247:             cross = "NONE"
+  248:         vote = "BULLISH" if current_fast > current_slow else "BEARISH" if current_fast < current_slow else "NEUTRAL"
+  249:         pair_results[f"{fast_span}/{slow_span}"] = {
+  250:             "fast": current_fast, "slow": current_slow, "vote": vote,
+...
+  253:         }
+  254: 
+  255:     bullish = sum(x["vote"] == "BULLISH" for x in pair_results.values())
+  256:     bearish = sum(x["vote"] == "BEARISH" for x in pair_results.values())
+  257:     direction = "BULLISH" if bullish > bearish else "BEARISH" if bearish > bullish else "MIXED"
+  258: 
+  259:     delta = close.diff()
+...
+  269:     fib = _fibonacci_analysis(f)
+  270:     current_zone = _zone_context(f, float(close.iloc[-1]), float(atr.iloc[-1]), fib)
+  271:     cross_events = _historical_crossovers(f, series, atr)
+  272:     volume_mean = pd.to_numeric(f["volume"], errors="coerce").rolling(20, min_periods=5).mean()
+  273:     volume_ratio = (float(f["volume"].iloc[-1]) / float(volume_mean.iloc[-1])
+...
+  281:         "last_bar_open_utc": f.index[-1].isoformat(),
+  282:         "last_close": float(close.iloc[-1]),
+  283:         "direction": direction, "bullish_pairs": bullish,
+  284:         "bearish_pairs": bearish, "pairs": pair_results,
+  285:         "ema": ema_data,
+  286:         "rsi14": float(rsi.iloc[-1]),
+...
+  291:         "fibonacci": fib,
+  292:         "current_zone": current_zone,
+  293:         "crossover_history": cross_events,
+  294:         "bar_policy": "ONLY_CLOSED_H1_BARS",
+  295:         "acquisition_count_by_rdx": 0,
+...
+  314:             return "non disponibile"
+  315: 
+  316:     direction_map = {"BULLISH": "rialzista", "BEARISH": "ribassista", "MIXED": "misto"}
+  317:     cross_map = {"NONE": "nessun nuovo incrocio", "CROSS_UP": "incrocio rialzista", "CROSS_DOWN": "incrocio ribassista"}
+  318:     quality_map = {
+...
+  330:         f"Barre analizzate: {result.get('bars_closed', 'non disponibile')}",
+  331:         f"Ultima chiusura: {number(result.get('last_close'))}",
+  332:         f"Quadro delle medie esponenziali: {it(result.get('direction'), direction_map)} · {result.get('bullish_pairs', 0)} coppie rialziste e {result.get('bearish_pairs', 0)} ribassiste su quattro",
+  333:         "", "INCROCI DELLE MEDIE ESPONENZIALI",
+  334:     ]
+...
+  377:         lines.append("Livelli non calcolati: occorrono almeno due swing alternati e confermati.")
+  378:     lines.extend(["", "CRONOLOGIA DEGLI INCROCI · CONTESTO STORICO"])
+  379:     history = result.get("crossover_history") or []
+  380:     if history:
+  381:         for event in history:
+...
+  426:     from reportlab.lib.pagesizes import A4, landscape
+  427:     from reportlab.lib import colors
+  428:     from reportlab.lib.styles import ParagraphStyle
+  429:     from reportlab.lib.enums import TA_CENTER, TA_LEFT
+  430:     from reportlab.pdfgen import canvas
+...
+  586:                 "CMF positivo" if cmf > 0 else
+  587:                 "CMF negativo" if cmf < 0 else
+  588:                 "CMF neutrale"
+  589:             )
+  590:         if mfi is not None:
+...
+  688:             )
+  689: 
+  690:         if direction == "BULLISH_IMPULSE":
+  691:             story.append(
+  692:                 "Per un impulso rialzista, i ritracciamenti rappresentano "
+...
+  847:                 "questi estremi possono diventare riferimenti tecnici."
+  848:             ),
+  849:             "Bullish Break & Retest": (
+  850:                 "Che cos'è: una rottura rialzista seguita dal ritorno "
+  851:                 "verso la resistenza superata. Come funziona: verifica "
+...
+  854:                 "in supporto, ma la tenuta va verificata."
+  855:             ),
+  856:             "Bearish Break & Retest": (
+  857:                 "Che cos'è: una rottura ribassista seguita dal ritorno "
+  858:                 "verso il supporto violato. Come funziona: verifica "
+...
+  907:             status_label = status_it.get(status, status)
+  908:             direction_raw = str(item.get("direction", "non definita"))
+  909:             direction = {"bullish": "rialzista", "bearish": "ribassista", "neutral": "neutrale"}.get(direction_raw, direction_raw)
+  910:             evidence = item.get("evidence") or {}
+  911: 
+...
+  982: 
+  983:         # Concordanze e contraddizioni con gli indicatori esistenti.
+  984:         bullish_patterns = sum(
+  985:             1 for p in patterns
+  986:             if p.get("status") in ("detected", "awaiting_confirmation", "confirmed")
+  987:             and p.get("direction") == "bullish"
+  988:         )
+  989:         bearish_patterns = sum(
+  990:             1 for p in patterns
+  991:             if p.get("status") in ("detected", "awaiting_confirmation", "confirmed")
+  992:             and p.get("direction") == "bearish"
+  993:         )
+  994: 
+...
+  997:         signal_value = float(result.get("macd_signal", 0))
+  998:         ema_raw = str(result.get("direction", "MIXED"))
+  999:         ema_direction = {"BULLISH": "rialzista", "BEARISH": "ribassista", "MIXED": "mista"}.get(ema_raw, ema_raw)
+ 1000:         volume_ratio = result.get("volume_ratio_20")
+ 1001:         vi_data = result.get("volume_intelligence", {})
+...
+ 1003:         out.append("<b>Conferme e contraddizioni tra struttura e indicatori</b>")
+ 1004:         out.append(
+ 1005:             f"Pattern direzionali rilevati: {bullish_patterns} rialzisti "
+ 1006:             f"e {bearish_patterns} ribassisti. Questi conteggi non "
+ 1007:             "attribuiscono automaticamente un peso uguale alle "
+ 1008:             "configurazioni."
+ 1009:         )
+ 1010: 
+ 1011:         if bullish_patterns > bearish_patterns:
+ 1012:             structural = "rialzista"
+ 1013:         elif bearish_patterns > bullish_patterns:
+ 1014:             structural = "ribassista"
+ 1015:         else:
+...
+ 1113:         quality = item["quality"]
+ 1114: 
+ 1115:         if vote == "BULLISH":
+ 1116:             direction_text = (
+ 1117:                 f"La EMA {fast} si trova sopra la EMA {slow}: "
+ 1118:                 "la componente più rapida prevale su quella più lenta."
+ 1119:             )
+ 1120:         elif vote == "BEARISH":
+ 1121:             direction_text = (
+ 1122:                 f"La EMA {fast} si trova sotto la EMA {slow}: "
+...
+ 1692:     pdf.setSubject("Analisi tecnica H1 - barre chiuse")
+ 1693: 
+ 1694:     title_style = ParagraphStyle(
+ 1695:         "RDXTitle", fontName="Helvetica-Bold", fontSize=19,
+ 1696:         leading=23, textColor=colors.HexColor("#18334D"),
+ 1697:         spaceAfter=8,
+ 1698:     )
+ 1699:     subtitle_style = ParagraphStyle(
+ 1700:         "RDXSubtitle", fontName="Helvetica", fontSize=10,
+ 1701:         leading=14, textColor=colors.HexColor("#536779"),
+ 1702:     )
+ 1703:     body_style = ParagraphStyle(
+ 1704:         "RDXBody", fontName="Helvetica", fontSize=9.2,
+ 1705:         leading=13.2, textColor=colors.HexColor("#263746"),
+ 1706:         spaceAfter=8,
+ 1707:     )
+ 1708:     small_style = ParagraphStyle(
+ 1709:         "RDXSmall", fontName="Helvetica", fontSize=8,
+ 1710:         leading=11, textColor=colors.HexColor("#536779"),
+ 1711:     )
+ 1712:     chart_text_style = ParagraphStyle(
+ 1713:         "RDXChartText", fontName="Helvetica", fontSize=8.5,
+ 1714:         leading=11.2, textColor=colors.HexColor("#263746"),
+ 1715:     )
+ 1716:     center_style = ParagraphStyle(
+ 1717:         "RDXCenter", parent=title_style, alignment=TA_CENTER,
+ 1718:     )
+...
+ 1725: 
+ 1726:     def page_header(title, subtitle=None, page_number=None):
+ 1727:         pdf.setFillColor(colors.HexColor("#18334D"))
+ 1728:         pdf.rect(0, page_h - 9, page_w, 9, fill=1, stroke=0)
+ 1729:         paragraph(safe(title), 35, page_h - 29, page_w - 70, title_style)
+ 1730:         if subtitle:
+ 1731:             paragraph(safe(subtitle), 36, page_h - 58, page_w - 72, subtitle_style)
+ 1732:         pdf.setStrokeColor(colors.HexColor("#D7E0E7"))
+ 1733:         pdf.line(35, 29, page_w - 35, 29)
+ 1734:         pdf.setFont("Helvetica", 7)
+ 1735:         pdf.setFillColor(colors.HexColor("#647687"))
+ 1736:         pdf.drawString(36, 17, "SIMULazionario · RDX Strategy Pro · H1")
+ 1737:         if page_number is not None:
+...
+ 1872: 
+ 1873:     # PAGINA 1: COPERTINA CON LOGO UFFICIALE
+ 1874:     pdf.setFillColor(colors.HexColor("#F6F8FA"))
+ 1875:     pdf.rect(0, 0, page_w, page_h, fill=1, stroke=0)
+ 1876:     pdf.setFillColor(colors.HexColor("#18334D"))
+ 1877:     pdf.rect(0, page_h - 13, page_w, 13, fill=1, stroke=0)
+ 1878: 
+...
+ 1924:     )
+ 1925: 
+ 1926:     pdf.setFillColor(colors.HexColor("#FFFFFF"))
+ 1927:     pdf.roundRect(110, 105, page_w - 220, 112, 12, fill=1, stroke=0)
+ 1928: 
+...
+ 1933:         f"Prezzo di chiusura: <b>{fmt_html(price)}</b>",
+ 1934:         f"Quadro EMA: <b>{safe(result['direction'])}</b> · "
+ 1935:         f"{result['bullish_pairs']} rialziste / {result['bearish_pairs']} ribassiste",
+ 1936:     ]
+ 1937:     y = 198
+...
+ 1940: 
+ 1941:     pdf.setFont("Helvetica", 8)
+ 1942:     pdf.setFillColor(colors.HexColor("#667788"))
+ 1943:     pdf.drawCentredString(
+ 1944:         page_w / 2, 67,
+...
+ 2097:     ordered_patterns = sorted(all_patterns, key=lambda p: priority.get(str(p.get("status", "")), 4))
+ 2098:     active_patterns = [p for p in ordered_patterns if p.get("status") in ("detected", "awaiting_confirmation")]
+ 2099:     bullish = result["bullish_pairs"]
+ 2100:     bearish = result["bearish_pairs"]
+ 2101:     rsi = float(result["rsi14"])
+ 2102:     macd = float(result["macd"])
+...
+ 2112:             name = safe(item.get("name", "Configurazione H1"))
+ 2113:             status = "rilevata" if item.get("status") == "detected" else "in attesa di conferma"
+ 2114:             direction = {"bullish": "rialzista", "bearish": "ribassista", "neutral": "neutrale"}.get(str(item.get("direction", "")), safe(item.get("direction", "non definita")))
+ 2115:             synthesis.append(f"<b>{name}</b> · {status} · direzione {direction}.")
+ 2116:             evidence = item.get("evidence") or {}
+...
+ 2146:     synthesis.append("<b>Confronto con gli indicatori</b>")
+ 2147:     synthesis.append(
+ 2148:         f"Le quattro coppie EMA mostrano {bullish} prevalenze rialziste e {bearish} ribassiste; "
+ 2149:         f"il quadro complessivo è {safe(str(result['direction']).replace('_', ' ').lower())}. "
+ 2150:         "Le medie descrivono il contesto, ma non sostituiscono le evidenze dei pattern e dei livelli H1."
+
+--- INDICATORI E INTERPRETAZIONI: 276 corrispondenze ---
+...
+   16: 
+   17: from discovery_h1_validation import validate_frame, STEP
+   18: from rdx.engine.volume_intelligence import analyze_volume, persist_sample
+   19: 
+   20: EMA_PAIRS = ((3, 7), (9, 21), (50, 100), (150, 200))
+   21: EMA_PERIODS = tuple(x for pair in EMA_PAIRS for x in pair)
+   22: 
+   23: FIB_RETRACEMENTS = ((0.0, "0%"), (0.236, "23,6%"), (0.382, "38,2%"),
+...
+   32: def _confirmed_pivots(frame: pd.DataFrame, left: int = PIVOT_LEFT,
+   33:                       right: int = PIVOT_RIGHT) -> list[dict[str, Any]]:
+   34:     """Pivot locali confermati solo dopo right barre chiuse; niente look-ahead."""
+   35:     highs = pd.to_numeric(frame["high"], errors="coerce").to_numpy(dtype=float)
+   36:     lows = pd.to_numeric(frame["low"], errors="coerce").to_numpy(dtype=float)
+...
+   61: 
+   62: 
+   63: def _fibonacci_analysis(frame: pd.DataFrame) -> dict[str, Any]:
+   64:     pivots = _confirmed_pivots(frame)
+   65:     if len(pivots) < 2:
+...
+   70:         return {"status": "NO_ALTERNATING_SWING", "pivots": pivots,
+   71:                 "direction": None, "levels": []}
+   72:     bullish = first["kind"] == "LOW" and last["kind"] == "HIGH"
+   73:     low_pivot, high_pivot = (first, last) if bullish else (last, first)
+   74:     low_price, high_price = low_pivot["price"], high_pivot["price"]
+   75:     span = high_price - low_price
+...
+   79:     levels: list[dict[str, Any]] = []
+   80:     for ratio, label in FIB_RETRACEMENTS + FIB_INTERMEDIATE:
+   81:         price = high_price - span * ratio if bullish else low_price + span * ratio
+   82:         levels.append({"ratio": ratio, "label": label, "price": float(price),
+   83:                        "kind": "RETRACEMENT", "standard": (ratio, label) in FIB_RETRACEMENTS})
+   84:     for ratio, label in FIB_EXTENSIONS:
+   85:         price = high_price + span * (ratio - 1.0) if bullish else low_price - span * (ratio - 1.0)
+   86:         levels.append({"ratio": ratio, "label": label, "price": float(price),
+   87:                        "kind": "EXTENSION", "standard": True})
+...
+   89:     return {
+   90:         "status": "CONFIRMED_SWING",
+   91:         "direction": "BULLISH_IMPULSE" if bullish else "BEARISH_IMPULSE",
+   92:         "low": {"price": low_price, "time": low_pivot["time"]},
+   93:         "high": {"price": high_price, "time": high_pivot["time"]},
+...
+   96: 
+   97: 
+   98: def _zone_context(frame: pd.DataFrame, price: float, atr_value: float,
+   99:                   fib: dict[str, Any]) -> dict[str, Any]:
+  100:     prior = frame.iloc[:-1].tail(48)
+...
+  106:     width = max(ceiling - floor, 1e-12)
+  107:     position = min(1.0, max(0.0, (price - floor) / width))
+  108:     tolerance = max((atr_value if math.isfinite(atr_value) else 0.0) * 0.35,
+  109:                     abs(price) * 0.001)
+  110:     false_up = float(current["high"]) > ceiling and price <= ceiling
+  111:     false_down = float(current["low"]) < floor and price >= floor
+  112:     breakout_up = price > ceiling
+  113:     breakout_down = price < floor
+  114:     congestion = math.isfinite(atr_value) and atr_value > 0 and width <= atr_value * 8.0
+  115:     if false_up:
+  116:         market_state = "FALSE_BREAKOUT_UP"
+  117:     elif false_down:
+  118:         market_state = "FALSE_BREAKOUT_DOWN"
+  119:     elif breakout_up:
+  120:         market_state = "BREAKOUT_UP"
+  121:     elif breakout_down:
+  122:         market_state = "BREAKOUT_DOWN"
+  123:     elif congestion:
+  124:         market_state = "CONGESTION"
+...
+  130:         if abs(price - nearest["price"]) > tolerance:
+  131:             nearest = None
+  132:     near_support = abs(price - floor) <= tolerance
+  133:     near_resistance = abs(price - ceiling) <= tolerance
+  134:     if nearest:
+  135:         zone = f"prossimità Fibonacci {nearest['label']}"
+  136:     elif false_up:
+  137:         zone = "falso breakout rialzista"
+  138:     elif false_down:
+  139:         zone = "falso breakout ribassista"
+  140:     elif breakout_up:
+  141:         zone = "breakout sopra la resistenza recente"
+  142:     elif breakout_down:
+  143:         zone = "breakdown sotto il supporto recente"
+  144:     elif near_support:
+  145:         zone = "area di supporto / minimo del range recente"
+  146:     elif near_resistance:
+  147:         zone = "area di resistenza / massimo del range recente"
+  148:     elif congestion:
+  149:         zone = "area di congestione / compressione"
+...
+  158:         "range_low": floor, "range_high": ceiling,
+  159:         "range_position_pct": position * 100.0,
+  160:         "nearest_fibonacci": (None if nearest is None else
+  161:             {"label": nearest["label"], "price": nearest["price"],
+  162:              "distance": abs(price-nearest["price"])}),
+...
+  167: 
+  168: def _historical_crossovers(frame: pd.DataFrame, series: dict[int, pd.Series],
+  169:                            atr_series: pd.Series) -> list[dict[str, Any]]:
+  170:     raw_events: list[dict[str, Any]] = []
+  171:     for fast_span, slow_span in EMA_PAIRS:
+  172:         fast = series[fast_span].to_numpy(dtype=float)
+  173:         slow = series[slow_span].to_numpy(dtype=float)
+...
+  185:         i = item["index"]
+  186:         historical = frame.iloc[:i+1]
+  187:         fib_at_event = _fibonacci_analysis(historical)
+  188:         event_price = float(historical["close"].iloc[-1])
+  189:         atr_value = float(atr_series.iloc[i])
+  190:         zone = _zone_context(historical.tail(48), event_price, atr_value, fib_at_event)
+  191:         events.append({
+  192:             "time_utc": frame.index[i].isoformat(),
+...
+  194:             "zone": zone["zone"], "comment": zone["comment"],
+  195:             "range_low": zone["range_low"], "range_high": zone["range_high"],
+  196:             "nearest_fibonacci": zone["nearest_fibonacci"],
+  197:         })
+  198:     return events
+...
+  223: 
+  224:     close = pd.to_numeric(f["close"], errors="coerce")
+  225:     ema_data: dict[str, Any] = {}
+  226:     series: dict[int, pd.Series] = {}
+  227:     for span in EMA_PERIODS:
+  228:         values = close.ewm(span=span, adjust=False, min_periods=1).mean()
+  229:         series[span] = values
+  230:         ema_data[str(span)] = {
+  231:             "value": float(values.iloc[-1]),
+  232:             "bars_available": int(len(f)),
+...
+  236: 
+  237:     pair_results: dict[str, Any] = {}
+  238:     for fast_span, slow_span in EMA_PAIRS:
+  239:         fast, slow = series[fast_span], series[slow_span]
+  240:         previous_fast, previous_slow = float(fast.iloc[-2]), float(slow.iloc[-2])
+...
+  246:         else:
+  247:             cross = "NONE"
+  248:         vote = "BULLISH" if current_fast > current_slow else "BEARISH" if current_fast < current_slow else "NEUTRAL"
+  249:         pair_results[f"{fast_span}/{slow_span}"] = {
+  250:             "fast": current_fast, "slow": current_slow, "vote": vote,
+...
+  253:         }
+  254: 
+  255:     bullish = sum(x["vote"] == "BULLISH" for x in pair_results.values())
+  256:     bearish = sum(x["vote"] == "BEARISH" for x in pair_results.values())
+  257:     direction = "BULLISH" if bullish > bearish else "BEARISH" if bearish > bullish else "MIXED"
+  258: 
+  259:     delta = close.diff()
+...
+  261:     loss = (-delta.clip(upper=0)).ewm(alpha=1/14, adjust=False).mean()
+  262:     rs = gain / loss.replace(0, np.nan)
+  263:     rsi = (100 - 100 / (1 + rs)).fillna(100.0)
+  264:     macd = close.ewm(span=12, adjust=False).mean() - close.ewm(span=26, adjust=False).mean()
+  265:     macd_signal = macd.ewm(span=9, adjust=False).mean()
+  266:     high, low = f["high"], f["low"]
+  267:     tr = pd.concat([high-low, (high-close.shift()).abs(), (low-close.shift()).abs()], axis=1).max(axis=1)
+  268:     atr = tr.ewm(alpha=1/14, adjust=False).mean()
+  269:     fib = _fibonacci_analysis(f)
+  270:     current_zone = _zone_context(f, float(close.iloc[-1]), float(atr.iloc[-1]), fib)
+  271:     cross_events = _historical_crossovers(f, series, atr)
+  272:     volume_mean = pd.to_numeric(f["volume"], errors="coerce").rolling(20, min_periods=5).mean()
+  273:     volume_ratio = (float(f["volume"].iloc[-1]) / float(volume_mean.iloc[-1])
+...
+  281:         "last_bar_open_utc": f.index[-1].isoformat(),
+  282:         "last_close": float(close.iloc[-1]),
+  283:         "direction": direction, "bullish_pairs": bullish,
+  284:         "bearish_pairs": bearish, "pairs": pair_results,
+  285:         "ema": ema_data,
+  286:         "rsi14": float(rsi.iloc[-1]),
+  287:         "macd": float(macd.iloc[-1]),
+  288:         "macd_signal": float(macd_signal.iloc[-1]),
+  289:         "atr14": float(atr.iloc[-1]),
+  290:         "volume_ratio_20": volume_ratio,
+  291:         "fibonacci": fib,
+  292:         "current_zone": current_zone,
+  293:         "crossover_history": cross_events,
+...
+  314:             return "non disponibile"
+  315: 
+  316:     direction_map = {"BULLISH": "rialzista", "BEARISH": "ribassista", "MIXED": "misto"}
+  317:     cross_map = {"NONE": "nessun nuovo incrocio", "CROSS_UP": "incrocio rialzista", "CROSS_DOWN": "incrocio ribassista"}
+  318:     quality_map = {
+  319:         "INSUFFICIENT_WARMUP": "storico insufficiente",
+...
+  330:         f"Barre analizzate: {result.get('bars_closed', 'non disponibile')}",
+  331:         f"Ultima chiusura: {number(result.get('last_close'))}",
+  332:         f"Quadro delle medie esponenziali: {it(result.get('direction'), direction_map)} · {result.get('bullish_pairs', 0)} coppie rialziste e {result.get('bearish_pairs', 0)} ribassiste su quattro",
+  333:         "", "INCROCI DELLE MEDIE ESPONENZIALI",
+  334:     ]
+  335:     for key, value in (result.get("pairs") or {}).items():
+  336:         lines.append(
+  337:             f"EMA {key}: {it(value.get('vote'), direction_map)} · "
+  338:             f"{it(value.get('cross'), cross_map)} · qualità {it(value.get('quality'), quality_map)} · "
+  339:             f"valori {number(value.get('fast'))}/{number(value.get('slow'))}"
+  340:         )
+  341:     lines.extend(["", "QUALITÀ E DISPONIBILITÀ DELLE MEDIE"])
+  342:     for span in EMA_PERIODS:
+  343:         item = (result.get("ema") or {}).get(str(span), {})
+  344:         lines.append(
+  345:             f"EMA {span}: {number(item.get('value'))} · {it(item.get('quality'), quality_map)} · "
+  346:             f"barre disponibili {item.get('bars_available', 'N/D')} su "
+  347:             f"{item.get('warmup_required_for_stability', 'N/D')} richieste per stabilità"
+  348:         )
+  349:     lines.extend([
+  350:         "", f"RSI a quattordici periodi: {number(result.get('rsi14'), 4)}",
+  351:         f"MACD: {number(result.get('macd'))} · linea di segnale: {number(result.get('macd_signal'))}",
+  352:         f"ATR a quattordici periodi: {number(result.get('atr14'))}",
+  353:         f"Volume relativo alla media di venti barre: {number(result.get('volume_ratio_20'), 4)} volte" if result.get("volume_ratio_20") is not None else "Volume relativo: non disponibile",
+  354:         "", "VOLUMI E PARTECIPAZIONE",
+...
+  357:         f"Flusso Chaikin a venti periodi: {number(vi.get('cmf20'), 4)} · indice di flusso monetario a quattordici periodi: {number(vi.get('mfi14'), 4)}" if vi.get("cmf20") is not None and vi.get("mfi14") is not None else "Flusso Chaikin e indice di flusso monetario: storico insufficiente o dato non disponibile",
+  358:         f"Volume cumulativo: {number(vi.get('obv'))} · variazione su cinque barre: {number(vi.get('obv_change_5'))}" if vi.get("obv") is not None else "Volume cumulativo: non disponibile",
+  359:         f"Volumi su barre rialziste/ribassiste (20): {number(vi.get('up_volume20'))} / {number(vi.get('down_volume20'))}",
+  360:         f"Prezzo medio ponderato per i volumi della sessione: {number(vi.get('vwap_session'))} · posizione {it(vi.get('vwap_position'))}" if vi.get("vwap_session") is not None else "Prezzo medio ponderato per i volumi della sessione: non disponibile",
+  361:         f"Campione archiviato: {result['sample_archive'].get('bars_stored', 'N/D')} barre · impronta SHA-256 {result['sample_archive'].get('frame_sha256', 'N/D')}" if result.get("sample_archive") else "Campione non archiviato (test o analisi non persistente).",
+  362:         "Lettura dei volumi ricavata da OHLCV: è una stima statistica, non misura gli ordini bid/ask.",
+  363:         f"Zona tecnica attuale: {it(zone.get('zone'))} · contesto {it(zone.get('market_state'))}",
+  364:         f"Intervallo recente: {number(zone.get('range_low'))} – {number(zone.get('range_high'))}",
+  365:         "", "LIVELLI FIBONACCI · SWING CONFERMATO",
+  366:     ])
+  367:     fib = result.get("fibonacci") or {}
+  368:     if fib.get("status") == "CONFIRMED_SWING":
+  369:         lines.append(f"Movimento di riferimento: {it(fib.get('direction'), direction_map)} · minimo {number((fib.get('low') or {}).get('price'))} · massimo {number((fib.get('high') or {}).get('price'))}")
+...
+  375:             lines.append(f"{kind} {label}: {number(level.get('price'))} · {suffix}")
+  376:     else:
+  377:         lines.append("Livelli non calcolati: occorrono almeno due swing alternati e confermati.")
+  378:     lines.extend(["", "CRONOLOGIA DEGLI INCROCI · CONTESTO STORICO"])
+  379:     history = result.get("crossover_history") or []
+  380:     if history:
+  381:         for event in history:
+  382:             direction = "rialzista" if event.get("direction") == "CROSS_UP" else "ribassista"
+  383:             lines.append(f"{event.get('time_utc', 'N/D')} · incrocio EMA {event.get('pair', 'N/D')} {direction} · prezzo {number(event.get('price'))}")
+  384:             lines.append(f"  Area tecnica: {event.get('zone', 'N/D')}. {event.get('comment', '')}")
+  385:     else:
+  386:         lines.append("Nel campione disponibile non sono stati rilevati incroci EMA.")
+  387:     lines.extend(["", "Analisi tecnica a scopo informativo e didattico; non costituisce un ordine né una previsione certa."])
+  388:     return "\n".join(lines)
+...
+  406:     """
+  407:     RDX Strategy Pro:
+  408:     PDF unico A4 landscape, copertina, quattro grafici EMA,
+  409:     approfondimento Volume Intelligence, Fibonacci e sintesi.
+  410:     Utilizza esclusivamente il dataframe H1 già acquisito da Discovery.
+  411:     """
+...
+  459:             closed_for_archive.index <= pd.Timestamp(result["last_bar_open_utc"])
+  460:         ].copy()
+  461:         result["sample_archive"] = persist_sample(
+  462:             symbol.strip(), closed_for_archive
+  463:         )
+...
+  499: 
+  500:     vi = result.get("volume_intelligence", {})
+  501:     fib = result.get("fibonacci", {})
+  502:     pairs = result.get("pairs", {})
+  503:     price = float(result["last_close"])
+...
+  544:                 f"{fmt_html(rvol, 2)} volte la media recente. Un movimento dei "
+  545:                 "prezzi accompagnato da scambi ridotti può avere una "
+  546:                 "conferma meno robusta."
+  547:             )
+  548:         else:
+...
+  572:                 paragraphs.append(
+  573:                     f"Lo Z-score a cinquanta barre ({fmt_html(zscore, 2)}) "
+  574:                     "non segnala un'anomalia estrema."
+  575:                 )
+  576: 
+...
+  586:                 "CMF positivo" if cmf > 0 else
+  587:                 "CMF negativo" if cmf < 0 else
+  588:                 "CMF neutrale"
+  589:             )
+  590:         if mfi is not None:
+...
+  634:         paragraphs.append(
+  635:             "La faina osserva: un volume alto non è automaticamente "
+  636:             "rialzista. Se il prezzo sale ma OBV o CMF si deteriorano, "
+  637:             "la spinta merita cautela. Se il prezzo scende con volumi "
+  638:             "in contrazione, può mancare pressione di vendita, ma non "
+  639:             "è ancora una conferma di inversione."
+  640:         )
+  641:         paragraphs.append(
+...
+  646:         return paragraphs
+  647: 
+  648:     def fibonacci_story():
+  649:         if fib.get("status") != "CONFIRMED_SWING":
+  650:             return [
+  651:                 "Non sono disponibili due swing alternati e confermati "
+  652:                 "sufficienti per costruire un riferimento Fibonacci "
+  653:                 "affidabile sul campione H1.",
+  654:                 "La faina non traccia livelli immaginari: senza uno swing "
+  655:                 "valido, Fibonacci viene dichiarato non disponibile. "
+  656:                 "I livelli non devono essere ricavati da massimi o minimi "
+  657:                 "scelti arbitrariamente."
+...
+  671:             f"Lo swing di riferimento è classificato come "
+  672:             f"{safe(direction.replace('_', ' ').lower())}. "
+  673:             f"Il minimo confermato è {fmt_html(low)} e il massimo confermato "
+  674:             f"è {fmt_html(high)}. L'ampiezza dell'impulso è {fmt_html(high - low)}.",
+  675:             "I ritracciamenti misurano quanto il prezzo recupera o restituisce "
+  676:             "rispetto all'impulso identificato. Non sono supporti o resistenze "
+  677:             "garantiti: acquistano significato quando coincidono con "
+  678:             "reazioni del prezzo, struttura e partecipazione."
+...
+  688:             )
+  689: 
+  690:         if direction == "BULLISH_IMPULSE":
+  691:             story.append(
+  692:                 "Per un impulso rialzista, i ritracciamenti rappresentano "
+  693:                 "aree nelle quali verificare se la correzione trova domanda. "
+  694:                 "Una reazione accompagnata da recupero della struttura e "
+...
+  699:         else:
+  700:             story.append(
+  701:                 "Per un impulso ribassista, i ritracciamenti rappresentano "
+  702:                 "aree nelle quali verificare se il recupero incontra offerta. "
+  703:                 "Una nuova pressione venditrice coerente con volumi e medie "
+  704:                 "rafforzerebbe la continuità ribassista. Il superamento dei "
+  705:                 "riferimenti strutturali indebolirebbe questa interpretazione."
+  706:             )
+...
+  709:             "Le estensioni sono obiettivi teorici derivati dall'ampiezza "
+  710:             "dello swing, non previsioni. Devono essere lette insieme "
+  711:             "a resistenze, supporti, volatilità e comportamento effettivo "
+  712:             "del prezzo."
+  713:         )
+  714:         story.append(
+  715:             "La faina avverte: un livello Fibonacci isolato non basta. "
+  716:             "Cerchiamo una reazione leggibile, una candela coerente, "
+  717:             "conferma volumetrica e compatibilità con le EMA."
+  718:         )
+  719:         return story
+...
+  721: 
+  722:     def business_story():
+  723:         """Canale accoppiato, swing Fibonacci e confluenza BUSINESS."""
+  724:         data = result.get("business_structure", {}) or {}
+  725:         if data.get("status") != "OK":
+  726:             return [
+  727:                 "<b>BUSINESS · Struttura non certificabile sul campione</b>",
+  728:                 "Il motore non ha trovato una coppia di trendline con "
+  729:                 "pivot e geometria sufficienti. Non vengono inventati "
+  730:                 "canali o livelli Fibonacci."
+  731:             ]
+  732: 
+...
+  739:         state_names = {
+  740:             "INSIDE_CHANNEL": "prezzo all'interno del canale",
+  741:             "BREAKOUT_UP": "prezzo sopra la trendline superiore",
+  742:             "BREAKOUT_DOWN": "prezzo sotto la trendline inferiore",
+  743:         }
+  744:         paragraphs = [
+  745:             "<b>BUSINESS · Doppia trendline strutturale H1</b>",
+  746:             "Le due linee sono selezionate come un unico canale: "
+  747:             "la superiore segue i massimi confermati e quella inferiore "
+  748:             "segue i minimi confermati.",
+  749:             "Classificazione: <b>" + safe(
+  750:                 structure_names.get(channel["structure"], channel["structure"])
+...
+  755:             " barre H1. Contenimento geometrico: " +
+  756:             fmt_html(channel["containment_pct"], 2) + "%.",
+  757:             "Trendline superiore: " +
+  758:             fmt_html(channel["upper"]["value"], 6) +
+  759:             " · tocchi: " + str(channel["upper"]["touch_count"]) +
+  760:             " · violazioni: " + str(channel["upper"]["violation_count"]) + ".",
+  761:             "Trendline inferiore: " +
+  762:             fmt_html(channel["lower"]["value"], 6) +
+  763:             " · tocchi: " + str(channel["lower"]["touch_count"]) +
+...
+  765:         ]
+  766: 
+  767:         fib = data.get("fibonacci")
+  768:         if fib:
+  769:             paragraphs.append(
+  770:                 "<b>Fibonacci strutturale BUSINESS · " +
+  771:                 safe(fib["direction"]) + "</b>"
+  772:             )
+...
+  782:         else:
+  783:             paragraphs.append(
+  784:                 "Fibonacci strutturale non disponibile: manca uno swing "
+  785:                 "alternato confermato coerente con il periodo del canale."
+  786:             )
+  787: 
+...
+  796:             paragraphs.append(
+  797:                 "<b>Confluenza: " + safe(label) + "</b>. "
+  798:                 "Sono confrontate la distanza Fibonacci-linea, "
+  799:                 "prezzo-Fibonacci e prezzo-linea. "
+  800:                 "La confluenza completa richiede il superamento "
+  801:                 "di tutte e tre le verifiche."
+...
+  811:         structure = result.get("structure_H1", {})
+  812:         patterns = structure.get("patterns", [])
+  813:         levels = structure.get("support_resistance", [])
+  814:         trendlines = structure.get("trendlines", [])
+  815: 
+  816:         status_it = {
+  817:             "detected": "rilevato",
+  818:             "awaiting_confirmation": "in attesa di conferma",
+  819:             "confirmed": "confermato",
+  820:             "invalidated": "invalidato",
+  821:         }
+...
+  825:                 "Che cos'è: un minimo crescente rispetto al minimo "
+  826:                 "strutturale precedente. Come funziona: confronta pivot "
+  827:                 "minimi già confermati. Perché si monitora: può indicare "
+  828:                 "una progressiva difesa dei prezzi da parte della domanda."
+  829:             ),
+...
+  831:                 "Che cos'è: un massimo inferiore al precedente massimo "
+  832:                 "strutturale. Come funziona: confronta pivot massimi "
+  833:                 "confermati. Perché si monitora: può segnalare che "
+  834:                 "l'offerta interviene a prezzi progressivamente inferiori."
+  835:             ),
+...
+  837:                 "Che cos'è: una fase di congestione laterale. "
+  838:                 "Come funziona: misura l'ampiezza del range recente "
+  839:                 "rispetto al prezzo e all'escursione media. Perché si "
+  840:                 "monitora: aiuta a distinguere una tendenza da una "
+  841:                 "fase priva di direzione netta."
+...
+  847:                 "questi estremi possono diventare riferimenti tecnici."
+  848:             ),
+  849:             "Bullish Break & Retest": (
+  850:                 "Che cos'è: una rottura rialzista seguita dal ritorno "
+  851:                 "verso la resistenza superata. Come funziona: verifica "
+  852:                 "la rottura e la vicinanza del prezzo al livello. "
+  853:                 "Perché si monitora: il vecchio ostacolo può trasformarsi "
+  854:                 "in supporto, ma la tenuta va verificata."
+  855:             ),
+  856:             "Bearish Break & Retest": (
+  857:                 "Che cos'è: una rottura ribassista seguita dal ritorno "
+  858:                 "verso il supporto violato. Come funziona: verifica "
+  859:                 "la rottura e il successivo riavvicinamento al livello. "
+  860:                 "Perché si monitora: il vecchio supporto può trasformarsi "
+  861:                 "in resistenza."
+  862:             ),
+  863:             "Failed Breakout": (
+  864:                 "Che cos'è: un tentativo di rottura che non viene "
+  865:                 "mantenuto. Come funziona: confronta l'estensione "
+...
+  868:                 "e il rientro nel range."
+  869:             ),
+  870:             "Opening Range Breakout": (
+  871:                 "Che cos'è: il superamento del riferimento iniziale "
+  872:                 "della data corrente. Come funziona: confronta la "
+...
+  884:             "Wick vs. Close": (
+  885:                 "Che cos'è: il confronto tra ombre e corpo della candela. "
+  886:                 "Come funziona: misura la quota dell'escursione non "
+  887:                 "mantenuta in chiusura. Perché si monitora: un'ombra "
+  888:                 "pronunciata può indicare rifiuto di un livello, "
+...
+  895:             "da Discovery e già chiuse. Non vengono richiesti nuovi dati. "
+  896:             "Un pattern rilevato non equivale automaticamente a una "
+  897:             "conferma operativa.",
+  898:             f"Campione strutturale: {structure.get('bars', 0)} barre H1. "
+  899:             f"Ultima chiusura disponibile: {fmt_html(structure.get('last_close'))}.",
+...
+  907:             status_label = status_it.get(status, status)
+  908:             direction_raw = str(item.get("direction", "non definita"))
+  909:             direction = {"bullish": "rialzista", "bearish": "ribassista", "neutral": "neutrale"}.get(direction_raw, direction_raw)
+  910:             evidence = item.get("evidence") or {}
+  911: 
+...
+  938:                 "Interpretazione: lo stato riportato descrive "
+  939:                 "l'evidenza osservata nel campione; non anticipa "
+  940:                 "barre future e non presume conferme non presenti."
+  941:             )
+  942: 
+  943:         out.append("<b>Supporti e resistenze da pivot confermati</b>")
+  944:         if levels:
+  945:             nearest = sorted(
+...
+  958:             out.append(
+  959:                 "Nessun pivot strutturale sufficiente per pubblicare "
+  960:                 "supporti o resistenze confermati."
+  961:             )
+  962: 
+  963:         out.append("<b>Trendline strutturali H1</b>")
+  964:         if trendlines:
+  965:             for line in trendlines:
+  966:                 start = line.get("start", {})
+  967:                 end = line.get("end", {})
+  968:                 out.append(
+  969:                     f"{safe(str(line.get('type', 'trendline')).upper())}: "
+  970:                     f"{fmt_html(start.get('price'), 6)} "
+  971:                     f"({safe(start.get('bar', ''))}) → "
+  972:                     f"{fmt_html(end.get('price'), 6)} "
+  973:                     f"({safe(end.get('bar', ''))}). "
+  974:                     "La linea collega due pivot confermati e non viene "
+  975:                     "estesa come previsione."
+  976:                 )
+  977:         else:
+  978:             out.append(
+  979:                 "Non sono disponibili due pivot confermati della stessa "
+  980:                 "famiglia per tracciare una trendline."
+  981:             )
+  982: 
+  983:         # Concordanze e contraddizioni con gli indicatori esistenti.
+  984:         bullish_patterns = sum(
+  985:             1 for p in patterns
+  986:             if p.get("status") in ("detected", "awaiting_confirmation", "confirmed")
+  987:             and p.get("direction") == "bullish"
+  988:         )
+  989:         bearish_patterns = sum(
+  990:             1 for p in patterns
+  991:             if p.get("status") in ("detected", "awaiting_confirmation", "confirmed")
+  992:             and p.get("direction") == "bearish"
+  993:         )
+  994: 
+  995:         rsi_value = float(result.get("rsi14", 50))
+  996:         macd_value = float(result.get("macd", 0))
+  997:         signal_value = float(result.get("macd_signal", 0))
+  998:         ema_raw = str(result.get("direction", "MIXED"))
+  999:         ema_direction = {"BULLISH": "rialzista", "BEARISH": "ribassista", "MIXED": "mista"}.get(ema_raw, ema_raw)
+ 1000:         volume_ratio = result.get("volume_ratio_20")
+ 1001:         vi_data = result.get("volume_intelligence", {})
+ 1002: 
+ 1003:         out.append("<b>Conferme e contraddizioni tra struttura e indicatori</b>")
+ 1004:         out.append(
+ 1005:             f"Pattern direzionali rilevati: {bullish_patterns} rialzisti "
+ 1006:             f"e {bearish_patterns} ribassisti. Questi conteggi non "
+ 1007:             "attribuiscono automaticamente un peso uguale alle "
+ 1008:             "configurazioni."
+ 1009:         )
+ 1010: 
+ 1011:         if bullish_patterns > bearish_patterns:
+ 1012:             structural = "rialzista"
+ 1013:         elif bearish_patterns > bullish_patterns:
+ 1014:             structural = "ribassista"
+ 1015:         else:
+ 1016:             structural = "non prevalente"
+...
+ 1018:         out.append(
+ 1019:             f"Struttura: prevalenza {structural}. "
+ 1020:             f"EMA: {safe(ema_direction)}. "
+ 1021:             "La concordanza tra struttura e medie rafforza la coerenza "
+ 1022:             "della lettura; una direzione opposta costituisce "
+...
+ 1024:         )
+ 1025: 
+ 1026:         rsi_read = (
+ 1027:             "momentum sopra la soglia centrale"
+ 1028:             if rsi_value > 50 else
+ 1029:             "momentum sotto la soglia centrale"
+ 1030:             if rsi_value < 50 else
+ 1031:             "momentum sulla soglia centrale"
+ 1032:         )
+ 1033:         out.append(
+ 1034:             f"RSI(14): {fmt_html(rsi_value, 2)} · {rsi_read}. "
+ 1035:             "Il dato viene confrontato con la direzione dei pattern, "
+ 1036:             "senza trasformare automaticamente RSI elevato o depresso "
+ 1037:             "in un segnale contrario."
+ 1038:         )
+ 1039: 
+ 1040:         macd_read = (
+ 1041:             "MACD sopra la signal line"
+ 1042:             if macd_value > signal_value else
+ 1043:             "MACD sotto la signal line"
+ 1044:             if macd_value < signal_value else
+ 1045:             "MACD allineato alla signal line"
+ 1046:         )
+ 1047:         out.append(
+ 1048:             f"MACD: {macd_read} "
+ 1049:             f"({fmt_html(macd_value, 6)} / {fmt_html(signal_value, 6)}). "
+ 1050:             "Un momentum coerente costituisce una conferma; "
+ 1051:             "un momentum divergente richiede cautela."
+ 1052:         )
+...
+ 1079:             out.append(
+ 1080:                 "La partecipazione relativa non è disponibile: "
+ 1081:                 "non viene attribuita una conferma volumetrica."
+ 1082:             )
+ 1083:         elif float(volume_ratio) >= 1.2:
+...
+ 1097:         out.append(
+ 1098:             "Conclusione strutturale: la valutazione finale deve "
+ 1099:             "considerare insieme pivot, trendline, supporti/resistenze, "
+ 1100:             "quattro coppie EMA, RSI, MACD e Volume Intelligence. "
+ 1101:             "Le contraddizioni restano visibili e non vengono eliminate "
+ 1102:             "per forzare un'unica direzione."
+...
+ 1113:         quality = item["quality"]
+ 1114: 
+ 1115:         if vote == "BULLISH":
+ 1116:             direction_text = (
+ 1117:                 f"La EMA {fast} si trova sopra la EMA {slow}: "
+ 1118:                 "la componente più rapida prevale su quella più lenta."
+ 1119:             )
+ 1120:         elif vote == "BEARISH":
+ 1121:             direction_text = (
+ 1122:                 f"La EMA {fast} si trova sotto la EMA {slow}: "
+ 1123:                 "la componente più lenta mantiene il controllo relativo."
+ 1124:             )
+...
+ 1128:         if cross == "CROSS_UP":
+ 1129:             cross_text = (
+ 1130:                 "L'ultima barra chiusa ha prodotto un incrocio rialzista. "
+ 1131:                 "È un cambiamento recente, da verificare sulle barre successive."
+ 1132:             )
+ 1133:         elif cross == "CROSS_DOWN":
+ 1134:             cross_text = (
+ 1135:                 "L'ultima barra chiusa ha prodotto un incrocio ribassista. "
+ 1136:                 "È un segnale recente, da verificare per escludere un falso movimento."
+ 1137:             )
+...
+ 1151:         )
+ 1152: 
+ 1153:     # ---------- Dataframe chiuso e serie EMA ----------
+ 1154: 
+ 1155:     plot_df = validate_frame(frame, symbol.strip())
+...
+ 1162: 
+ 1163:     close = pd.to_numeric(plot_df["close"], errors="coerce")
+ 1164:     ema_series = {
+ 1165:         span: close.ewm(span=span, adjust=False, min_periods=1).mean()
+ 1166:         for span in EMA_PERIODS
+ 1167:     }
+ 1168: 
+...
+ 1170: 
+ 1171:     pair_windows = ((3, 7), (9, 21), (50, 100), (150, 200))
+ 1172:     ema_colors = {
+ 1173:         3: "#1565C0",
+ 1174:         7: "#E67E22",
+...
+ 1188:         view = plot_df.tail(visible).copy()
+ 1189: 
+ 1190:         # Le EMA sono calcolate sullo storico intero e tagliate solo qui.
+ 1191:         fast_values = ema_series[fast].tail(visible).to_numpy(dtype=float)
+ 1192:         slow_values = ema_series[slow].tail(visible).to_numpy(dtype=float)
+ 1193: 
+ 1194:         mpf_frame = view.rename(columns={
+...
+ 1203:             mpf.make_addplot(
+ 1204:                 pd.Series(fast_values, index=view.index),
+ 1205:                 panel=0, color=ema_colors[fast], width=2.45,
+ 1206:             ),
+ 1207:             mpf.make_addplot(
+ 1208:                 pd.Series(slow_values, index=view.index),
+ 1209:                 panel=0, color=ema_colors[slow], width=2.65,
+ 1210:             ),
+ 1211:         ]
+...
+ 1216:             volume=True,
+ 1217:             addplot=addplots,
+ 1218:             title=f"RDX STRATEGY PRO · H1 · EMA {fast}/{slow}",
+ 1219:             ylabel="Prezzo",
+ 1220:             ylabel_lower="Volume",
+...
+ 1232:         x = np.arange(visible, dtype=float)
+ 1233: 
+ 1234:         # D — le due linee EMA restano in primo piano.
+ 1235:         # Le candele originali non vengono modificate.
+ 1236:         for ema_line in price_ax.lines:
+ 1237:             if len(ema_line.get_xdata()) == visible:
+ 1238:                 ema_line.set_linewidth(2.6)
+ 1239:                 ema_line.set_zorder(9)
+ 1240: 
+ 1241:         up_mask = fast_values >= slow_values
+...
+ 1254: 
+ 1255:         # B + C — evidenziazione della candela dell'incrocio.
+ 1256:         # Il segnale è ricavato dalle stesse EMA già calcolate.
+ 1257:         diff = fast_values - slow_values
+ 1258:         marker_positions = []
+...
+ 1329: 
+ 1330:         handles = [
+ 1331:             Line2D([0], [0], color=ema_colors[fast], lw=2,
+ 1332:                    label=f"EMA {fast}"),
+ 1333:             Line2D([0], [0], color=ema_colors[slow], lw=2,
+ 1334:                    label=f"EMA {slow}"),
+ 1335:             Line2D([0], [0], color="#78B987", lw=7, alpha=0.55,
+ 1336:                    label="Prevalenza veloce"),
+...
+ 1373:         )
+ 1374: 
+ 1375:         png = out / f"{stem}_EMA_{fast}_{slow}.png"
+ 1376:         fig.savefig(png, dpi=170, bbox_inches="tight")
+ 1377:         plt.close(fig)
+ 1378: 
+ 1379:         if not png.exists() or png.stat().st_size < 2000:
+ 1380:             raise RuntimeError(f"Grafico EMA {fast}/{slow} non valido.")
+ 1381: 
+ 1382:         chart_paths.append(str(png))
+ 1383:         chart_hashes[f"ema_{fast}_{slow}"] = _sha256(png)
+ 1384: 
+ 1385:     # RDX_FIBONACCI_H1_CHART_BEGIN
+ 1386:     # Grafico autonomo su H1 chiuso: candele, pivot, trendline e Fibonacci.
+ 1387:     fib_chart_path = None
+ 1388:     if fib.get("status") == "CONFIRMED_SWING":
+...
+ 1395:         fib_fig, fib_axes = mpf.plot(
+ 1396:             fib_mpf, type="candle", volume=True,
+ 1397:             title=f"RDX STRATEGY PRO · H1 · SWING E FIBONACCI · {symbol}",
+ 1398:             ylabel="Prezzo", ylabel_lower="Volume",
+ 1399:             datetime_format="%d/%m %H:%M", xrotation=90,
+...
+ 1455:             )
+ 1456: 
+ 1457:         # Trendline tra gli ultimi due pivot confermati della stessa famiglia.
+ 1458:         # Il segmento termina sul secondo pivot: non è una proiezione futura.
+ 1459:         for kind, color, label_line in (
+ 1460:             ("LOW", "#16834A", "TRENDLINE MINIMI"),
+ 1461:             ("HIGH", "#C43B3B", "TRENDLINE MASSIMI"),
+ 1462:         ):
+ 1463:             same = [(p, x) for p, x in visible_pivots if p.get("kind") == kind]
+...
+ 1523:         fib_fig.subplots_adjust(left=0.055, right=0.86, top=0.91,
+ 1524:                                 bottom=0.18, hspace=0.08)
+ 1525:         fib_chart_path = out / f"{stem}_FIBONACCI_H1.png"
+ 1526:         fib_fig.savefig(fib_chart_path, dpi=180, bbox_inches="tight")
+ 1527:         plt.close(fib_fig)
+ 1528:         if not fib_chart_path.is_file() or fib_chart_path.stat().st_size < 5000:
+ 1529:             raise RuntimeError("Grafico Fibonacci H1 assente o non valido.")
+ 1530:     # RDX_FIBONACCI_H1_CHART_END
+ 1531: 
+ 1532:     # BUSINESS_H1_CHANNEL_CHART_V3
+...
+ 1543:         business_fig, business_axes = mpf.plot(
+ 1544:             business_mpf, type="candle", volume=True,
+ 1545:             title=f"BUSINESS · CANALE STRUTTURALE E FIBONACCI · H1 · {symbol}",
+ 1546:             ylabel="Prezzo", ylabel_lower="Volume",
+ 1547:             datetime_format="%d/%m %H:%M", xrotation=90,
+...
+ 1592:             business_ax.plot(
+ 1593:                 xs, upper_ys, color="#C43B3B", linewidth=2.2,
+ 1594:                 label="BUSINESS · TRENDLINE MASSIMI", zorder=7,
+ 1595:             )
+ 1596:             business_ax.plot(
+ 1597:                 xs, lower_ys, color="#16834A", linewidth=2.2,
+ 1598:                 label="BUSINESS · TRENDLINE MINIMI", zorder=7,
+ 1599:             )
+ 1600:             business_ax.fill_between(
+...
+ 1604:             )
+ 1605: 
+ 1606:             business_fib = business_data.get("fibonacci")
+ 1607:             business_y = [
+ 1608:                 float(business_view["low"].min()),
+...
+ 1932:         f"Ultima barra: <b>{safe(result['last_bar_open_utc'])}</b>",
+ 1933:         f"Prezzo di chiusura: <b>{fmt_html(price)}</b>",
+ 1934:         f"Quadro EMA: <b>{safe(result['direction'])}</b> · "
+ 1935:         f"{result['bullish_pairs']} rialziste / {result['bearish_pairs']} ribassiste",
+ 1936:     ]
+ 1937:     y = 198
+...
+ 1963:             "Questa coppia aiuta a distinguere una semplice oscillazione "
+ 1964:             "da un movimento di breve periodo più organizzato. La "
+ 1965:             "concordanza con EMA 3/7 rafforza la lettura; il contrasto "
+ 1966:             "con le coppie più lente segnala invece un possibile rimbalzo "
+ 1967:             "contro la struttura prevalente."
+...
+ 1972:             "le coppie brevi suggerisce maggiore allineamento. Se resta "
+ 1973:             "contraria, il movimento recente potrebbe essere ancora "
+ 1974:             "una correzione o un tentativo di inversione non confermato."
+ 1975:         ),
+ 1976:         (150, 200): (
+ 1977:             "Questa coppia offre il riferimento più lento tra quelli "
+ 1978:             "analizzati. Non deve essere interpretata come un segnale "
+ 1979:             "istantaneo: descrive il contesto di fondo. Un'inversione "
+ 1980:             "rapida può precedere il suo cambiamento, ma il contrasto "
+ 1981:             "va esplicitato e non nascosto."
+...
+ 1986:     for (fast, slow), chart_path in zip(pair_windows, chart_paths):
+ 1987:         page_header(
+ 1988:             f"Struttura del trend · EMA {fast}/{slow}",
+ 1989:             f"Ultime {min(slow, len(plot_df))} barre H1 chiuse · "
+ 1990:             "EMA calcolate sull'intero storico disponibile",
+ 1991:             page_num,
+ 1992:         )
+...
+ 2021:     )
+ 2022: 
+ 2023:     # PAGINA 7: FIBONACCI
+ 2024:     fib_paragraphs = fibonacci_story()
+ 2025: 
+ 2026:     if fib.get("status") == "CONFIRMED_SWING":
+ 2027:         fib_paragraphs.append("<b>Livelli dello swing confermato</b>")
+ 2028:         for level in fib.get("levels", []):
+ 2029:             kind = "Ritracciamento" if level.get("kind") == "RETRACEMENT" else "Estensione"
+...
+ 2037:     if fib_chart_path is not None:
+ 2038:         page_header(
+ 2039:             "Grafico dedicato · Swing, trendline e Fibonacci H1",
+ 2040:             "Candele H1 chiuse · pivot confermati · prezzi esatti · nessuna proiezione futura.",
+ 2041:             next_page,
+ 2042:         )
+...
+ 2047:         )
+ 2048:         paragraph(
+ 2049:             "Livelli ed estremi derivano dallo swing confermato dal motore. "
+ 2050:             "Le trendline collegano pivot confermati della stessa famiglia "
+ 2051:             "e terminano sull'ultimo pivot utilizzato.",
+ 2052:             38, 61, page_w - 76, chart_text_style,
+...
+ 2058:     if business_chart_path is not None:
+ 2059:         page_header(
+ 2060:             "BUSINESS · Doppia trendline e Fibonacci strutturale H1",
+ 2061:             "Canale accoppiato · swing coerente · confluenza a tre condizioni.",
+ 2062:             next_page,
+...
+ 2068:         )
+ 2069:         paragraph(
+ 2070:             "Il canale è costruito su pivot confermati. Le linee descrivono "
+ 2071:             "la struttura osservata fino all'ultima barra chiusa; non sono "
+ 2072:             "proiezioni future. Fibonacci è calcolato sullo swing strutturale.",
+ 2073:             38, 61, page_w - 76, chart_text_style,
+ 2074:         )
+...
+ 2076:         next_page += 1
+ 2077: 
+ 2078:     # SEZIONE STRUTTURALE: DIECI PATTERN, PIVOT, S/R E TRENDLINE
+ 2079:     next_page = add_story_page(
+ 2080:         "Struttura del prezzo · Dieci pattern H1",
+...
+ 2086:     next_page = add_story_page(
+ 2087:         "BUSINESS · Interpretazione del canale e della confluenza",
+ 2088:         "Doppia trendline accoppiata, Fibonacci direzionale e verifica geometrica.",
+ 2089:         business_story(),
+ 2090:         next_page,
+...
+ 2097:     ordered_patterns = sorted(all_patterns, key=lambda p: priority.get(str(p.get("status", "")), 4))
+ 2098:     active_patterns = [p for p in ordered_patterns if p.get("status") in ("detected", "awaiting_confirmation")]
+ 2099:     bullish = result["bullish_pairs"]
+ 2100:     bearish = result["bearish_pairs"]
+ 2101:     rsi = float(result["rsi14"])
+ 2102:     macd = float(result["macd"])
+ 2103:     macd_signal = float(result["macd_signal"])
+ 2104:     zone = result.get("current_zone", {})
+ 2105:     state = str(zone.get("market_state", "non disponibile"))
+...
+ 2111:         for item in active_patterns:
+ 2112:             name = safe(item.get("name", "Configurazione H1"))
+ 2113:             status = "rilevata" if item.get("status") == "detected" else "in attesa di conferma"
+ 2114:             direction = {"bullish": "rialzista", "bearish": "ribassista", "neutral": "neutrale"}.get(str(item.get("direction", "")), safe(item.get("direction", "non definita")))
+ 2115:             synthesis.append(f"<b>{name}</b> · {status} · direzione {direction}.")
+ 2116:             evidence = item.get("evidence") or {}
+...
+ 2124:                 synthesis.append("Evidenze effettive: " + "; ".join(details) + ".")
+ 2125:             if item.get("status") == "awaiting_confirmation":
+ 2126:                 synthesis.append("La conferma prevista da questa configurazione non risulta ancora acquisita nelle barre H1 chiuse: il pattern resta sotto osservazione e non va trattato come confermato.")
+ 2127:     else:
+ 2128:         synthesis.append("Nel campione H1 non risultano configurazioni attive rilevate o in attesa di conferma. Non vengono creati segnali in assenza di evidenze.")
+ 2129: 
+ 2130:     historical = [p for p in ordered_patterns if p.get("status") in ("confirmed", "invalidated")]
+...
+ 2132:         synthesis.append("<b>Contesto storico</b>")
+ 2133:         for item in historical:
+ 2134:             status = "confermata" if item.get("status") == "confirmed" else "invalidata"
+ 2135:             synthesis.append(f"{safe(item.get('name', 'Configurazione'))}: {status}; informazione secondaria rispetto alle configurazioni ancora attive.")
+ 2136: 
+ 2137:     # Livelli strutturali: vengono riportati soltanto se presenti nel risultato H1.
+ 2138:     levels = structure_data.get("support_resistance", []) or []
+ 2139:     if levels:
+ 2140:         last_price = float(result.get("last_close", 0) or 0)
+...
+ 2146:     synthesis.append("<b>Confronto con gli indicatori</b>")
+ 2147:     synthesis.append(
+ 2148:         f"Le quattro coppie EMA mostrano {bullish} prevalenze rialziste e {bearish} ribassiste; "
+ 2149:         f"il quadro complessivo è {safe(str(result['direction']).replace('_', ' ').lower())}. "
+ 2150:         "Le medie descrivono il contesto, ma non sostituiscono le evidenze dei pattern e dei livelli H1."
+ 2151:     )
+ 2152:     if rsi >= 70:
+ 2153:         rsi_text = "momentum elevato, compatibile con forza persistente ma anche con una possibile pausa"
+ 2154:     elif rsi <= 30:
+ 2155:         rsi_text = "momentum depresso, compatibile con pressione ribassista ma da verificare su una reazione del prezzo"
+ 2156:     else:
+ 2157:         rsi_text = "momentum fuori dalle tradizionali fasce estreme"
+ 2158:     synthesis.append(f"RSI a {fmt_html(rsi, 2)}: {rsi_text}.")
+ 2159:     macd_text = "sopra" if macd > macd_signal else "sotto" if macd < macd_signal else "allineato alla"
+ 2160:     synthesis.append(f"MACD {macd_text} linea di segnale ({fmt_html(macd)} / {fmt_html(macd_signal)}): indicazione di momentum da confrontare con prezzo e struttura.")
+ 2161:     synthesis.append(
+ 2162:         f"Contesto di zona: {safe(state.replace('_', ' ').lower())}; VWAP: {safe(vol_position.replace('_', ' ').lower())}. "
+...
+ 2169:     else:
+ 2170:         synthesis.append("In assenza di configurazioni attive, lo scenario resta aperto. Una direzione potrà acquisire maggiore credibilità soltanto con una rottura o una tenuta verificabile su livelli H1, accompagnata da coerenza di momentum e partecipazione.")
+ 2171:     synthesis.append("<b>La faina conclude:</b> prima si osservano le configurazioni che si stanno formando, poi si controllano i livelli che possono confermarle o smentirle. Gli indicatori servono a verificare la coerenza della lettura, non a forzare una previsione.")
+ 2172:     synthesis.append("<b>Metodo:</b> analisi esclusivamente H1 su barre chiuse e dataframe già acquisito. I livelli Fibonacci dipendono dalla conferma degli swing.")
+ 2173:     synthesis.append("<b>Disclaimer:</b> analisi tecnica a scopo informativo e didattico; non costituisce consulenza finanziaria né raccomandazione personalizzata di acquisto o vendita.")
+ 2174: 
+ 2175:     add_story_page(
+ 2176:         "La lettura complessiva · Configurazioni e livelli H1",
+ 2177:         "Prima le strutture rilevate e in attesa; poi indicatori, conferme e contraddizioni.",
+ 2178:         synthesis,
+ 2179:         next_page,
+...
+ 2208:     }
+ 2209:     for key, path in zip(
+ 2210:         ("ema_3_7", "ema_9_21", "ema_50_100", "ema_150_200"),
+ 2211:         chart_paths,
+ 2212:     ):
+...
+ 2214: 
+ 2215:     if fib_chart_path is not None:
+ 2216:         checksums["fibonacci_H1"] = _sha256(fib_chart_path)
+ 2217: 
+ 2218:     manifest_path = out / f"{stem}.sha256.txt"
+...
+ 2225:         f"{checksums[key]}  {Path(path).name}"
+ 2226:         for key, path in zip(
+ 2227:             ("ema_3_7", "ema_9_21", "ema_50_100", "ema_150_200"),
+ 2228:             chart_paths,
+ 2229:         )
+...
+ 2231:     if fib_chart_path is not None:
+ 2232:         manifest_lines.append(
+ 2233:             f"{checksums['fibonacci_H1']}  {fib_chart_path.name}"
+ 2234:         )
+ 2235:     manifest_path.write_text(
+...
+ 2246:         "json_path": str(json_path),
+ 2247:         "manifest_path": str(manifest_path),
+ 2248:         "fibonacci_chart_path": str(fib_chart_path) if fib_chart_path else None,
+ 2249:         "fibonacci_chart_sha256": checksums.get("fibonacci_H1"),
+ 2250:         "report": report_text,
+ 2251:         "sha256": checksums,
+
+--- TESTI DEL REPORT: 76 corrispondenze ---
+...
+   61: 
+   62: 
+   63: def _fibonacci_analysis(frame: pd.DataFrame) -> dict[str, Any]:
+   64:     pivots = _confirmed_pivots(frame)
+   65:     if len(pivots) < 2:
+...
+  161:             {"label": nearest["label"], "price": nearest["price"],
+  162:              "distance": abs(price-nearest["price"])}),
+  163:         "comment": (f"Incrocio in {zone}; posizione {_format_number_H1(position * 100)}% del range delle 48 barre precedenti."
+  164:                     + (f" Livello vicino: {nearest['label']} a {_format_number_H1(nearest['price'])}." if nearest else "")),
+  165:     }
+...
+  185:         i = item["index"]
+  186:         historical = frame.iloc[:i+1]
+  187:         fib_at_event = _fibonacci_analysis(historical)
+  188:         event_price = float(historical["close"].iloc[-1])
+  189:         atr_value = float(atr_series.iloc[i])
+...
+  192:             "time_utc": frame.index[i].isoformat(),
+  193:             "pair": item["pair"], "direction": item["direction"], "price": event_price,
+  194:             "zone": zone["zone"], "comment": zone["comment"],
+  195:             "range_low": zone["range_low"], "range_high": zone["range_high"],
+  196:             "nearest_fibonacci": zone["nearest_fibonacci"],
+...
+  267:     tr = pd.concat([high-low, (high-close.shift()).abs(), (low-close.shift()).abs()], axis=1).max(axis=1)
+  268:     atr = tr.ewm(alpha=1/14, adjust=False).mean()
+  269:     fib = _fibonacci_analysis(f)
+  270:     current_zone = _zone_context(f, float(close.iloc[-1]), float(atr.iloc[-1]), fib)
+  271:     cross_events = _historical_crossovers(f, series, atr)
+...
+  291:         "fibonacci": fib,
+  292:         "current_zone": current_zone,
+  293:         "crossover_history": cross_events,
+  294:         "bar_policy": "ONLY_CLOSED_H1_BARS",
+  295:         "acquisition_count_by_rdx": 0,
+...
+  319:         "INSUFFICIENT_WARMUP": "storico insufficiente",
+  320:         "WARMUP_IN_PROGRESS": "calcolo in completamento",
+  321:         "WARMUP_COMPLETE_NOT_SIGNAL_CERTIFICATION": "storico sufficiente per la media, non certifica un segnale",
+  322:         "WARMUP_COMPLETE": "calcolo completato",
+  323:     }
+...
+  349:     lines.extend([
+  350:         "", f"RSI a quattordici periodi: {number(result.get('rsi14'), 4)}",
+  351:         f"MACD: {number(result.get('macd'))} · linea di segnale: {number(result.get('macd_signal'))}",
+  352:         f"ATR a quattordici periodi: {number(result.get('atr14'))}",
+  353:         f"Volume relativo alla media di venti barre: {number(result.get('volume_ratio_20'), 4)} volte" if result.get("volume_ratio_20") is not None else "Volume relativo: non disponibile",
+...
+  377:         lines.append("Livelli non calcolati: occorrono almeno due swing alternati e confermati.")
+  378:     lines.extend(["", "CRONOLOGIA DEGLI INCROCI · CONTESTO STORICO"])
+  379:     history = result.get("crossover_history") or []
+  380:     if history:
+  381:         for event in history:
+  382:             direction = "rialzista" if event.get("direction") == "CROSS_UP" else "ribassista"
+  383:             lines.append(f"{event.get('time_utc', 'N/D')} · incrocio EMA {event.get('pair', 'N/D')} {direction} · prezzo {number(event.get('price'))}")
+  384:             lines.append(f"  Area tecnica: {event.get('zone', 'N/D')}. {event.get('comment', '')}")
+  385:     else:
+  386:         lines.append("Nel campione disponibile non sono stati rilevati incroci EMA.")
+...
+  496:         return saxutils.escape(str(value))
+  497: 
+  498:     # ---------- Lettura narrativa dei segnali ----------
+  499: 
+  500:     vi = result.get("volume_intelligence", {})
+...
+  503:     price = float(result["last_close"])
+  504: 
+  505:     def volume_story():
+  506:         rvol = vi.get("rvol20")
+  507:         zscore = vi.get("volume_zscore50")
+...
+  572:                 paragraphs.append(
+  573:                     f"Lo Z-score a cinquanta barre ({fmt_html(zscore, 2)}) "
+  574:                     "non segnala un'anomalia estrema."
+  575:                 )
+  576: 
+...
+  628:                 "La permanenza sopra la VWAP può sostenere la lettura "
+  629:                 "positiva intraday; la perdita della VWAP può invece "
+  630:                 "segnalare un indebolimento. Il riferimento si azzera "
+  631:                 "a ogni nuova sessione."
+  632:             )
+...
+  646:         return paragraphs
+  647: 
+  648:     def fibonacci_story():
+  649:         if fib.get("status") != "CONFIRMED_SWING":
+  650:             return [
+...
+  668:         )
+  669: 
+  670:         story = [
+  671:             f"Lo swing di riferimento è classificato come "
+  672:             f"{safe(direction.replace('_', ' ').lower())}. "
+...
+  681:         if nearest:
+  682:             distance = abs(price - float(nearest["price"]))
+  683:             story.append(
+  684:                 f"Il livello calcolato più vicino al prezzo corrente è "
+  685:                 f"{safe(nearest['label'])}, a {fmt_html(nearest['price'])}; "
+  686:                 f"la distanza è {fmt_html(distance)}. La vicinanza segnala "
+  687:                 "un'area da osservare, non una reazione già avvenuta."
+  688:             )
+  689: 
+  690:         if direction == "BULLISH_IMPULSE":
+  691:             story.append(
+  692:                 "Per un impulso rialzista, i ritracciamenti rappresentano "
+  693:                 "aree nelle quali verificare se la correzione trova domanda. "
+...
+  698:             )
+  699:         else:
+  700:             story.append(
+  701:                 "Per un impulso ribassista, i ritracciamenti rappresentano "
+  702:                 "aree nelle quali verificare se il recupero incontra offerta. "
+  703:                 "Una nuova pressione venditrice coerente con volumi e medie "
+  704:                 "rafforzerebbe la continuità ribassista. Il superamento dei "
+  705:                 "riferimenti strutturali indebolirebbe questa interpretazione."
+  706:             )
+  707: 
+  708:         story.append(
+  709:             "Le estensioni sono obiettivi teorici derivati dall'ampiezza "
+  710:             "dello swing, non previsioni. Devono essere lette insieme "
+...
+  712:             "del prezzo."
+  713:         )
+  714:         story.append(
+  715:             "La faina avverte: un livello Fibonacci isolato non basta. "
+  716:             "Cerchiamo una reazione leggibile, una candela coerente, "
+  717:             "conferma volumetrica e compatibilità con le EMA."
+  718:         )
+  719:         return story
+  720: 
+  721: 
+  722:     def business_story():
+  723:         """Canale accoppiato, swing Fibonacci e confluenza BUSINESS."""
+  724:         data = result.get("business_structure", {}) or {}
+...
+  803:         paragraphs.append(
+  804:             "Il risultato è un'analisi geometrica della struttura H1, "
+  805:             "non una previsione né un segnale operativo autonomo."
+  806:         )
+  807:         return paragraphs
+  808: 
+  809:     def structure_story():
+  810:         """Spiegazione e interpretazione delle evidenze strutturali H1."""
+  811:         structure = result.get("structure_H1", {})
+  812:         patterns = structure.get("patterns", [])
+...
+  831:                 "Che cos'è: un massimo inferiore al precedente massimo "
+  832:                 "strutturale. Come funziona: confronta pivot massimi "
+  833:                 "confermati. Perché si monitora: può segnalare che "
+  834:                 "l'offerta interviene a prezzi progressivamente inferiori."
+  835:             ),
+...
+  865:                 "mantenuto. Come funziona: confronta l'estensione "
+  866:                 "oltre il livello con la chiusura successiva. "
+  867:                 "Perché si monitora: può evidenziare una falsa partenza "
+  868:                 "e il rientro nel range."
+  869:             ),
+...
+  872:                 "della data corrente. Come funziona: confronta la "
+  873:                 "chiusura con il massimo della prima barra disponibile. "
+  874:                 "Perché si monitora: può segnalare un'accelerazione "
+  875:                 "iniziale. Non equivale a una sessione ufficiale."
+  876:             ),
+...
+  932:                         details.append(f"{label}: {safe(value)}")
+  933:                 out.append(
+  934:                     "Evidenze misurate: " + "; ".join(details) + "."
+  935:                 )
+  936: 
+  937:             out.append(
+  938:                 "Interpretazione: lo stato riportato descrive "
+  939:                 "l'evidenza osservata nel campione; non anticipa "
+  940:                 "barre future e non presume conferme non presenti."
+  941:             )
+...
+ 1021:             "La concordanza tra struttura e medie rafforza la coerenza "
+ 1022:             "della lettura; una direzione opposta costituisce "
+ 1023:             "una contraddizione da evidenziare."
+ 1024:         )
+ 1025: 
+...
+ 1035:             "Il dato viene confrontato con la direzione dei pattern, "
+ 1036:             "senza trasformare automaticamente RSI elevato o depresso "
+ 1037:             "in un segnale contrario."
+ 1038:         )
+ 1039: 
+...
+ 1096: 
+ 1097:         out.append(
+ 1098:             "Conclusione strutturale: la valutazione finale deve "
+ 1099:             "considerare insieme pivot, trendline, supporti/resistenze, "
+ 1100:             "quattro coppie EMA, RSI, MACD e Volume Intelligence. "
+...
+ 1106: 
+ 1107: 
+ 1108:     def pair_story(fast, slow):
+ 1109:         key = f"{fast}/{slow}"
+ 1110:         item = pairs[key]
+...
+ 1134:             cross_text = (
+ 1135:                 "L'ultima barra chiusa ha prodotto un incrocio ribassista. "
+ 1136:                 "È un segnale recente, da verificare per escludere un falso movimento."
+ 1137:             )
+ 1138:         else:
+ 1139:             cross_text = (
+ 1140:                 "Sull'ultima barra non si è verificato un nuovo incrocio: "
+ 1141:                 "la posizione relativa delle medie descrive uno stato, "
+ 1142:                 "non un nuovo evento."
+ 1143:             )
+...
+ 1147:             + f"La qualità di stabilizzazione è {safe(quality)}. "
+ 1148:             + "Questa coppia va letta alla propria scala temporale: "
+ 1149:             + "un segnale rapido può anticipare un cambiamento, ma non "
+ 1150:             + "annulla automaticamente il quadro delle medie più lente."
+ 1151:         )
+...
+ 1253:         )
+ 1254: 
+ 1255:         # B + C — evidenziazione della candela dell'incrocio.
+ 1256:         # Il segnale è ricavato dalle stesse EMA già calcolate.
+ 1257:         diff = fast_values - slow_values
+ 1258:         marker_positions = []
+...
+ 1767:         )
+ 1768: 
+ 1769:     def add_story_page(title, subtitle, paragraphs, page_number):
+ 1770:         """Impagina i paragrafi lunghi su più pagine senza tagli."""
+ 1771: 
+...
+ 1776:         bottom_margin = 48
+ 1777: 
+ 1778:         def start_story_page():
+ 1779:             nonlocal y, continuation
+ 1780:             page_header(
+...
+ 1786:             continuation = True
+ 1787: 
+ 1788:         def next_story_page():
+ 1789:             nonlocal current_page
+ 1790:             pdf.showPage()
+ 1791:             current_page += 1
+ 1792:             start_story_page()
+ 1793: 
+ 1794:         start_story_page()
+ 1795: 
+ 1796:         for item in paragraphs:
+...
+ 1803: 
+ 1804:                 if available < body_style.leading * 2:
+ 1805:                     next_story_page()
+ 1806:                     available = y - bottom_margin
+ 1807: 
+...
+ 1833: 
+ 1834:                         pending = list(pieces[1:]) + pending
+ 1835:                         next_story_page()
+ 1836:                         continue
+ 1837: 
+...
+ 1951:     pdf.showPage()
+ 1952: 
+ 1953:     # PAGINE 2-5: GRAFICI GRANDI + COMMENTO DEDICATO
+ 1954:     explanations = {
+ 1955:         (3, 7): (
+...
+ 1964:             "da un movimento di breve periodo più organizzato. La "
+ 1965:             "concordanza con EMA 3/7 rafforza la lettura; il contrasto "
+ 1966:             "con le coppie più lente segnala invece un possibile rimbalzo "
+ 1967:             "contro la struttura prevalente."
+ 1968:         ),
+...
+ 1976:         (150, 200): (
+ 1977:             "Questa coppia offre il riferimento più lento tra quelli "
+ 1978:             "analizzati. Non deve essere interpretata come un segnale "
+ 1979:             "istantaneo: descrive il contesto di fondo. Un'inversione "
+ 1980:             "rapida può precedere il suo cambiamento, ma il contrasto "
+ 1981:             "va esplicitato e non nascosto."
+...
+ 2000:         )
+ 2001: 
+ 2002:         story = pair_story(fast, slow)
+ 2003:         paragraph(
+ 2004:             f"<b>Lettura della coppia:</b> {safe(story)}",
+ 2005:             38, 91, page_w - 76, chart_text_style,
+ 2006:         )
+...
+ 2013: 
+ 2014:     # PAGINA 6: VOLUME INTELLIGENCE
+ 2015:     next_page = add_story_page(
+ 2016:         "Volume Intelligence · La partecipazione sostiene il trend?",
+ 2017:         "La lettura combina intensità, direzione e posizione del prezzo. "
+ 2018:         "Nessun indicatore volumetrico viene interpretato isolatamente.",
+ 2019:         volume_story(),
+ 2020:         6,
+ 2021:     )
+ 2022: 
+ 2023:     # PAGINA 7: FIBONACCI
+ 2024:     fib_paragraphs = fibonacci_story()
+ 2025: 
+ 2026:     if fib.get("status") == "CONFIRMED_SWING":
+...
+ 2068:         )
+ 2069:         paragraph(
+ 2070:             "Il canale è costruito su pivot confermati. Le linee descrivono "
+ 2071:             "la struttura osservata fino all'ultima barra chiusa; non sono "
+ 2072:             "proiezioni future. Fibonacci è calcolato sullo swing strutturale.",
+...
+ 2077: 
+ 2078:     # SEZIONE STRUTTURALE: DIECI PATTERN, PIVOT, S/R E TRENDLINE
+ 2079:     next_page = add_story_page(
+ 2080:         "Struttura del prezzo · Dieci pattern H1",
+ 2081:         "Configurazioni, evidenze reali, livelli strutturali e confronto con gli indicatori.",
+ 2082:         structure_story(),
+ 2083:         next_page,
+ 2084:     )
+ 2085: 
+ 2086:     next_page = add_story_page(
+ 2087:         "BUSINESS · Interpretazione del canale e della confluenza",
+ 2088:         "Doppia trendline accoppiata, Fibonacci direzionale e verifica geometrica.",
+ 2089:         business_story(),
+ 2090:         next_page,
+ 2091:     )
+...
+ 2122:                     else:
+ 2123:                         details.append(f"{safe(str(key).replace('_', ' '))}: {safe(value)}")
+ 2124:                 synthesis.append("Evidenze effettive: " + "; ".join(details) + ".")
+ 2125:             if item.get("status") == "awaiting_confirmation":
+ 2126:                 synthesis.append("La conferma prevista da questa configurazione non risulta ancora acquisita nelle barre H1 chiuse: il pattern resta sotto osservazione e non va trattato come confermato.")
+ 2127:     else:
+ 2128:         synthesis.append("Nel campione H1 non risultano configurazioni attive rilevate o in attesa di conferma. Non vengono creati segnali in assenza di evidenze.")
+ 2129: 
+ 2130:     historical = [p for p in ordered_patterns if p.get("status") in ("confirmed", "invalidated")]
+...
+ 2148:         f"Le quattro coppie EMA mostrano {bullish} prevalenze rialziste e {bearish} ribassiste; "
+ 2149:         f"il quadro complessivo è {safe(str(result['direction']).replace('_', ' ').lower())}. "
+ 2150:         "Le medie descrivono il contesto, ma non sostituiscono le evidenze dei pattern e dei livelli H1."
+ 2151:     )
+ 2152:     if rsi >= 70:
+...
+ 2158:     synthesis.append(f"RSI a {fmt_html(rsi, 2)}: {rsi_text}.")
+ 2159:     macd_text = "sopra" if macd > macd_signal else "sotto" if macd < macd_signal else "allineato alla"
+ 2160:     synthesis.append(f"MACD {macd_text} linea di segnale ({fmt_html(macd)} / {fmt_html(macd_signal)}): indicazione di momentum da confrontare con prezzo e struttura.")
+ 2161:     synthesis.append(
+ 2162:         f"Contesto di zona: {safe(state.replace('_', ' ').lower())}; VWAP: {safe(vol_position.replace('_', ' ').lower())}. "
+...
+ 2166:     synthesis.append("<b>Scenari e condizioni da verificare</b>")
+ 2167:     if active_patterns:
+ 2168:         synthesis.append("Lo scenario principale resta quello descritto dalle configurazioni attive sopra elencate. Per rafforzarlo occorre che le barre H1 successive rispettino i livelli e le condizioni proprie di ciascun pattern; una violazione dei riferimenti strutturali o una chiusura contraria ne indebolirebbe la lettura.")
+ 2169:     else:
+ 2170:         synthesis.append("In assenza di configurazioni attive, lo scenario resta aperto. Una direzione potrà acquisire maggiore credibilità soltanto con una rottura o una tenuta verificabile su livelli H1, accompagnata da coerenza di momentum e partecipazione.")
+ 2171:     synthesis.append("<b>La faina conclude:</b> prima si osservano le configurazioni che si stanno formando, poi si controllano i livelli che possono confermarle o smentirle. Gli indicatori servono a verificare la coerenza della lettura, non a forzare una previsione.")
+ 2172:     synthesis.append("<b>Metodo:</b> analisi esclusivamente H1 su barre chiuse e dataframe già acquisito. I livelli Fibonacci dipendono dalla conferma degli swing.")
+ 2173:     synthesis.append("<b>Disclaimer:</b> analisi tecnica a scopo informativo e didattico; non costituisce consulenza finanziaria né raccomandazione personalizzata di acquisto o vendita.")
+ 2174: 
+ 2175:     add_story_page(
+ 2176:         "La lettura complessiva · Configurazioni e livelli H1",
+ 2177:         "Prima le strutture rilevate e in attesa; poi indicatori, conferme e contraddizioni.",
+==========================================================================================
+FILE: /data/data/com.termux/files/home/DISCOVERY_1H/business_visual_style.py
+STATO: PRESENTE
+BYTE: 4059
+SHA256: bdc1296775ba3a1cfd428e5fe3fb35b65ec795ab21941bdb59969cb72f3388d2
+RIGHE: 187
+
+--- GENERAZIONE PDF: 2 corrispondenze ---
+...
+   91:         return False
+   92: 
+   93:     from reportlab.lib.colors import HexColor
+   94: 
+   95:     canvas.saveState()
+...
+  138:     canvas.setFillColorRGB(0, 0, 0)
+  139:     canvas.setFont(font, size)
+  140:     canvas.drawString(
+  141:         x + dot_radius * 2 + gap,
+  142:         y,
+
+--- COLORI E STILI: 30 corrispondenze ---
+...
+   11: # Palette ufficiale BUSINESS
+   12: STATUS_COLORS = {
+   13:     "BULLISH": "#16803C",
+   14:     "NEUTRAL": "#D6A400",
+   15:     "BEARISH": "#A61B1B",
+   16: }
+   17: 
+   18: STATUS_LABELS = {
+   19:     "BULLISH": "Rialzista",
+   20:     "NEUTRAL": "Neutrale",
+   21:     "BEARISH": "Ribassista",
+   22: }
+   23: 
+   24: STATUS_ALIASES = {
+   25:     "BULLISH": "BULLISH",
+   26:     "BULL": "BULLISH",
+   27:     "RIALZISTA": "BULLISH",
+   28:     "LONG": "BULLISH",
+   29:     "POSITIVE": "BULLISH",
+   30:     "NEUTRAL": "NEUTRAL",
+   31:     "NEUTRO": "NEUTRAL",
+   32:     "NEUTRALE": "NEUTRAL",
+   33:     "SIDEWAYS": "NEUTRAL",
+   34:     "BEARISH": "BEARISH",
+   35:     "BEAR": "BEARISH",
+   36:     "RIBASSISTA": "BEARISH",
+   37:     "SHORT": "BEARISH",
+   38:     "NEGATIVE": "BEARISH",
+   39: }
+   40: 
+...
+   69:     )
+   70: 
+   71: def get_color(value, fallback=None):
+   72:     status = get_status(value)
+   73:     return status.color if status else fallback
+...
+   91:         return False
+   92: 
+   93:     from reportlab.lib.colors import HexColor
+   94: 
+   95:     canvas.saveState()
+   96:     canvas.setFillColor(HexColor(status.color))
+   97: 
+   98:     if stroke:
+   99:         canvas.setStrokeColor(HexColor("#333333"))
+  100:         canvas.circle(x, y, radius, stroke=1, fill=1)
+  101:     else:
+...
+  136: 
+  137:     canvas.saveState()
+  138:     canvas.setFillColorRGB(0, 0, 0)
+  139:     canvas.setFont(font, size)
+  140:     canvas.drawString(
+...
+  159:             "color": STATUS_COLORS[key],
+  160:         }
+  161:         for key in ("BULLISH", "NEUTRAL", "BEARISH")
+  162:     ]
+  163: 
+  164: def self_test():
+  165:     assert get_status("BULLISH").color == "#16803C"
+  166:     assert get_status("NEUTRAL").color == "#D6A400"
+  167:     assert get_status("BEARISH").color == "#A61B1B"
+  168: 
+  169:     assert get_status("rialzista").label == "Rialzista"
+  170:     assert get_status("neutrale").label == "Neutrale"
+  171:     assert get_status("ribassista").label == "Ribassista"
+  172: 
+
+--- INDICATORI E INTERPRETAZIONI: 28 corrispondenze ---
+...
+    1: # -*- coding: utf-8 -*-
+    2: """
+    3: BUSINESS - Sistema visivo condiviso.
+    4: Unica legenda cromatica per PDF, tabelle e grafici.
+    5: Non modifica calcoli o indicatori.
+...
+   11: # Palette ufficiale BUSINESS
+   12: STATUS_COLORS = {
+   13:     "BULLISH": "#16803C",
+   14:     "NEUTRAL": "#D6A400",
+   15:     "BEARISH": "#A61B1B",
+   16: }
+   17: 
+   18: STATUS_LABELS = {
+   19:     "BULLISH": "Rialzista",
+   20:     "NEUTRAL": "Neutrale",
+   21:     "BEARISH": "Ribassista",
+   22: }
+   23: 
+   24: STATUS_ALIASES = {
+   25:     "BULLISH": "BULLISH",
+   26:     "BULL": "BULLISH",
+   27:     "RIALZISTA": "BULLISH",
+   28:     "LONG": "BULLISH",
+   29:     "POSITIVE": "BULLISH",
+   30:     "NEUTRAL": "NEUTRAL",
+   31:     "NEUTRO": "NEUTRAL",
+   32:     "NEUTRALE": "NEUTRAL",
+   33:     "SIDEWAYS": "NEUTRAL",
+   34:     "BEARISH": "BEARISH",
+   35:     "BEAR": "BEARISH",
+   36:     "RIBASSISTA": "BEARISH",
+   37:     "SHORT": "BEARISH",
+   38:     "NEGATIVE": "BEARISH",
+   39: }
+   40: 
+...
+  159:             "color": STATUS_COLORS[key],
+  160:         }
+  161:         for key in ("BULLISH", "NEUTRAL", "BEARISH")
+  162:     ]
+  163: 
+  164: def self_test():
+  165:     assert get_status("BULLISH").color == "#16803C"
+  166:     assert get_status("NEUTRAL").color == "#D6A400"
+  167:     assert get_status("BEARISH").color == "#A61B1B"
+  168: 
+  169:     assert get_status("rialzista").label == "Rialzista"
+  170:     assert get_status("neutrale").label == "Neutrale"
+  171:     assert get_status("ribassista").label == "Ribassista"
+  172: 
+  173:     assert get_status("UNKNOWN") is None
+
+--- TESTI DEL REPORT: 1 corrispondenze ---
+...
+   46: 
+   47: def normalize_status(value):
+   48:     """Normalizza un segnale senza modificarne il significato."""
+   49:     if value is None:
+   50:         return None
+==========================================================================================
+FILE: /data/data/com.termux/files/home/DISCOVERY_1H/business_structure_engine.py
+STATO: PRESENTE
+BYTE: 15968
+SHA256: 3b7652df0deaba538e97bd206f7b0a10564ec3d1fb8419d16ed88cb85fd5f083
+RIGHE: 519
+
+--- GENERAZIONE PDF: 0 corrispondenze ---
+NESSUNA CORRISPONDENZA
+
+--- COLORI E STILI: 0 corrispondenze ---
+NESSUNA CORRISPONDENZA
+
+--- INDICATORI E INTERPRETAZIONI: 28 corrispondenze ---
+...
+    5: import pandas as pd
+    6: 
+    7: VERSION = "3.0.0"
+    8: FIB_RATIOS = {
+    9:     "0.000": 0.000,
+...
+   41: 
+   42: 
+   43: def calculate_atr(data, period=14):
+   44:     previous = data["Close"].shift(1)
+   45:     ranges = pd.concat([
+...
+  209: 
+  210: 
+  211: def select_fibonacci_swing(highs, lows, channel):
+  212:     start = channel["start_index"]
+  213:     events = [
+...
+  271: 
+  272: 
+  273: def calculate_fibonacci(swing):
+  274:     low = float(swing["low"]["value"])
+  275:     high = float(swing["high"]["value"])
+...
+  299: 
+  300: 
+  301: def calculate_confluence(close, upper, lower, fibonacci, width):
+  302:     if fibonacci is None or width <= 0:
+  303:         return None
+  304: 
+  305:     ratio, fib_price = min(
+  306:         fibonacci["levels"].items(),
+  307:         key=lambda item: abs(item[1] - close),
+  308:     )
+...
+  326: 
+  327:     return {
+  328:         "fibonacci_ratio": ratio,
+  329:         "fibonacci_price": float(fib_price),
+  330:         "nearest_trendline": line_name,
+  331:         "fib_to_line_width_ratio": float(fib_line),
+  332:         "price_to_fib_width_ratio": float(price_fib),
+...
+  334:         "threshold_width_ratio": threshold,
+  335:         "components": {
+  336:             "fibonacci_near_line": bool(fib_line <= threshold),
+  337:             "price_near_fibonacci": bool(price_fib <= threshold),
+  338:             "price_near_line": bool(price_line <= threshold),
+  339:         },
+...
+  384:     last = n - 1
+  385:     close = float(data["Close"].iloc[-1])
+  386:     atr = calculate_atr(data)
+  387:     tolerance = max(atr * 0.35, close * 0.001)
+  388: 
+  389:     highs = find_pivots(data["High"], left, right, "high")
+...
+  425: 
+  426:     state = (
+  427:         "BREAKOUT_UP" if close > upper_now else
+  428:         "BREAKOUT_DOWN" if close < lower_now else
+  429:         "INSIDE_CHANNEL"
+  430:     )
+  431: 
+  432:     swing = select_fibonacci_swing(highs, lows, channel)
+  433:     fibonacci = calculate_fibonacci(swing) if swing else None
+  434:     confluence = calculate_confluence(
+  435:         close, upper_now, lower_now, fibonacci, width
+  436:     )
+  437: 
+  438:     return {
+  439:         "status": "OK",
+  440:         "version": VERSION,
+  441:         "bars": n,
+  442:         "close": close,
+  443:         "atr": atr,
+  444:         "pivot_tolerance": tolerance,
+  445:         "channel": {
+...
+  470:             "structural_score": channel["score"],
+  471:         },
+  472:         "fibonacci": fibonacci,
+  473:         "confluence": confluence,
+  474:         "high_pivots": highs,
+...
+  476:         "limitations": [
+  477:             "Sono utilizzate esclusivamente barre già chiuse.",
+  478:             "Un pivot diventa disponibile dopo le barre di conferma.",
+  479:             "La classificazione strutturale è una valutazione geometrica.",
+  480:             "La confluenza non costituisce da sola un segnale operativo.",
+...
+  498:     assert result["channel"]["upper"]["touch_count"] >= 2
+  499:     assert result["channel"]["lower"]["touch_count"] >= 2
+  500:     assert result["fibonacci"] is not None
+  501:     assert len(result["fibonacci"]["levels"]) == 7
+  502: 
+  503:     fib = {"levels": {"0.618": 100.0, "0.500": 101.0}}
+...
+  508:     assert all(p["confirmed_at"] == p["index"] + 3 for p in pivots)
+  509: 
+  510:     print("BUSINESS TEST: pivot confermati OK")
+  511:     print("BUSINESS TEST: doppia trendline OK")
+  512:     print("BUSINESS TEST: canale strutturale OK")
+  513:     print("BUSINESS TEST: Fibonacci direzionale OK")
+  514:     print("BUSINESS TEST: confluenza a tre condizioni OK")
+  515:     print("TUTTI I TEST BUSINESS SUPERATI")
+
+--- TESTI DEL REPORT: 1 corrispondenze ---
+...
+  478:             "Un pivot diventa disponibile dopo le barre di conferma.",
+  479:             "La classificazione strutturale è una valutazione geometrica.",
+  480:             "La confluenza non costituisce da sola un segnale operativo.",
+  481:         ],
+  482:     }
+==========================================================================================
+FILE: /data/data/com.termux/files/home/DISCOVERY_1H/business_pose_scoring.py
+STATO: PRESENTE
+BYTE: 7414
+SHA256: 8963e0ba7d77104c4c7edc90de6b275d782a6a23795eb3853cff487934c4dce8
+RIGHE: 247
+
+--- GENERAZIONE PDF: 0 corrispondenze ---
+NESSUNA CORRISPONDENZA
+
+--- COLORI E STILI: 0 corrispondenze ---
+NESSUNA CORRISPONDENZA
+
+--- INDICATORI E INTERPRETAZIONI: 36 corrispondenze ---
+...
+   11: from __future__ import annotations
+   12: 
+   13: VERSION = "1.0.0"
+   14: PROJECT = "BUSINESS"
+   15: 
+...
+   19:     "Massimi recenti",
+   20:     "Minimi recenti",
+   21:     "EMA 3/7",
+   22:     "EMA 20",
+   23:     "EMA 50",
+   24:     "EMA 200",
+   25:     "Distanza prezzo-EMA",
+   26:     "Pendenza EMA",
+   27:     "MACD",
+   28:     "Istogramma MACD",
+   29:     "RSI",
+   30:     "Divergenza RSI",
+   31:     "Volume recente",
+   32:     "Volume relativo",
+   33:     "OBV",
+   34:     "VWAP",
+   35:     "Supporti",
+   36:     "Resistenze",
+   37:     "Trend line",
+   38:     "Gap",
+   39:     "Opening Range",
+   40:     "ATR e volatilità",
+   41: )
+   42: 
+...
+   51:     "Massimi recenti",
+   52:     "Minimi recenti",
+   53:     "ATR e volatilità",
+   54: )
+   55: 
+   56: # Importanza relativa interna al gruppo direzionale.
+   57: # EMA brevi e volumi sono i fattori con maggiore influenza.
+   58: _DIRECTIONAL_PRIORITY = {
+   59:     "Variazione recente": 4.0,
+   60:     "EMA 3/7": 16.0,
+   61:     "EMA 20": 6.0,
+   62:     "EMA 50": 5.0,
+   63:     "EMA 200": 4.0,
+   64:     "Distanza prezzo-EMA": 2.0,
+   65:     "Pendenza EMA": 5.0,
+   66:     "MACD": 4.0,
+   67:     "Istogramma MACD": 3.0,
+   68:     "RSI": 2.0,
+   69:     "Divergenza RSI": 2.0,
+   70:     "Volume recente": 14.0,
+   71:     "Volume relativo": 12.0,
+   72:     "OBV": 2.0,
+   73:     "VWAP": 2.0,
+   74:     "Supporti": 1.5,
+   75:     "Resistenze": 1.5,
+   76:     "Trend line": 1.5,
+   77:     "Gap": 1.0,
+...
+  209: def validate():
+  210:     assert len(INDICATORS) == 24
+  211:     assert INDICATORS[23] == "ATR e volatilità"
+  212:     assert len(POSES) == 12
+  213:     assert len(WEIGHTS) == 24
+...
+  217:     assert abs(sum(WEIGHTS[n] for n in CONTEXTUAL)
+  218:                - CONTEXTUAL_SHARE) < 1e-8
+  219:     assert WEIGHTS["EMA 3/7"] > WEIGHTS["EMA 20"]
+  220:     assert WEIGHTS["Volume recente"] > WEIGHTS["EMA 20"]
+  221:     assert WEIGHTS["Volume relativo"] > WEIGHTS["EMA 20"]
+  222:     assert weight_for_distance(0) == 1.0
+  223:     assert abs(weight_for_distance(1) - 0.96) < 1e-12
+  224:     assert abs(weight_for_distance(2) - 0.9216) < 1e-12
+  225:     sample = score_pose({
+  226:         "EMA 3/7": [1.0, -1.0],
+  227:         "Volume recente": [1.0, 0.5],
+  228:         "Volume relativo": [1.0],
+  229:         "EMA 20": [0.5],
+  230:         "ATR e volatilità": [0.0],
+  231:     })
+  232:     assert 0.0 <= sample["score"] <= 100.0
+...
+  241:     print("PESO DIREZIONALE:", DIRECTIONAL_SHARE, "%")
+  242:     print("PESO CONTESTUALE:", CONTEXTUAL_SHARE, "%")
+  243:     print("EMA 3/7:", round(WEIGHTS["EMA 3/7"], 3), "%")
+  244:     print("VOLUME RECENTE:", round(WEIGHTS["Volume recente"], 3), "%")
+  245:     print("VOLUME RELATIVO:", round(WEIGHTS["Volume relativo"], 3), "%")
+
+--- TESTI DEL REPORT: 4 corrispondenze ---
+...
+    6: Decadimento temporale: 0.96 ** n.
+    7: Le sequenze sono ordinate dalla candela chiusa più recente alla più remota.
+    8: I valori in ingresso sono evidenze normalizzate tra -1 e +1.
+    9: """
+   10: 
+...
+  108:     if isinstance(value, (list, tuple)):
+  109:         return [float(x) for x in value if x is not None]
+  110:     raise TypeError("Ogni evidenza deve essere numerica, una lista o None.")
+  111: 
+  112: def _clamp(value):
+...
+  170: 
+  171:     if denominator == 0:
+  172:         raise ValueError("Nessuna evidenza valida per questa configurazione.")
+  173: 
+  174:     signed_score = numerator / denominator
+...
+  189: 
+  190: def rank_poses(pose_evidence):
+  191:     """Ordina le pose usando evidenze già estratte per ciascuna configurazione."""
+  192:     if not isinstance(pose_evidence, dict):
+  193:         raise TypeError("pose_evidence deve essere un dizionario.")
+==========================================================================================
+FILE: /data/data/com.termux/files/home/DISCOVERY_1H/business_fernand_oroscopo.py
+STATO: PRESENTE
+BYTE: 8599
+SHA256: 30af4f770a297ccff39d8dcc0925f891413bfc36ed3b0556735a641731a0f08d
+RIGHE: 258
+
+--- GENERAZIONE PDF: 0 corrispondenze ---
+NESSUNA CORRISPONDENZA
+
+--- COLORI E STILI: 1 corrispondenze ---
+...
+   52:         "headline": "TORO: L'ECCEZIONE CHE CONFERMA LA REGOLA!",
+   53:         "comment": (
+   54:             "Le APPARENZE INGANNANO e stavolta non è sinonimo di BULLISH!"
+   55:         ),
+   56:     },
+
+--- INDICATORI E INTERPRETAZIONI: 29 corrispondenze ---
+...
+    6: """
+    7: 
+    8: VERSION = "1.0.0"
+    9: PROJECT = "BUSINESS"
+   10: CHARACTER = "Fernan Dalio"
+...
+   14: DISCLAIMER = (
+   15:     "Fernan Dalio, tabaccaio di professione ma astrologo della Borsa "
+   16:     "per irresistibile vocazione, ci propone la sua riflessione finale "
+   17:     "sulle analisi delle pagine precedenti, eleggendo il SEGNO DEL GIORNO! "
+   18:     "Le sue previsioni nascono dall'incontro fra trendline, Fibonacci, "
+   19:     "medie mobili, indicatori e volumi… con una piccola, inevitabile "
+   20:     "interferenza astrale. "
+   21:     "L'oroscopo è puramente ironico e non costituisce consulenza finanziaria, "
+   22:     "sollecitazione all'investimento né garanzia di risultati. "
+   23:     "Le decisioni spettano sempre al lettore, che non potrà rivalersi "
+   24:     "né sulle stelle né su Fernan!"
+   25: )
+...
+   30:         "sign": "Ariete",
+   31:         "symbol": "♈",
+   32:         "configuration": "Rottura rialzista confermata",
+   33:         "evidence": (
+   34:             "Superamento della trendline/resistenza, chiusura valida, "
+   35:             "volumi e indicatori coerenti."
+   36:         ),
+...
+   45:         "sign": "Toro",
+   46:         "symbol": "♉",
+   47:         "configuration": "Rottura ribassista confermata",
+   48:         "evidence": (
+   49:             "Perdita del supporto, chiusura sotto il livello, "
+   50:             "volumi e indicatori coerenti."
+   51:         ),
+   52:         "headline": "TORO: L'ECCEZIONE CHE CONFERMA LA REGOLA!",
+   53:         "comment": (
+   54:             "Le APPARENZE INGANNANO e stavolta non è sinonimo di BULLISH!"
+   55:         ),
+   56:     },
+...
+   59:         "sign": "Gemelli",
+   60:         "symbol": "♊",
+   61:         "configuration": "Ritracciamento rialzista",
+   62:         "evidence": (
+   63:             "Prezzo in correzione verso supporto, trendline o Fibonacci, "
+   64:             "con ripresa della pressione compratrice."
+   65:         ),
+   66:         "headline": "GEMELLI: DUE ANIME, UN SOLO TITOLO!",
+   67:         "comment": (
+   68:             "Una candela mi dice compra, l'altra aspetta. "
+   69:             "Per fortuna c'è Fibonacci a fare da arbitro!"
+   70:         ),
+   71:     },
+...
+   74:         "sign": "Cancro",
+   75:         "symbol": "♋",
+   76:         "configuration": "Ritracciamento ribassista",
+   77:         "evidence": (
+   78:             "Risalita verso resistenza, trendline o Fibonacci, "
+   79:             "con ripresa della pressione venditrice."
+   80:         ),
+...
+   89:         "sign": "Leone",
+   90:         "symbol": "♌",
+   91:         "configuration": "Inversione rialzista",
+   92:         "evidence": (
+   93:             "Cambio della struttura dei massimi/minimi, reazione sul "
+   94:             "supporto e conferme di momentum e volumi."
+   95:         ),
+   96:         "headline": "LEONE: RUGGISCE IL TORO!",
+...
+  104:         "sign": "Vergine",
+  105:         "symbol": "♍",
+  106:         "configuration": "Inversione ribassista",
+  107:         "evidence": (
+  108:             "Perdita della struttura rialzista, reazione negativa "
+  109:             "su resistenza e conferme degli indicatori."
+  110:         ),
+  111:         "headline": "VERGINE: QUI NON TORNA QUALCOSA!",
+  112:         "comment": (
+  113:             "Ho controllato EMA, MACD e RSI. Non è paranoia: "
+  114:             "qualcosa sta cambiando davvero!"
+  115:         ),
+...
+  137:         "evidence": (
+  138:             "Perdita di forza, divergenze, difficoltà a superare "
+  139:             "livelli strutturali o estensioni Fibonacci."
+  140:         ),
+  141:         "headline": "SCORPIONE: IL VELENO È NEL DETTAGLIO!",
+...
+  167:         "evidence": (
+  168:             "Superamento temporaneo di un livello seguito da rientro "
+  169:             "nel canale o sotto la resistenza."
+  170:         ),
+  171:         "headline": "CAPRICORNO: LA VETTA ERA UN MIRAGGIO!",
+...
+  181:         "configuration": "Consolidamento laterale",
+  182:         "evidence": (
+  183:             "Prezzo compreso tra supporto e resistenza, "
+  184:             "senza direzione strutturale prevalente."
+  185:         ),
+...
+  195:         "configuration": "Divergenza prezzo-indicatori",
+  196:         "evidence": (
+  197:             "Prezzo e RSI/MACD mostrano comportamenti divergenti, "
+  198:             "con eventuali segnali di conferma strutturale."
+  199:         ),
+  200:         "headline": "PESCI: OGNUNO NUOTA PER CONTO SUO!",
+...
+  208: FINAL_SIGNATURE = (
+  209:     "Cari investitori, io vi ho avvertiti. Le stelle non fanno miracoli, "
+  210:     "Fibonacci non legge il futuro e il mercato non conosce il mio conto corrente!"
+  211: )
+  212: 
+...
+  254:     validate()
+  255:     print("BUSINESS FERNAN OROSCOPO: TEST SUPERATI")
+  256:     print("VERSIONE:", VERSION)
+  257:     print("CONFIGURAZIONI:", len(CONFIGURATIONS))
+  258:     print("ABBINAMENTO POSE: 12 -> 1")
+
+--- TESTI DEL REPORT: 14 corrispondenze ---
+...
+   36:         ),
+   37:         "headline": "ARIETE: ALLA CARICAAA!",
+   38:         "comment": (
+   39:             "Le stelle sono favorevoli, ma stavolta anche i volumi "
+   40:             "sembrano d'accordo!"
+...
+   51:         ),
+   52:         "headline": "TORO: L'ECCEZIONE CHE CONFERMA LA REGOLA!",
+   53:         "comment": (
+   54:             "Le APPARENZE INGANNANO e stavolta non è sinonimo di BULLISH!"
+   55:         ),
+...
+   65:         ),
+   66:         "headline": "GEMELLI: DUE ANIME, UN SOLO TITOLO!",
+   67:         "comment": (
+   68:             "Una candela mi dice compra, l'altra aspetta. "
+   69:             "Per fortuna c'è Fibonacci a fare da arbitro!"
+...
+   80:         ),
+   81:         "headline": "CANCRO: SI TORNA NEL GUSCIO!",
+   82:         "comment": (
+   83:             "Sembrava una ripartenza, invece era soltanto il mercato "
+   84:             "che prendeva la rincorsa... al contrario!"
+...
+   95:         ),
+   96:         "headline": "LEONE: RUGGISCE IL TORO!",
+   97:         "comment": (
+   98:             "Il re è tornato sul trono! Ma prima voglio vedere "
+   99:             "se i volumi gli pagano l'affitto!"
+...
+  110:         ),
+  111:         "headline": "VERGINE: QUI NON TORNA QUALCOSA!",
+  112:         "comment": (
+  113:             "Ho controllato EMA, MACD e RSI. Non è paranoia: "
+  114:             "qualcosa sta cambiando davvero!"
+...
+  125:         ),
+  126:         "headline": "BILANCIA: EQUILIBRIO… FINCHÉ DURA!",
+  127:         "comment": (
+  128:             "Il mercato ha perso la pazienza. "
+  129:             "Io ho perso il cappuccino!"
+...
+  140:         ),
+  141:         "headline": "SCORPIONE: IL VELENO È NEL DETTAGLIO!",
+  142:         "comment": (
+  143:             "Il prezzo continua a salire, ma il motore tossisce. "
+  144:             "Non sarà mica arrivata la riserva?"
+...
+  155:         ),
+  156:         "headline": "SAGITTARIO: FRECCIA IN CANNA!",
+  157:         "comment": (
+  158:             "Il mercato sta caricando il colpo. "
+  159:             "Peccato che non abbia ancora deciso il bersaglio!"
+...
+  170:         ),
+  171:         "headline": "CAPRICORNO: LA VETTA ERA UN MIRAGGIO!",
+  172:         "comment": (
+  173:             "Avevamo già stappato lo spumante. "
+  174:             "Adesso ci tocca rimettere il tappo!"
+...
+  185:         ),
+  186:         "headline": "ACQUARIO: ACQUA IN BOCCA E PREZZI FERMI!",
+  187:         "comment": (
+  188:             "Il titolo non si muove. Almeno oggi non devo inseguire nessuno!"
+  189:         ),
+...
+  196:         "evidence": (
+  197:             "Prezzo e RSI/MACD mostrano comportamenti divergenti, "
+  198:             "con eventuali segnali di conferma strutturale."
+  199:         ),
+  200:         "headline": "PESCI: OGNUNO NUOTA PER CONTO SUO!",
+  201:         "comment": (
+  202:             "Il prezzo va a nord, gli indicatori a sud. "
+  203:             "Fernan ha deciso: oggi non fa il bagnino!"
+...
+  247:     assert get_daily_sign(12)["pose_number"] == 1
+  248:     assert "tabaccaio di professione" in DISCLAIMER
+  249:     assert all(x["headline"] and x["comment"] for x in CONFIGURATIONS)
+  250:     return True
+  251: 
+
+==========================================================================================
+CONTROLLO PDF NETFLIX
+PDF: /data/data/com.termux/files/home/storage/shared/Download/SIMULAZIONARIO_RDX/RDX_NFLX_H1_20261230T203726Z_REPORT_COMPLETO.pdf
+BYTE: 1696525
+SHA256: 19b9c76dafe842774b5251a3bb8ebe923d1d68c0fb6b54f633a038729b30576e
+PAGINE: 15
+PAGINA 1: RDX STRATEGY PRO Analisi tecnica, struttura del trend e partecipazione del mercato Strumento: NETFLIX (NFLX) Timeframe: H1 · esclusivamente barre chiuse Ultima barra: 2026-12-30T19:30:00+00:00 Prezzo di chiusura: 62,307 Quadro EMA: BEARISH · 1 rialziste / 3 ribassiste Rapporto generato dai dati H1 già acquisiti da Yahoo Discovery Nessuna acquisizione aggiuntiva · nessuna barra incompleta
+PAGINA 2: Struttura del trend · EMA 3/7 Ultime 7 barre H1 chiuse · EMA calcolate sull'intero storico disponibile SIMULazionario · RDX Strategy Pro · H1 Pagina 2 Lettura della coppia: La EMA 3 si trova sotto la EMA 7: la componente più lenta mantiene il controllo relativo. Sull'ultima barra non si è verificato un nuovo incrocio: la posizione relativa delle medie descrive uno stato, non un nuovo evento. La qualità di stabilizzazione è WARMUP_COMPLETE_NOT_SIGNAL_CERTIFICATION. Questa coppia va letta alla propria scala temporale: un segnale rapido può anticipare un cambiamento, ma non annulla automaticamente il quadro delle medie più lente. La coppia più rapida osserva il cambiamento di breve respiro. Può intercettare per prima un'accelerazione o un rallentamento, ma è anche la più esposta al rumore. Un incrocio isolato non basta: va confrontato con la chiusura delle candele, la partecipazione e le co
+PAGINA 3: Struttura del trend · EMA 9/21 Ultime 21 barre H1 chiuse · EMA calcolate sull'intero storico disponibile SIMULazionario · RDX Strategy Pro · H1 Pagina 3 Lettura della coppia: La EMA 9 si trova sotto la EMA 21: la componente più lenta mantiene il controllo relativo. Sull'ultima barra non si è verificato un nuovo incrocio: la posizione relativa delle medie descrive uno stato, non un nuovo evento. La qualità di stabilizzazione è WARMUP_COMPLETE_NOT_SIGNAL_CERTIFICATION. Questa coppia va letta alla propria scala temporale: un segnale rapido può anticipare un cambiamento, ma non annulla automaticamente il quadro delle medie più lente. Questa coppia aiuta a distinguere una semplice oscillazione da un movimento di breve periodo più organizzato. La concordanza con EMA 3/7 rafforza la lettura; il contrasto con le coppie più lente segnala invece un possibile rimbalzo contro la struttura prevalente
+PAGINA 13: BUSINESS · Interpretazione del canale e della confluenza Doppia trendline accoppiata, Fibonacci direzionale e verifica geometrica. SIMULazionario · RDX Strategy Pro · H1 Pagina 13 BUSINESS · Doppia trendline strutturale H1 Le due linee sono selezionate come un unico canale: la superiore segue i massimi confermati e quella inferiore segue i minimi confermati. Classificazione: divergente (in espansione). Stato: prezzo all'interno del canale. Durata: 141 barre H1. Contenimento geometrico: 90,071%. Trendline superiore: 66,429 · tocchi: 2 · violazioni: 0. Trendline inferiore: 56,179 · tocchi: 4 · violazioni: 2. Fibonacci strutturale BUSINESS · UP Swing: minimo 63,92 · massimo 65,08. Livello 0.000: 65,08. Livello 0.236: 64,806. Livello 0.382: 64,637. Livello 0.500: 64,5. Livello 0.618: 64,363. Livello 0.786: 64,168. Livello 1.000: 63,92. Confluenza: nessuna confluenza. Sono confrontate la dist
+PAGINA 14: La lettura complessiva · Configurazioni e livelli H1 Prima le strutture rilevate e in attesa; poi indicatori, conferme e contraddizioni. SIMULazionario · RDX Strategy Pro · H1 Pagina 14 Configurazioni H1 rilevate e in formazione Lower High · rilevata · direzione ribassista. Evidenze effettive: previous high: 65,75; latest high: 65,08. Sideways Chop · rilevata · direzione neutrale. Evidenze effettive: range high: 65,465; range low: 62,225. Failed Breakout · rilevata · direzione both. Evidenze effettive: failed up: No; failed down: Sì. Higher Low · in attesa di conferma · direzione rialzista. Evidenze effettive: previous low: 63,92; latest low: 62,27. La conferma prevista da questa configurazione non risulta ancora acquisita nelle barre H1 chiuse: il pattern resta sotto osservazione e non va trattato come confermato. Yesterday's Range · in attesa di conferma · direzione both. Evidenze effe
+PAGINA 15: La lettura complessiva · Configurazioni e livelli H1 Prima le strutture rilevate e in attesa; poi indicatori, conferme e contraddizioni. · continua SIMULazionario · RDX Strategy Pro · H1 Pagina 15 La conferma prevista da questa configurazione non risulta ancora acquisita nelle barre H1 chiuse: il pattern resta sotto osservazione e non va trattato come confermato. Wick vs. Close · in attesa di conferma · direzione both. Evidenze effettive: upper wick ratio: 0,233; lower wick ratio: 0,226. La conferma prevista da questa configurazione non risulta ancora acquisita nelle barre H1 chiuse: il pattern resta sotto osservazione e non va trattato come confermato. Livelli H1 da monitorare RESISTANCE: 62,27 · pivot 2026-12-14 14:30:00+00:00. SUPPORT: 62,27 · pivot 2026-12-30 14:30:00+00:00. RESISTANCE: 62,265 · pivot 2026-12-18 16:30:00+00:00. RESISTANCE: 62,71 · pivot 2026-12-11 17:30:00+00:00. SUP

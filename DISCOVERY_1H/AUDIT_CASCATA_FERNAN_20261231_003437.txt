@@ -1,0 +1,171 @@
+AUDIT READ-ONLY - CASCATA FERNAN H1
+ROOT: /data/data/com.termux/files/home/DISCOVERY_1H
+
+==========================================================
+rdx_strategy_pro.py
+BYTE: 99299 SHA256: b515c7ce0a0eeafcbf98af11d07462cbd373f746243be5bdbfb2a444f9a349ed
+AST: OK
+FUNZIONE: analyze_rdx riga 209
+  FIRMA: symbol: str, frame: pd.DataFrame, label: str | None=None, now: datetime | None=None
+
+==========================================================
+business_fernand_adapter.py
+BYTE: 2450 SHA256: a7450b07b2f6db2bc51547514549c214f3bd3eb1c2fffe29b5f4fea18edfd39f
+AST: OK
+
+==========================================================
+business_pose_scoring.py
+BYTE: 8397 SHA256: b95496453629797efc21c486b96e3f986dbc619b602723595b7a5359b8ea7a32
+AST: OK
+FUNZIONE: score_pose riga 154
+  FIRMA: evidence
+FUNZIONE: rank_poses riga 216
+  FIRMA: pose_evidence
+
+==========================================================
+business_fernand_oroscopo.py
+BYTE: 8599 SHA256: 30af4f770a297ccff39d8dcc0925f891413bfc36ed3b0556735a641731a0f08d
+AST: OK
+FUNZIONE: get_configuration riga 219
+  FIRMA: number
+FUNZIONE: get_pose_number riga 226
+  FIRMA: configuration_number
+FUNZIONE: get_daily_sign riga 232
+  FIRMA: configuration_number
+
+===== PRESENZA TERMINI / INDICATORI =====
+
+RDX
+EMA: PRESENTE
+RSI: PRESENTE
+MACD: PRESENTE
+ROC: PRESENTE
+ADX: NON TROVATO
+DI+: NON TROVATO
+DI-: NON TROVATO
+Stocastico: NON TROVATO
+CCI: PRESENTE
+Williams: NON TROVATO
+MFI: PRESENTE
+OBV: PRESENTE
+CMF: PRESENTE
+Bollinger: NON TROVATO
+ATR: PRESENTE
+
+ADAPTER
+analyze_rdx: NON TROVATO
+score_pose: PRESENTE
+rank_poses: PRESENTE
+get_pose_number: PRESENTE
+get_configuration: PRESENTE
+
+SCORING
+EMA3: NON TROVATO
+EMA7: NON TROVATO
+EMA9: NON TROVATO
+EMA21: NON TROVATO
+EMA50: NON TROVATO
+EMA100: NON TROVATO
+EMA150: NON TROVATO
+EMA200: NON TROVATO
+RSI14: PRESENTE
+MACD: PRESENTE
+ROC8: PRESENTE
+ADX14: PRESENTE
+ATR14: PRESENTE
+
+FERNAN
+get_configuration: PRESENTE
+get_pose_number: PRESENTE
+get_daily_sign: PRESENTE
+
+===== RICERCA COLLEGAMENTO PDF / REPORT =====
+
+AUDIT_ABBINAMENTO_PALETTE_BUSINESS.py
+  riga 14: ROOT / "business_fernand_oroscopo.py",
+
+business_fernand_oroscopo.py
+  riga 226: def get_pose_number(configuration_number):
+  riga 237: "pose_number": get_pose_number(configuration_number),
+  riga 245: assert [get_pose_number(n) for n in range(1, 13)] == list(range(12, 0, -1))
+
+AUDIT_CASCATA_STAGE_FVG.py
+  riga 148: "business_fernand_oroscopo.py",
+
+business_pose_scoring.py
+  riga 154: def score_pose(evidence):
+  riga 216: def rank_poses(pose_evidence):
+  riga 228: result = score_pose(evidence)
+  riga 243: atr_only = score_pose({"ATR14": [1.0]})
+  riga 250: short_only = score_pose({
+  riga 256: sample = score_pose({
+
+SVILUPPO_CASCATA_STAGE_FVG.py
+  riga 35: "business_fernand_oroscopo.py", "business_pose_scoring.py"):
+  riga 52: "business_fernand_oroscopo.py",
+
+business_fernand_adapter.py
+  riga 7: INDICATORS, POSES, score_pose, rank_poses
+  riga 9: from business_fernand_oroscopo import (
+  riga 10: get_configuration, get_pose_number
+  riga 19: source = rdx_result.get("fernand_evidence")
+  riga 36: return score_pose(extract_evidence(rdx_result))
+  riga 44: return rank_poses(source)
+  riga 46: def select_fernand_configuration(rdx_result):
+  riga 59: "pose_number": get_pose_number(configuration_number),
+  riga 66: "fernand_evidence": {
+  riga 75: select_fernand_configuration({})
+
+.fernan_audit_20261231_003437.py
+  riga 8: "business_fernand_adapter.py",
+  riga 10: "business_fernand_oroscopo.py",
+  riga 42: "analyze_rdx", "score_pose", "rank_poses",
+  riga 43: "get_configuration", "get_pose_number", "get_daily_sign"
+  riga 49: adapter = sources.get("business_fernand_adapter.py", "")
+  riga 51: fern = sources.get("business_fernand_oroscopo.py", "")
+  riga 58: ("ADAPTER", adapter, ["analyze_rdx", "score_pose", "rank_poses",
+  riga 59: "get_pose_number", "get_configuration"]),
+  riga 63: ("FERNAN", fern, ["get_configuration", "get_pose_number",
+  riga 83: for term in ("fernand", "rank_poses", "score_pose", "get_pose_number"))
+
+tests/test_animation_sync_engine.py
+  riga 9: FIXTURE = ROOT / "assets/animation/test_vectors/fernand_dalio_first_sync_test.json"
+
+DISCOVERY_1H/business_fernand_oroscopo.py
+  riga 226: def get_pose_number(configuration_number):
+  riga 237: "pose_number": get_pose_number(configuration_number),
+  riga 245: assert [get_pose_number(n) for n in range(1, 13)] == list(range(12, 0, -1))
+
+DISCOVERY_1H/business_pose_scoring.py
+  riga 131: def score_pose(evidence):
+  riga 190: def rank_poses(pose_evidence):
+  riga 205: **score_pose(evidence),
+  riga 225: sample = score_pose({
+
+BACKUP_FERNAN_H1_20261230T232415Z/business_pose_scoring.py
+  riga 131: def score_pose(evidence):
+  riga 190: def rank_poses(pose_evidence):
+  riga 205: **score_pose(evidence),
+  riga 225: sample = score_pose({
+
+BACKUP_FERNAN_H1_V21_20261230T232614Z/business_pose_scoring.py
+  riga 131: def score_pose(evidence):
+  riga 190: def rank_poses(pose_evidence):
+  riga 205: **score_pose(evidence),
+  riga 225: sample = score_pose({
+
+DISCOVERY_1H/tests/test_animation_sync_engine.py
+  riga 9: FIXTURE = ROOT / "assets/animation/test_vectors/fernand_dalio_first_sync_test.json"
+
+===== DUPLICATI NELLA SOTTOCARTELLA =====
+rdx_strategy_pro.py: HASH DIVERSI
+business_pose_scoring.py: HASH DIVERSI
+business_fernand_oroscopo.py: HASH IDENTICI
+
+===== HASH FINALI =====
+rdx_strategy_pro.py: b515c7ce0a0eeafcbf98af11d07462cbd373f746243be5bdbfb2a444f9a349ed
+business_fernand_adapter.py: a7450b07b2f6db2bc51547514549c214f3bd3eb1c2fffe29b5f4fea18edfd39f
+business_pose_scoring.py: b95496453629797efc21c486b96e3f986dbc619b602723595b7a5359b8ea7a32
+business_fernand_oroscopo.py: 30af4f770a297ccff39d8dcc0925f891413bfc36ed3b0556735a641731a0f08d
+
+FINE AUDIT

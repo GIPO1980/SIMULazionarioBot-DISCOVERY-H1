@@ -1,0 +1,492 @@
+ESTRAZIONE MIRATA FVG - BUSINESS
+MODALITA: SOLA LETTURA DEI SORGENTI
+ROOT: /data/data/com.termux/files/home/DISCOVERY_1H
+FILE ESAMINATI: 1004
+
+
+============================================================================
+FILE: AUDIT_FVG_STAGE_BUSINESS.py
+SHA256: 057769ff6e729f79bbc683db561b9d9e89d77ec08638b73d42743ba9c3c007d9
+CORRISPONDENZE: 4
+----------------------------------------------------------------------------
+[RIGHE 7-17]
+7: 
+8: PATTERNS = {
+9:     "FVG E FAIR VALUE GAP": re.compile(
+10:         r"\bFVG\b|fair[\s_-]*value[\s_-]*gap|"
+11:         r"imbalance|inefficien|three[\s_-]*candle",
+12:         re.I
+13:     ),
+14:     "GAP E ZONE PREZZO": re.compile(
+15:         r"gap|unfilled|mitigation|order[\s_-]*block|"
+16:         r"demand[\s_-]*zone|supply[\s_-]*zone",
+17:         re.I
+[RIGHE 45-49]
+45: def main():
+46:     output = [
+47:         "AUDIT FVG E GRAFICA BUSINESS",
+48:         "MODALITA: SOLA LETTURA",
+49:         f"ROOT: {ROOT}",
+
+============================================================================
+FILE: AUDIT_FVG_STAGE_BUSINESS.txt
+SHA256: effe2633d565316e532ccbaba9ad0fb094a615d7df78c9e5e2141f2bd04002d1
+CORRISPONDENZE: 47
+----------------------------------------------------------------------------
+[RIGHE 1-3]
+1: AUDIT FVG E GRAFICA BUSINESS
+2: MODALITA: SOLA LETTURA
+3: ROOT: /data/data/com.termux/files/home/DISCOVERY_1H
+[RIGHE 6-76]
+6: 
+7: ===========================================================================
+8: FVG E FAIR VALUE GAP
+9: 
+10: FILE: architettura.txt
+11: SHA256: 0c3abd27e6ee893c4569f9ebe812561f3f3429a8f880a4ba2658e7cc31e43950
+12: 139: 1. **Order Flow Imbalance (OFI)** — misura lo squilibrio tra pressione in acquisto e in vendita. La differenza ΔBidSize − ΔAskSize è una semplificazione: una definizione robusta deve considerare variazioni di prezzo
+13: 
+14: FILE: candle_engine.py
+15: SHA256: 6e94dc966d63755383fddb42e7055c5196cf46b9ff3564d59a7dbc2fccae5086
+16: 200:     trend3 = _trend(data, i - 2, cfg)  # context before a three-candle formation
+17: 265:     # Three-candle formations. The first candle must establish direction.
+18: 
+19: FILE: pattern_engine.py
+20: SHA256: 08b7c2830b0f7253c720555e6ab583f1ae45b5d47ab1b993ee5d2290fa2e8e10
+21: 31:     """Recognize common one-, two- and three-candle Japanese patterns."""
+22: 42:     # Three-candle formations take precedence over overlapping two/one-candle shapes.
+23: 
+24: FILE: AUDIT_FVG_STAGE_BUSINESS.py
+25: SHA256: 057769ff6e729f79bbc683db561b9d9e89d77ec08638b73d42743ba9c3c007d9
+26: 9:     "FVG E FAIR VALUE GAP": re.compile(
+27: 11:         r"imbalance|inefficien|three[\s_-]*candle",
+28: 47:         "AUDIT FVG E GRAFICA BUSINESS",
+29: 
+30: FILE: crypto_shadow/monitor.py
+31: SHA256: 3c41107636ccef7b452864c3a537267388ba64237a5e820a2a248da4b1b46f3d
+32: 92:     # Three-bar Fair Value Gaps (FVG), nearest zones only.
+33: 151:             z=r["nearest_fvg"][0]; lines.append(f"FVG: {z['type'].replace('_',' ')} {z['low']:.4f}-{z['high']:.4f} · distanza {z['distance_pct']:.2f}%")
+34: 
+35: FILE: docs/CRYPTO_SHADOW_MONITOR.md
+36: SHA256: 06a37d0fb3ca9a8c173f76e885f88eccf55cc4fc2bdade434acf0d36b80923e1
+37: 22: - Supporting context: RSI(14), MACD(12,26,9), ATR(14), relative volume, prior 32-bar support/resistance, breakout/breakdown proximity, three-candle Fair Value Gaps and current-session opening gap where identifiable.
+38: 31: - Telegram output: {"telegram":true}; requires SCANNER_TELEGRAM_ENABLED=true plus TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID. It sends a digest with direction/votes, RSI/MACD, volume ratio, nearest breakout levels, near
+39: 
+40: FILE: docs/PR84_FUNCTIONAL_SPEC.md
+41: SHA256: 173a31906a7707b83d67b44ef833051cb392ada4ae78e06fafd4bcb7b8cd997a
+42: 62: - GAP analysis: session opening gaps and three-candle Fair Value Gaps, direction, upper/lower boundaries, size, distance from price, and mitigation/absorption state.
+43: 75: - **GAP chart:** render only when one or more relevant session-gap/FVG zones exist. Show zones above/below price, boundaries, distance and mitigation state. Do not emit an empty or misleading chart.
+44: 88: - A relevant nearby FVG/session gap or a material change in its mitigation state.
+45: 
+46: FILE: DISCOVERY_1H/architettura.txt
+47: SHA256: 0c3abd27e6ee893c4569f9ebe812561f3f3429a8f880a4ba2658e7cc31e43950
+48: 139: 1. **Order Flow Imbalance (OFI)** — misura lo squilibrio tra pressione in acquisto e in vendita. La differenza ΔBidSize − ΔAskSize è una semplificazione: una definizione robusta deve considerare variazioni di prezzo
+49: 
+50: FILE: DISCOVERY_1H/candle_engine.py
+51: SHA256: 6e94dc966d63755383fddb42e7055c5196cf46b9ff3564d59a7dbc2fccae5086
+52: 200:     trend3 = _trend(data, i - 2, cfg)  # context before a three-candle formation
+53: 265:     # Three-candle formations. The first candle must establish direction.
+54: 
+55: FILE: DISCOVERY_1H/pattern_engine.py
+56: SHA256: 08b7c2830b0f7253c720555e6ab583f1ae45b5d47ab1b993ee5d2290fa2e8e10
+57: 31:     """Recognize common one-, two- and three-candle Japanese patterns."""
+58: 42:     # Three-candle formations take precedence over overlapping two/one-candle shapes.
+59: 
+60: FILE: DISCOVERY_1H/crypto_shadow/monitor.py
+61: SHA256: 3c41107636ccef7b452864c3a537267388ba64237a5e820a2a248da4b1b46f3d
+62: 92:     # Three-bar Fair Value Gaps (FVG), nearest zones only.
+63: 151:             z=r["nearest_fvg"][0]; lines.append(f"FVG: {z['type'].replace('_',' ')} {z['low']:.4f}-{z['high']:.4f} · distanza {z['distance_pct']:.2f}%")
+64: 
+65: FILE: DISCOVERY_1H/docs/CRYPTO_SHADOW_MONITOR.md
+66: SHA256: 06a37d0fb3ca9a8c173f76e885f88eccf55cc4fc2bdade434acf0d36b80923e1
+67: 22: - Supporting context: RSI(14), MACD(12,26,9), ATR(14), relative volume, prior 32-bar support/resistance, breakout/breakdown proximity, three-candle Fair Value Gaps and current-session opening gap where identifiable.
+68: 31: - Telegram output: {"telegram":true}; requires SCANNER_TELEGRAM_ENABLED=true plus TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID. It sends a digest with direction/votes, RSI/MACD, volume ratio, nearest breakout levels, near
+69: 
+70: FILE: DISCOVERY_1H/docs/PR84_FUNCTIONAL_SPEC.md
+71: SHA256: 173a31906a7707b83d67b44ef833051cb392ada4ae78e06fafd4bcb7b8cd997a
+72: 62: - GAP analysis: session opening gaps and three-candle Fair Value Gaps, direction, upper/lower boundaries, size, distance from price, and mitigation/absorption state.
+73: 75: - **GAP chart:** render only when one or more relevant session-gap/FVG zones exist. Show zones above/below price, boundaries, distance and mitigation state. Do not emit an empty or misleading chart.
+74: 88: - A relevant nearby FVG/session gap or a material change in its mitigation state.
+75: 
+76: TOTALE CORRISPONDENZE: 27
+[RIGHE 105-109]
+105: 24: MIN_GAP_PCT = 0.8
+106: 57: def _gap_candidates(daily, lookback=LOOKBACK_SESSIONS, min_gap_pct=MIN_GAP_PCT):
+107: 58:     """Return recent unfilled gaps; a later touch of the prior close means filled."""
+108: 73:         gap_open = float(d["Open"].iloc[i])
+109: 74:         if prev_close <= 0 or gap_open <= 0:
+[RIGHE 241-248]
+241: FILE: AUDIT_FVG_STAGE_BUSINESS.py
+242: SHA256: 057769ff6e729f79bbc683db561b9d9e89d77ec08638b73d42743ba9c3c007d9
+243: 9:     "FVG E FAIR VALUE GAP": re.compile(
+244: 10:         r"\bFVG\b|fair[\s_-]*value[\s_-]*gap|"
+245: 14:     "GAP E ZONE PREZZO": re.compile(
+246: 15:         r"gap|unfilled|mitigation|order[\s_-]*block|"
+247: 
+248: FILE: business_visual_style.py
+[RIGHE 279-283]
+279: SHA256: 3c41107636ccef7b452864c3a537267388ba64237a5e820a2a248da4b1b46f3d
+280: 51:     # Le discontinuita M5 non bloccano la validazione: i gap di mercato
+281: 92:     # Three-bar Fair Value Gaps (FVG), nearest zones only.
+282: 103:     # Session opening gap relative to prior session close; Italy timestamps mapped to Rome.
+283: 105:     day=pd.Series(idx.date,index=f.index); today=day.iloc[-1]; td=f[day==today]; prev=f[day<today]; gap=None
+[RIGHE 288-293]
+288: FILE: docs/CRYPTO_SHADOW_MONITOR.md
+289: SHA256: 06a37d0fb3ca9a8c173f76e885f88eccf55cc4fc2bdade434acf0d36b80923e1
+290: 22: - Supporting context: RSI(14), MACD(12,26,9), ATR(14), relative volume, prior 32-bar support/resistance, breakout/breakdown proximity, three-candle Fair Value Gaps and current-session opening gap where identifiable.
+291: 31: - Telegram output: {"telegram":true}; requires SCANNER_TELEGRAM_ENABLED=true plus TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID. It sends a digest with direction/votes, RSI/MACD, volume ratio, nearest breakout levels, near
+292: 
+293: FILE: docs/DATA_UNIVERSE_POLICY.md
+[RIGHE 336-342]
+336: FILE: docs/PR84_FUNCTIONAL_SPEC.md
+337: SHA256: 173a31906a7707b83d67b44ef833051cb392ada4ae78e06fafd4bcb7b8cd997a
+338: 62: - GAP analysis: session opening gaps and three-candle Fair Value Gaps, direction, upper/lower boundaries, size, distance from price, and mitigation/absorption state.
+339: 75: - **GAP chart:** render only when one or more relevant session-gap/FVG zones exist. Show zones above/below price, boundaries, distance and mitigation state. Do not emit an empty or misleading chart.
+340: 88: - A relevant nearby FVG/session gap or a material change in its mitigation state.
+341: 134: 3. GAP and pattern charts are omitted when there is no relevant qualifying content.
+342: 154: - Treating EMA, RSI, MACD, a pattern, a GAP or a breakout in isolation as a guaranteed trading instruction.
+[RIGHE 413-417]
+413: 106:     path = tmp_path / "gap.png"
+414: 107:     assert gap_scanner.plot_gap_chart([item], str(path)) == str(path)
+415: 112: def test_reports_new_unfilled_gap_even_before_price_turns_toward_fill():
+416: 114:     candidates = gap_scanner._gap_candidates(daily)
+417: 115:     item = gap_scanner._approach("XYZ", daily, sample_intraday("UP", False), candidates)
+[RIGHE 484-488]
+484: 24: MIN_GAP_PCT = 0.8
+485: 57: def _gap_candidates(daily, lookback=LOOKBACK_SESSIONS, min_gap_pct=MIN_GAP_PCT):
+486: 58:     """Return recent unfilled gaps; a later touch of the prior close means filled."""
+487: 73:         gap_open = float(d["Open"].iloc[i])
+488: 74:         if prev_close <= 0 or gap_open <= 0:
+[RIGHE 645-649]
+645: SHA256: 3c41107636ccef7b452864c3a537267388ba64237a5e820a2a248da4b1b46f3d
+646: 51:     # Le discontinuita M5 non bloccano la validazione: i gap di mercato
+647: 92:     # Three-bar Fair Value Gaps (FVG), nearest zones only.
+648: 103:     # Session opening gap relative to prior session close; Italy timestamps mapped to Rome.
+649: 105:     day=pd.Series(idx.date,index=f.index); today=day.iloc[-1]; td=f[day==today]; prev=f[day<today]; gap=None
+[RIGHE 654-659]
+654: FILE: DISCOVERY_1H/docs/CRYPTO_SHADOW_MONITOR.md
+655: SHA256: 06a37d0fb3ca9a8c173f76e885f88eccf55cc4fc2bdade434acf0d36b80923e1
+656: 22: - Supporting context: RSI(14), MACD(12,26,9), ATR(14), relative volume, prior 32-bar support/resistance, breakout/breakdown proximity, three-candle Fair Value Gaps and current-session opening gap where identifiable.
+657: 31: - Telegram output: {"telegram":true}; requires SCANNER_TELEGRAM_ENABLED=true plus TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID. It sends a digest with direction/votes, RSI/MACD, volume ratio, nearest breakout levels, near
+658: 
+659: FILE: DISCOVERY_1H/docs/DATA_UNIVERSE_POLICY.md
+[RIGHE 702-708]
+702: FILE: DISCOVERY_1H/docs/PR84_FUNCTIONAL_SPEC.md
+703: SHA256: 173a31906a7707b83d67b44ef833051cb392ada4ae78e06fafd4bcb7b8cd997a
+704: 62: - GAP analysis: session opening gaps and three-candle Fair Value Gaps, direction, upper/lower boundaries, size, distance from price, and mitigation/absorption state.
+705: 75: - **GAP chart:** render only when one or more relevant session-gap/FVG zones exist. Show zones above/below price, boundaries, distance and mitigation state. Do not emit an empty or misleading chart.
+706: 88: - A relevant nearby FVG/session gap or a material change in its mitigation state.
+707: 134: 3. GAP and pattern charts are omitted when there is no relevant qualifying content.
+708: 154: - Treating EMA, RSI, MACD, a pattern, a GAP or a breakout in isolation as a guaranteed trading instruction.
+[RIGHE 779-783]
+779: 106:     path = tmp_path / "gap.png"
+780: 107:     assert gap_scanner.plot_gap_chart([item], str(path)) == str(path)
+781: 112: def test_reports_new_unfilled_gap_even_before_price_turns_toward_fill():
+782: 114:     candidates = gap_scanner._gap_candidates(daily)
+783: 115:     item = gap_scanner._approach("XYZ", daily, sample_intraday("UP", False), candidates)
+
+============================================================================
+FILE: DISCOVERY_1H/architettura.txt
+SHA256: 0c3abd27e6ee893c4569f9ebe812561f3f3429a8f880a4ba2658e7cc31e43950
+CORRISPONDENZE: 1
+----------------------------------------------------------------------------
+[RIGHE 137-141]
+137: ### Catalogo dei dieci modelli
+138: 
+139: 1. **Order Flow Imbalance (OFI)** — misura lo squilibrio tra pressione in acquisto e in vendita. La differenza ΔBidSize − ΔAskSize è una semplificazione: una definizione robusta deve considerare variazioni di prezzo e pr
+140: 2. **Processo di Hawkes** — modella il clustering temporale degli eventi. La forma esponenziale h(t)=αe^(−βt) è un kernel elementare; il processo completo include intensità di base e contributi degli eventi precedenti. R
+141: 3. **Filtro di Kalman** — stima uno stato latente (ad esempio fair value o trend) combinando previsione e osservazione. Il guadagno è determinato dal modello e dalle covarianze del rumore, non è un coefficiente fisso uni
+
+============================================================================
+FILE: DISCOVERY_1H/candle_engine.py
+SHA256: 6e94dc966d63755383fddb42e7055c5196cf46b9ff3564d59a7dbc2fccae5086
+CORRISPONDENZE: 2
+----------------------------------------------------------------------------
+[RIGHE 198-202]
+198:     trend = _trend(data, i, cfg)       # one-candle context
+199:     trend2 = _trend(data, i - 1, cfg)  # context before a two-candle formation
+200:     trend3 = _trend(data, i - 2, cfg)  # context before a three-candle formation
+201:     events: list[dict] = []
+202:     tf = str(timeframe)
+[RIGHE 263-267]
+263:         add("TWEEZER_TOP", "Tweezer Top", "SHORT", "REVERSAL", 2, price_tolerance=tolerance)
+264: 
+265:     # Three-candle formations. The first candle must establish direction.
+266:     if trend3 == "DOWN" and p2c < p2o and two["body_pct"] >= .45 and prev["body_pct"] <= .35 and curr_bull and c >= (p2o + p2c) / 2:
+267:         add("MORNING_STAR", "Morning Star", "LONG", "REVERSAL", 3)
+
+============================================================================
+FILE: DISCOVERY_1H/crypto_shadow/monitor.py
+SHA256: 3c41107636ccef7b452864c3a537267388ba64237a5e820a2a248da4b1b46f3d
+CORRISPONDENZE: 6
+----------------------------------------------------------------------------
+[RIGHE 90-103]
+90:     price=float(c.iloc[-1]); prior_hi=float(h.iloc[-33:-1].max()); prior_lo=float(l.iloc[-33:-1].min()); atrv=float(atr.iloc[-1])
+91:     up=max(0,(prior_hi-price)/price*100); down=max(0,(price-prior_lo)/price*100); prox=max(.12,atrv/price*50)
+92:     # Three-bar Fair Value Gaps (FVG), nearest zones only.
+93:     zones=[]
+94:     for i in range(2,len(f)):
+95:         if l.iloc[i]>h.iloc[i-2]: zones.append({"type":"BULLISH_FVG","low":float(h.iloc[i-2]),"high":float(l.iloc[i]),"at":f.index[i].isoformat()})
+96:         if h.iloc[i]<l.iloc[i-2]: zones.append({"type":"BEARISH_FVG","low":float(h.iloc[i]),"high":float(l.iloc[i-2]),"at":f.index[i].isoformat()})
+97:     open_z=[]
+98:     for z in zones:
+99:         if z["type"]=="BULLISH_FVG" and float(l.iloc[-1])>z["low"]:
+100:             z["distance_pct"]=0.0 if price<=z["high"] else (price-z["high"])/price*100; open_z.append(z)
+101:         elif z["type"]=="BEARISH_FVG" and float(h.iloc[-1])<z["high"]:
+102:             z["distance_pct"]=0.0 if price>=z["low"] else (z["low"]-price)/price*100; open_z.append(z)
+103:     # Session opening gap relative to prior session close; Italy timestamps mapped to Rome.
+[RIGHE 149-153]
+149:         f"Breakout: resistenza {b['resistance']:.4f} ({b['up_distance_pct']:.2f}%) · supporto {b['support']:.4f} ({b['down_distance_pct']:.2f}%)"]
+150:         if r["nearest_fvg"]:
+151:             z=r["nearest_fvg"][0]; lines.append(f"FVG: {z['type'].replace('_',' ')} {z['low']:.4f}-{z['high']:.4f} · distanza {z['distance_pct']:.2f}%")
+152:         if r["session_gap"]: lines.append(f"Gap sessione: {r['session_gap']['direction']} {r['session_gap']['size_pct']:+.2f}% · {r['session_gap']['status']}")
+153:         if r["warnings"]: lines.append("⚠ "+", ".join(x.replace("_"," ") for x in r["warnings"]))
+
+============================================================================
+FILE: DISCOVERY_1H/docs/CRYPTO_SHADOW_MONITOR.md
+SHA256: 06a37d0fb3ca9a8c173f76e885f88eccf55cc4fc2bdade434acf0d36b80923e1
+CORRISPONDENZE: 2
+----------------------------------------------------------------------------
+[RIGHE 20-24]
+20: - Direction by majority vote (at least 2 of 3) across EMA 2/4, 3/6, 4/8.
+21: - Each pair reports current direction and fresh cross-up/cross-down separately.
+22: - Supporting context: RSI(14), MACD(12,26,9), ATR(14), relative volume, prior 32-bar support/resistance, breakout/breakdown proximity, three-candle Fair Value Gaps and current-session opening gap where identifiable.
+23: - Context does not add EMA votes. It adds confirmation/warnings and explains proximity, momentum and participation.
+24: - No Williams fractals: the product prioritizes robust recent-window structure over a complex fractal layer.
+[RIGHE 29-33]
+29: - POST /api/scan with JSON {"telegram":false} for default universe, or {"symbols":["ENI.MI","^GDAXI"],"telegram":false}.
+30: - POST requires X-API-Key matching SCANNER_API_KEY. Health and universe are read-only.
+31: - Telegram output: {"telegram":true}; requires SCANNER_TELEGRAM_ENABLED=true plus TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID. It sends a digest with direction/votes, RSI/MACD, volume ratio, nearest breakout levels, nearest 
+32: 
+33: ## State and limits
+
+============================================================================
+FILE: DISCOVERY_1H/docs/PR84_FUNCTIONAL_SPEC.md
+SHA256: 173a31906a7707b83d67b44ef833051cb392ada4ae78e06fafd4bcb7b8cd997a
+CORRISPONDENZE: 3
+----------------------------------------------------------------------------
+[RIGHE 60-64]
+60: - Directional EMA vote: EMA 2/4, 3/6 and 4/8 individually, each pair's current LONG/SHORT/NEUTRAL state and crossover event separately; majority requires at least two agreeing non-neutral votes.
+61: - Price structure: recent swing highs/lows, support/resistance, range/congestion boundaries, current price and relevant distances.
+62: - GAP analysis: session opening gaps and three-candle Fair Value Gaps, direction, upper/lower boundaries, size, distance from price, and mitigation/absorption state.
+63: - Breakout analysis: nearby levels, distance in price and percent, approach/breach/closed-bar confirmation state, and invalidation level where defined.
+64: - Participation and context: relative volume, RSI(14), MACD(12,26,9), ATR(14), and movement amplitude. These are contextual evidence and warnings, not extra EMA votes.
+[RIGHE 73-77]
+73: - **Main ticker card:** always present for each ticker, including an explicit error/insufficient-data card when analysis cannot be trusted. It summarizes direction, EMA votes, price structure, relevant levels, momentum/v
+74: - **Individual text description:** always present for each ticker. It must be generated from that ticker's own observations, not copied generic commentary.
+75: - **GAP chart:** render only when one or more relevant session-gap/FVG zones exist. Show zones above/below price, boundaries, distance and mitigation state. Do not emit an empty or misleading chart.
+76: - **Pattern chart:** render only when at least one significant pattern is recognized. Show the relevant candles, pattern name, direction, explanation and confirmation state. Reuse the repository's existing `pattern_engin
+77: - Preserve existing templates and baseline renderers. New visualizations must use separate/additive modules or wrappers and must not overwrite the old output.
+[RIGHE 86-90]
+86: - RSI below 30 (oversold context) or above 70 (overbought context).
+87: - A nearby or newly confirmed breakout/breakdown.
+88: - A relevant nearby FVG/session gap or a material change in its mitigation state.
+89: - A significant candlestick pattern, with confirmation state clearly stated.
+90: - Unusually high/low relative volume or a meaningful participation divergence.
+
+============================================================================
+FILE: DISCOVERY_1H/gap_scanner.py
+SHA256: 33e2f128bdbc9d983cca56f71b92bff24ac3335e8cee8cf83e03e398ca80d63b
+CORRISPONDENZE: 1
+----------------------------------------------------------------------------
+[RIGHE 56-60]
+56: 
+57: def _gap_candidates(daily, lookback=LOOKBACK_SESSIONS, min_gap_pct=MIN_GAP_PCT):
+58:     """Return recent unfilled gaps; a later touch of the prior close means filled."""
+59:     d = _ohlcv(daily)
+60:     if d is None or len(d) < 16:
+
+============================================================================
+FILE: DISCOVERY_1H/pattern_engine.py
+SHA256: 08b7c2830b0f7253c720555e6ab583f1ae45b5d47ab1b993ee5d2290fa2e8e10
+CORRISPONDENZE: 2
+----------------------------------------------------------------------------
+[RIGHE 29-33]
+29: 
+30: def detect_pattern(frame: pd.DataFrame) -> dict | None:
+31:     """Recognize common one-, two- and three-candle Japanese patterns."""
+32:     if frame is None or len(frame) < 22: return None
+33:     d=frame.dropna(subset=["Open","High","Low","Close"]).copy()
+[RIGHE 40-44]
+40:     side=name=None; meaning=""; count=1
+41:     a=x[i]; prev=x[i-1]; p2=x[i-2]
+42:     # Three-candle formations take precedence over overlapping two/one-candle shapes.
+43:     if trend_down and c[i-2]<o[i-2] and p2["body_pct"]>45 and x[i-1]["body_pct"]<35 and c[i]>o[i] and c[i] >= (o[i-2]+c[i-2])/2:
+44:         side,name,count="LONG","Morning Star",3
+
+============================================================================
+FILE: DISCOVERY_1H/tests/test_gap_scanner.py
+SHA256: 9be3f312fcf51f1fec7ab14dba19ca5643f49019476ab57ac4fd717d44bc9fbf
+CORRISPONDENZE: 2
+----------------------------------------------------------------------------
+[RIGHE 110-114]
+110: 
+111: 
+112: def test_reports_new_unfilled_gap_even_before_price_turns_toward_fill():
+113:     daily = sample_daily("UP")
+114:     candidates = gap_scanner._gap_candidates(daily)
+[RIGHE 153-157]
+153: 
+154: 
+155: def test_gap_chart_uses_ohlc_candles_and_gap_zone(tmp_path):
+156:     daily = sample_daily("DOWN")
+157:     item = gap_scanner._approach(
+
+============================================================================
+FILE: architettura.txt
+SHA256: 0c3abd27e6ee893c4569f9ebe812561f3f3429a8f880a4ba2658e7cc31e43950
+CORRISPONDENZE: 1
+----------------------------------------------------------------------------
+[RIGHE 137-141]
+137: ### Catalogo dei dieci modelli
+138: 
+139: 1. **Order Flow Imbalance (OFI)** — misura lo squilibrio tra pressione in acquisto e in vendita. La differenza ΔBidSize − ΔAskSize è una semplificazione: una definizione robusta deve considerare variazioni di prezzo e pr
+140: 2. **Processo di Hawkes** — modella il clustering temporale degli eventi. La forma esponenziale h(t)=αe^(−βt) è un kernel elementare; il processo completo include intensità di base e contributi degli eventi precedenti. R
+141: 3. **Filtro di Kalman** — stima uno stato latente (ad esempio fair value o trend) combinando previsione e osservazione. Il guadagno è determinato dal modello e dalle covarianze del rumore, non è un coefficiente fisso uni
+
+============================================================================
+FILE: candle_engine.py
+SHA256: 6e94dc966d63755383fddb42e7055c5196cf46b9ff3564d59a7dbc2fccae5086
+CORRISPONDENZE: 2
+----------------------------------------------------------------------------
+[RIGHE 198-202]
+198:     trend = _trend(data, i, cfg)       # one-candle context
+199:     trend2 = _trend(data, i - 1, cfg)  # context before a two-candle formation
+200:     trend3 = _trend(data, i - 2, cfg)  # context before a three-candle formation
+201:     events: list[dict] = []
+202:     tf = str(timeframe)
+[RIGHE 263-267]
+263:         add("TWEEZER_TOP", "Tweezer Top", "SHORT", "REVERSAL", 2, price_tolerance=tolerance)
+264: 
+265:     # Three-candle formations. The first candle must establish direction.
+266:     if trend3 == "DOWN" and p2c < p2o and two["body_pct"] >= .45 and prev["body_pct"] <= .35 and curr_bull and c >= (p2o + p2c) / 2:
+267:         add("MORNING_STAR", "Morning Star", "LONG", "REVERSAL", 3)
+
+============================================================================
+FILE: crypto_shadow/monitor.py
+SHA256: 3c41107636ccef7b452864c3a537267388ba64237a5e820a2a248da4b1b46f3d
+CORRISPONDENZE: 6
+----------------------------------------------------------------------------
+[RIGHE 90-103]
+90:     price=float(c.iloc[-1]); prior_hi=float(h.iloc[-33:-1].max()); prior_lo=float(l.iloc[-33:-1].min()); atrv=float(atr.iloc[-1])
+91:     up=max(0,(prior_hi-price)/price*100); down=max(0,(price-prior_lo)/price*100); prox=max(.12,atrv/price*50)
+92:     # Three-bar Fair Value Gaps (FVG), nearest zones only.
+93:     zones=[]
+94:     for i in range(2,len(f)):
+95:         if l.iloc[i]>h.iloc[i-2]: zones.append({"type":"BULLISH_FVG","low":float(h.iloc[i-2]),"high":float(l.iloc[i]),"at":f.index[i].isoformat()})
+96:         if h.iloc[i]<l.iloc[i-2]: zones.append({"type":"BEARISH_FVG","low":float(h.iloc[i]),"high":float(l.iloc[i-2]),"at":f.index[i].isoformat()})
+97:     open_z=[]
+98:     for z in zones:
+99:         if z["type"]=="BULLISH_FVG" and float(l.iloc[-1])>z["low"]:
+100:             z["distance_pct"]=0.0 if price<=z["high"] else (price-z["high"])/price*100; open_z.append(z)
+101:         elif z["type"]=="BEARISH_FVG" and float(h.iloc[-1])<z["high"]:
+102:             z["distance_pct"]=0.0 if price>=z["low"] else (z["low"]-price)/price*100; open_z.append(z)
+103:     # Session opening gap relative to prior session close; Italy timestamps mapped to Rome.
+[RIGHE 149-153]
+149:         f"Breakout: resistenza {b['resistance']:.4f} ({b['up_distance_pct']:.2f}%) · supporto {b['support']:.4f} ({b['down_distance_pct']:.2f}%)"]
+150:         if r["nearest_fvg"]:
+151:             z=r["nearest_fvg"][0]; lines.append(f"FVG: {z['type'].replace('_',' ')} {z['low']:.4f}-{z['high']:.4f} · distanza {z['distance_pct']:.2f}%")
+152:         if r["session_gap"]: lines.append(f"Gap sessione: {r['session_gap']['direction']} {r['session_gap']['size_pct']:+.2f}% · {r['session_gap']['status']}")
+153:         if r["warnings"]: lines.append("⚠ "+", ".join(x.replace("_"," ") for x in r["warnings"]))
+
+============================================================================
+FILE: docs/CRYPTO_SHADOW_MONITOR.md
+SHA256: 06a37d0fb3ca9a8c173f76e885f88eccf55cc4fc2bdade434acf0d36b80923e1
+CORRISPONDENZE: 2
+----------------------------------------------------------------------------
+[RIGHE 20-24]
+20: - Direction by majority vote (at least 2 of 3) across EMA 2/4, 3/6, 4/8.
+21: - Each pair reports current direction and fresh cross-up/cross-down separately.
+22: - Supporting context: RSI(14), MACD(12,26,9), ATR(14), relative volume, prior 32-bar support/resistance, breakout/breakdown proximity, three-candle Fair Value Gaps and current-session opening gap where identifiable.
+23: - Context does not add EMA votes. It adds confirmation/warnings and explains proximity, momentum and participation.
+24: - No Williams fractals: the product prioritizes robust recent-window structure over a complex fractal layer.
+[RIGHE 29-33]
+29: - POST /api/scan with JSON {"telegram":false} for default universe, or {"symbols":["ENI.MI","^GDAXI"],"telegram":false}.
+30: - POST requires X-API-Key matching SCANNER_API_KEY. Health and universe are read-only.
+31: - Telegram output: {"telegram":true}; requires SCANNER_TELEGRAM_ENABLED=true plus TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID. It sends a digest with direction/votes, RSI/MACD, volume ratio, nearest breakout levels, nearest 
+32: 
+33: ## State and limits
+
+============================================================================
+FILE: docs/PR84_FUNCTIONAL_SPEC.md
+SHA256: 173a31906a7707b83d67b44ef833051cb392ada4ae78e06fafd4bcb7b8cd997a
+CORRISPONDENZE: 3
+----------------------------------------------------------------------------
+[RIGHE 60-64]
+60: - Directional EMA vote: EMA 2/4, 3/6 and 4/8 individually, each pair's current LONG/SHORT/NEUTRAL state and crossover event separately; majority requires at least two agreeing non-neutral votes.
+61: - Price structure: recent swing highs/lows, support/resistance, range/congestion boundaries, current price and relevant distances.
+62: - GAP analysis: session opening gaps and three-candle Fair Value Gaps, direction, upper/lower boundaries, size, distance from price, and mitigation/absorption state.
+63: - Breakout analysis: nearby levels, distance in price and percent, approach/breach/closed-bar confirmation state, and invalidation level where defined.
+64: - Participation and context: relative volume, RSI(14), MACD(12,26,9), ATR(14), and movement amplitude. These are contextual evidence and warnings, not extra EMA votes.
+[RIGHE 73-77]
+73: - **Main ticker card:** always present for each ticker, including an explicit error/insufficient-data card when analysis cannot be trusted. It summarizes direction, EMA votes, price structure, relevant levels, momentum/v
+74: - **Individual text description:** always present for each ticker. It must be generated from that ticker's own observations, not copied generic commentary.
+75: - **GAP chart:** render only when one or more relevant session-gap/FVG zones exist. Show zones above/below price, boundaries, distance and mitigation state. Do not emit an empty or misleading chart.
+76: - **Pattern chart:** render only when at least one significant pattern is recognized. Show the relevant candles, pattern name, direction, explanation and confirmation state. Reuse the repository's existing `pattern_engin
+77: - Preserve existing templates and baseline renderers. New visualizations must use separate/additive modules or wrappers and must not overwrite the old output.
+[RIGHE 86-90]
+86: - RSI below 30 (oversold context) or above 70 (overbought context).
+87: - A nearby or newly confirmed breakout/breakdown.
+88: - A relevant nearby FVG/session gap or a material change in its mitigation state.
+89: - A significant candlestick pattern, with confirmation state clearly stated.
+90: - Unusually high/low relative volume or a meaningful participation divergence.
+
+============================================================================
+FILE: gap_scanner.py
+SHA256: f8cdb34feadd3bdfbf70b22ea0c114e572515bcbc2ee4af296a7cbc82ec420f4
+CORRISPONDENZE: 1
+----------------------------------------------------------------------------
+[RIGHE 56-60]
+56: 
+57: def _gap_candidates(daily, lookback=LOOKBACK_SESSIONS, min_gap_pct=MIN_GAP_PCT):
+58:     """Return recent unfilled gaps; a later touch of the prior close means filled."""
+59:     d = _ohlcv(daily)
+60:     if d is None or len(d) < 16:
+
+============================================================================
+FILE: pattern_engine.py
+SHA256: 08b7c2830b0f7253c720555e6ab583f1ae45b5d47ab1b993ee5d2290fa2e8e10
+CORRISPONDENZE: 2
+----------------------------------------------------------------------------
+[RIGHE 29-33]
+29: 
+30: def detect_pattern(frame: pd.DataFrame) -> dict | None:
+31:     """Recognize common one-, two- and three-candle Japanese patterns."""
+32:     if frame is None or len(frame) < 22: return None
+33:     d=frame.dropna(subset=["Open","High","Low","Close"]).copy()
+[RIGHE 40-44]
+40:     side=name=None; meaning=""; count=1
+41:     a=x[i]; prev=x[i-1]; p2=x[i-2]
+42:     # Three-candle formations take precedence over overlapping two/one-candle shapes.
+43:     if trend_down and c[i-2]<o[i-2] and p2["body_pct"]>45 and x[i-1]["body_pct"]<35 and c[i]>o[i] and c[i] >= (o[i-2]+c[i-2])/2:
+44:         side,name,count="LONG","Morning Star",3
+
+============================================================================
+FILE: tests/test_gap_scanner.py
+SHA256: bee8a31b60cff508132e4d5a8949510bb5680997b5036df0f1e5328d997dc408
+CORRISPONDENZE: 2
+----------------------------------------------------------------------------
+[RIGHE 110-114]
+110: 
+111: 
+112: def test_reports_new_unfilled_gap_even_before_price_turns_toward_fill():
+113:     daily = sample_daily("UP")
+114:     candidates = gap_scanner._gap_candidates(daily)
+[RIGHE 153-157]
+153: 
+154: 
+155: def test_gap_chart_uses_ohlc_candles_and_gap_zone(tmp_path):
+156:     daily = sample_daily("DOWN")
+157:     item = gap_scanner._approach(
+
+============================================================================
+RIEPILOGO
+FILE CON RIFERIMENTI FVG: 18
+CORRISPONDENZE TROVATE: 89
+
+NOTA:
+Una corrispondenza testuale non prova da sola che il modulo
+sia attivo o che l'algoritmo FVG sia completo.
+Occorre verificare funzioni, chiamanti e dati effettivi.
+
+NESSUN SORGENTE MODIFICATO.

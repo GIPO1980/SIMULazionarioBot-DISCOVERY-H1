@@ -1,0 +1,7 @@
+ERMAO – ZERO TITULI! – V03 CUT
+
+Source: ERMAO_V01_LONGCAT_ZERO_TITULI serio.wav (original preserved unchanged)
+Extract: 2.88s–4.55s from source, retaining the second pronunciation.
+Format: WAV PCM, mono, 24 kHz, 16-bit.
+Editorial status: candidate cut for listening; not yet approved as the definitive ErMao voice.
+Accent: user reported that the Portuguese inflection is good.

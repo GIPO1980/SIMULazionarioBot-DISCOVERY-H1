@@ -1,0 +1,57 @@
+name: Free equity price collector (5-minute cadence)
+on:
+  schedule:
+    # Only Italian PREMIUM underlyings are collected.
+    - cron: "*/5 7-21 * * 1-5"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: simulazionario-main-writer
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install free collector and test dependencies
+        run: python -m pip install yfinance pandas pytest
+      - name: Validate collector and status modules
+        run: python -m pytest -q tests/test_equity_price_collector.py tests/test_equity_history_provider.py tests/test_price_status.py
+      - name: Prepare Italian PREMIUM history file
+        run: mkdir -p data && touch data/equity_price_history.jsonl
+      - name: Collect newer 5-minute bars only
+        run: python equity_price_collector.py
+        env:
+          STOOQ_API_KEY: ${{ secrets.STOOQ_API_KEY }}
+      - name: Enforce immutable Year Zero and append-only history
+        run: |
+          # Year Zero is a sacred, fixed baseline: the collector may never edit it.
+          git diff --exit-code HEAD -- data/equity_year_zero.json
+          # Existing history bytes must remain an exact prefix; only new JSONL rows may be appended.
+          git show HEAD:data/equity_price_history.jsonl > /tmp/history.before
+          python - <<'PY'
+          from pathlib import Path
+          checks = [("data/equity_price_history.jsonl", "/tmp/history.before")]
+          for target, baseline in checks:
+              before = Path(baseline).read_bytes()
+              after = Path(target).read_bytes()
+              if not after.startswith(before):
+                  raise SystemExit(f"STOP: {target} was modified or truncated; append-only guard failed")
+              print(f"Append-only guard passed for {target}: preserved {before.count(bytes([10]))} existing records")
+          PY
+      - name: Persist latest master and append-only history
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/equity_master.csv data/equity_price_history.jsonl
+          if ! git diff --cached --quiet; then
+            git commit -m "data: update latest equity prices and append history"
+            git push
+          fi

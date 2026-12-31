@@ -1,0 +1,92 @@
+name: CANDLE M1 quality gate (rebuilt)
+
+on:
+  push:
+    branches:
+      - feature/mrc-shadow-scanner-outcomes-20261212
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'candle_engine.py'
+      - 'candle_shadow.py'
+      - 'candle_outcomes.py'
+      - 'scanner_ledger.py'
+      - 'scanner_outcome_taxonomy.py'
+      - 'scanner_evidence.py'
+      - 'scanner_multitimeframe.py'
+      - 'online_symbol_interrogator.py'
+      - 'mscyf_scanner_*.py'
+      - 'mscyf_hybrid_orchestrator.py'
+      - 'chart*.py'
+      - 'tests/test_candle_*.py'
+      - 'tests/test_scanner_*.py'
+      - 'tests/test_online_symbol_interrogator.py'
+      - 'tests/test_mscyf_*.py'
+      - 'tests/test_chart_branding*.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: candle-m1-rebuilt-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  candle-m1:
+    name: CANDLE M1 and M1WEEK integration
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout PR branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install test dependencies
+        run: python -m pip install --upgrade pip pytest numpy pandas matplotlib cairosvg Pillow
+      - name: Compile CANDLE and MSCYF data modules
+        run: >-
+          python -m py_compile
+          candle_engine.py candle_shadow.py candle_outcomes.py scanner_ledger.py
+          scanner_outcome_taxonomy.py scanner_evidence.py scanner_multitimeframe.py
+          online_symbol_interrogator.py mscyf_scanner_data.py mscyf_scanner_bridge.py
+          mscyf_hybrid_orchestrator.py
+      - name: Run CANDLE, SQLite M1WEEK and orchestration tests
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m pytest -vv --tb=short \
+            tests/test_candle_engine.py \
+            tests/test_candle_outcomes.py \
+            tests/test_scanner_ledger.py \
+            tests/test_candle_shadow.py \
+            tests/test_scanner_outcome_taxonomy.py \
+            tests/test_scanner_evidence.py \
+            tests/test_scanner_multitimeframe.py \
+            tests/test_online_symbol_interrogator.py \
+            tests/test_mscyf_scanner_data.py \
+            tests/test_mscyf_hybrid_orchestrator.py \
+            2>&1 | tee candle-m1-pytest.log
+      - name: Run chart regression tests
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m pytest -vv --tb=short \
+            tests/test_chart_branding.py \
+            tests/test_chart_branding_raster.py \
+            2>&1 | tee chart-pytest.log
+      - name: Upload diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: candle-m1-rebuilt-diagnostics
+          path: |
+            candle-m1-pytest.log
+            chart-pytest.log
+          if-no-files-found: ignore

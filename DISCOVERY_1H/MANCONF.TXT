@@ -1,0 +1,481 @@
+================================================================================
+MANCONF.TXT - MANUALE DI CONFIGURAZIONE E USO
+Bot Telegram: SimulazionarioBOT
+Multi-Agente Paper Trading - Azioni Italia + USA
+Versione: 2.3 (EUR Ledger V3 + Point&Figure 9 Leggi Wyckoff + Prezzi a 3 decimali)
+Data: 25 Novembre 2026
+================================================================================
+
+OBIETTIVO
+---------
+Intercettare scarti di prezzo (gap) e spike di volume su azioni italiane
+(Borsa Italiana - tickers .MI) e americane (NYSE/Nasdaq), evitare rischi
+evidenti, simulare ingressi e uscite, mantenere log rigorosi.
+NESSUN ORDINE REALE. NESSUN MOVIMENTO DI FONDI REALI.
+
+
+MODIFICHE RICHIESTE DALL'UTENTE (v2.3)
+--------------------------------------
+1. Bot Telegram configurato come: SimulazionarioBOT
+2. Tutte le indicazioni di prezzo sono limitate al TERZO DECIMALE
+   (esempio: 12.345 invece di 12.34 o 12.3456)
+3. Sistema Point & Figure completo che valuta le 9 leggi/principi di Wyckoff.
+   Il punteggio di confidenza (0-100) viene calcolato sul numero di leggi
+   confermate e serve a ordinare i titoli dalla più alta confidenza in giù.
+
+
+LE 9 LEGGI WYCKOFF IMPLEMENTATE (euristiche quantitative)
+---------------------------------------------------------
+1. Domanda/Offerta          → allineamento prezzo con EMA20/EMA50
+2. Causa/Effetto            → colonna attiva Point & Figure (X o O)
+3. Effort vs Result         → breakout/breakdown P&F confermato
+4. Sequenza strutturale     → higher highs / lower lows sulle colonne P&F
+5. Forza/Debolezza relativa → vs benchmark (SPY o STOXX50E)
+6. Volume conferma prezzo   → volume recente vs media + direzione prezzo
+7. Conteggio e R/R          → target P&F con Risk/Reward minimo 3
+8. Spring / Upthrust        → falsi breakout + volume
+9. Fase del range           → accumulazione / distribuzione / trend
+
+Il campo best_confidence e long_confidence / short_confidence vengono
+usati per ordinare i candidati in fondo alla lista (i più affidabili prima).
+
+
+PREZZI A 3 DECIMALI
+------------------
+Tutti i messaggi Telegram, log e report mostrano i prezzi con esattamente
+tre cifre decimali (es. 45.670). Non modificare questa regola.
+
+
+PIATTAFORMA GRATUITA CON PIÙ MEMORIA (RACCOMANDATA)
+--------------------------------------------------
+Il bot usa pandas + numpy + scipy + scikit-learn + yfinance + matplotlib.
+I free plan a 256 MB (FadeHost, Kerit, ecc.) rischiano di andare in
+Out-Of-Memory.
+
+PIATTAFORMA PIÙ GENEROSA E VERAMENTE GRATUITA 24/7:
+→ Oracle Cloud Always Free (Ampere A1)
+
+Risorse gratuite permanenti (2026):
+- Fino a 2 OCPU + 12 GB di RAM totali (Ampere ARM)
+- 200 GB di storage
+- Nessun costo se resti nei limiti Always Free
+
+Attenzione:
+- Serve una carta di credito solo per verifica identità (non viene addebitata
+  se stai nei limiti Always Free).
+- A volte compare l'errore "Out of host capacity": riprova in un altro
+  Availability Domain o più tardi.
+- Le macchine idle per 7 giorni consecutivi sotto il 20% di utilizzo
+  possono essere reclaimate da Oracle.
+
+Alternative più semplici ma con meno RAM (rischio OOM):
+- FadeHost free (256 MB) – nessuna carta, nessuna rinnovazione
+- Kerit Cloud free (256 MB)
+
+
+ISTRUZIONI PASSO-PASSO PER ORACLE CLOUD (CONSIGLIATO)
+-----------------------------------------------------
+1. Vai su https://cloud.oracle.com e crea un account Always Free
+   (inserisci carta solo per verifica).
+
+2. Nella console: Compute → Instances → Create Instance
+   - Shape: VM.Standard.A1.Flex
+   - OCPU: 2   Memory: 12 GB   (o 1 OCPU / 6 GB se preferisci due VM)
+   - Image: Ubuntu 22.04 o 24.04
+   - Aggiungi una Public SSH Key (generane una se non ce l'hai)
+
+3. Quando la VM è Running, collega via SSH:
+   ssh -i tua_chiave ubuntu@IP_PUBBLICO
+
+4. Installa le dipendenze:
+   sudo apt update && sudo apt upgrade -y
+   sudo apt install -y python3-pip python3-venv git
+   python3 -m venv ~/botenv
+   source ~/botenv/bin/activate
+   pip install -r requirements.txt
+
+5. Carica i file del progetto (scp, git clone, o sftp).
+
+6. Crea il file .env:
+   TELEGRAM_BOT_TOKEN=il_token_di_SimulazionarioBOT
+   (opzionale) TELEGRAM_ADMIN_IDS=il_tuo_chat_id
+
+7. Avvia in background con systemd o screen/tmux:
+   screen -S bot
+   source ~/botenv/bin/activate
+   python telegram_bot.py
+   (Ctrl+A poi D per staccare)
+
+8. Per farlo ripartire al reboot crea un servizio systemd semplice
+   (vedi esempio in fondo a questo file).
+
+
+ISTRUZIONI RAPIDE PER FADEHOST / KERIT (se accetti 256 MB)
+---------------------------------------------------------
+1. Crea account su fadehost.com o kerit.cloud (nessuna carta)
+2. Host something → Telegram bot oppure Deploy from GitHub / Upload ZIP
+3. Variabile d'ambiente obbligatoria:
+   TELEGRAM_BOT_TOKEN = token di SimulazionarioBOT
+4. Comando di avvio: python telegram_bot.py
+5. Deploy e poi /start sul bot Telegram
+
+
+COME OTTENERE IL TOKEN
+----------------------
+1. Apri Telegram → cerca @BotFather
+2. /newbot oppure /token se il bot esiste già
+3. Nome: SimulazionarioBOT
+4. Copia il token (formato 123456:ABC-DEF...)
+5. NON condividere mai il token in chat o commit
+
+
+COMANDI TELEGRAM PRINCIPALI
+---------------------------
+/start      → registra il tuo chat e attiva gli alert
+/status     → equity, PnL, stato generale
+/positions  → posizioni aperte
+/scan       → forza una scansione paper
+/stop       → ferma l'orchestrator
+/help       → aiuto
+
+
+FILE IMPORTANTI
+---------------
+telegram_bot.py     → punto di ingresso con Telegram
+main.py             → versione senza Telegram (solo paper)
+config.yaml         → watchlist, capitali, limiti
+wyckoff_analysis.py → Point & Figure + 9 leggi Wyckoff + confidence
+agents/             → multi-agente (scanner, risk, sniper, exit, desk...)
+data/               → stato portfolio e chat autorizzate (persistente)
+
+
+AVVERTENZE FINALI
+-----------------
+- Questo è SOLO un sistema di simulazione educativa.
+- Non è un consiglio finanziario.
+- I dati yfinance hanno ritardo.
+- Slippage massimo imposto a codice: 2%.
+- Non inserire mai il token Telegram dentro config.yaml o file versionati.
+
+
+ESEMPIO SERVIZIO SYSTEMD (Oracle)
+---------------------------------
+Crea /etc/systemd/system/simulazionario.service con:
+
+[Unit]
+Description=SimulazionarioBOT Paper Trading
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/1000-italiaUSA
+Environment="PATH=/home/ubuntu/botenv/bin"
+EnvironmentFile=/home/ubuntu/1000-italiaUSA/.env
+ExecStart=/home/ubuntu/botenv/bin/python telegram_bot.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
+
+Poi:
+sudo systemctl daemon-reload
+sudo systemctl enable --now simulazionario
+
+
+Fine del manuale.
+Per qualsiasi modifica successiva aggiorna questo file.
+================================================================================
+
+
+================================================================================
+AGGIORNAMENTI v2.4 (25 Nov 2026 sera)
+================================================================================
+
+NUOVE FUNZIONALITÀ RICHIESTE
+----------------------------
+1. FIBONACCI
+   - Calcolo automatico dei livelli 0.236 / 0.382 / 0.500 / 0.618 / 0.786
+     sugli ultimi 60 giorni di prezzo.
+   - Commenti diversi a seconda che il segnale sia LONG o SHORT
+     (supporti per long, resistenze per short).
+   - I livelli chiave (soprattutto 0.618) vengono disegnati anche sul grafico.
+
+2. MULTI-TIMEFRAME (ultimi 60 giorni e oltre)
+   - 1W (settimanale)
+   - 1D (giornaliero)
+   - 1h
+   - 1h
+   - 5m
+   Vengono privilegiati i segnali in cui i timeframe bassi (5m/1h/1h)
+   sono allineati: questi hanno più probabilità di realizzarsi a breve.
+
+3. OUTPUT TELEGRAM PIÙ LEGGIBILE
+   - Ogni punto importante va a capo.
+   - STOP, TARGET e TEMPO STIMATO sono in evidenza all'inizio.
+   - Spiegazione SEMPLICE (come a un bambino) della logica di selezione.
+   - Grafico PNG allegato con entry / stop / target + livelli Fib principali.
+   - Priorità ai segnali a breve termine.
+
+4. PORTAFOGLIO
+   L'evoluzione del portafoglio resta disponibile, ma i messaggi di segnale
+   completi (con grafico + riepilogo STOP/TARGET/tempo) hanno la precedenza.
+
+COME LEGGERE UN SEGNALE
+-----------------------
+1. Guarda prima STOP e TARGET (i numeri più importanti).
+2. Controlla il TEMPO STIMATO: preferisci quelli "immediati o brevissimo termine".
+3. Leggi la "SPIEGAZIONE SEMPLICE".
+4. Guarda il grafico allegato.
+5. Solo dopo leggi i dettagli tecnici (Wyckoff, Fibonacci, multi-TF).
+
+
+
+================================================================================
+AGGIORNAMENTO v2.5 — REGOLA OPERATIVA DEFINITIVA /TREND (27 Nov 2026)
+================================================================================
+
+OBIETTIVO
+---------
+/trend deve svolgere due funzioni complementari:
+1. Individuare rotture di trendline già confermate.
+2. Anticipare i movimenti mostrando separatamente le rotture in formazione
+   e le situazioni di pre-rottura ad alta pressione.
+
+NON eliminare le opportunità in formazione e NON confonderle con segnali
+confermati. La distinzione deve essere evidente sia nell'ordinamento sia
+nell'etichetta e nella spiegazione.
+
+CLASSIFICAZIONE OBBLIGATORIA
+----------------------------
+A) ROTTURA CONFERMATA
+   - Il prezzo ha attraversato la trendline nella direzione del segnale.
+   - La rottura è verificata su barre chiuse, non su una candela ancora aperta.
+   - Deve essere indicato il livello preciso violato, il prezzo attuale,
+     la distanza percentuale, l'orario/età della rottura.
+   - Riportare le conferme disponibili: 1m, 5m, 1h, 1h, Daily, volumi
+     e mercato guida.
+   - Se alcune conferme mancano o sono discordanti, dichiararlo senza
+     trasformare il segnale in una certezza.
+
+B) ROTTURA IN FORMAZIONE
+   - Il prezzo si sta avvicinando alla trendline o la sta testando,
+     ma non esiste ancora una rottura confermata su barra chiusa.
+   - Mostrare il titolo in una sezione autonoma, chiaramente marcata
+     "IN FORMAZIONE — NON CONFERMATO".
+   - Indicare distanza e prezzo esatto della trendline, direzione,
+     pressione 1m/5m/1h/1h, volumi e condizioni che renderebbero
+     la rottura valida.
+   - Specificare il livello che deve essere superato/violato e la
+     condizione di chiusura necessaria per la conferma.
+   - Evidenziare i casi prossimi alla rottura con pressione crescente,
+     così da consentire un monitoraggio a stretto giro.
+   - Non assegnare etichette "breakout confermato", non sommare questi
+     casi ai segnali confermati e non presentarli come ingressi validati.
+
+C) PRE-ROTTURA / AVVICINAMENTO
+   - Mostrare solo quando la trendline è realmente vicina e vi sono
+     elementi misurabili di pressione coerente.
+   - Distinguerla dalla rottura in formazione: il prezzo non ha ancora
+     attraversato il livello.
+   - Indicare quali conferme mancano e cosa osservare nel brevissimo
+     termine. Evitare falsi allarmi basati sulla sola vicinanza.
+
+ORDINAMENTO E PRESENTAZIONE
+----------------------------
+1. Prima sezione: ROTTURE CONFERMATE, ordinate per qualità delle conferme.
+2. Seconda sezione: IN FORMAZIONE, ordinate per prossimità al livello
+   e intensità/qualità della pressione.
+3. Terza sezione: PRE-ROTTURA, solo se esistono candidati significativi.
+4. Non nascondere le opportunità in formazione solo perché non confermate.
+5. Non mescolare le categorie in un'unica graduatoria senza etichette.
+6. Per ogni candidato mostrare prezzo, livello, distanza %, timeframe,
+   volume relativo, RSI (con cautela sotto 30 e sopra 70), benchmark
+   e conferme mancanti.
+7. Le rotture delle ultime 48 ore meritano evidenza specifica.
+8. Se non ci sono candidati in una categoria, dichiararlo esplicitamente.
+
+REGOLA DI AFFIDABILITÀ
+----------------------
+La classificazione descrive lo stato tecnico osservato, non garantisce
+l'esito futuro. Nessuna probabilità deve essere presentata come certezza.
+Dati intraday assenti, obsoleti o incompleti devono essere segnalati:
+non sostituire timeframe mancanti con stime inventate.
+
+TEST DI ACCETTAZIONE
+--------------------
+- Un breakout confermato compare solo dopo attraversamento e chiusura
+  valida della barra.
+- Un breakout non ancora chiuso compare in "IN FORMAZIONE", mai tra
+  i confermati.
+- Un titolo vicino alla linea ma senza pressione coerente non deve
+  generare un falso candidato.
+- Le due categorie devono essere visivamente e testualmente separate.
+- Per ogni caso deve essere leggibile il livello esatto che attiva
+  la conferma e la condizione ancora mancante.
+- Conservare l'universo Italia, USA e materie prime previsto dalla watchlist.
+
+================================================================================
+
+
+================================================================================
+AGGIORNAMENTO v2.6 — REGOLA OPERATIVA /NEWS (27 Nov 2026)
+================================================================================
+
+OBIETTIVO E PRIORITÀ
+--------------------
+/news TICKER deve dare priorità assoluta al CALENDARIO DEGLI EVENTI
+SOCIETARI e alle corporate action che possono incidere sul titolo.
+Le notizie ordinarie delle ultime 48 ore sono una seconda sezione,
+più sintetica, con abstract e interpretazione in italiano.
+
+1) CALENDARIO EVENTI — PRIMA SEZIONE, PRIORITÀ ASSOLUTA
+-------------------------------------------------------
+Cercare e mostrare gli eventi societari rilevanti per il ticker,
+sia imminenti sia appena comunicati, con date e stato dell'evento.
+Includere almeno:
+- Dividendi: annuncio/proposta/delibera, importo per azione e valuta,
+  data ex/stacco, record date, payment date; distinguere dividendo
+  ordinario, straordinario e pagamento in azioni/contanti quando noto.
+- Aumenti di capitale: gratuito o a pagamento, prezzo di sottoscrizione,
+  rapporto/opzioni, periodo di negoziazione e sottoscrizione, scadenze,
+  diluizione potenziale, finalità dichiarata e condizioni.
+- Raggruppamenti, frazionamenti, assegnazioni gratuite, buyback,
+  fusioni, scissioni, OPA e altre operazioni sul capitale.
+- Risultati, guidance, assemblee, approvazione bilanci e altri appuntamenti
+  societari con potenziale impatto sul prezzo.
+
+Per ogni evento riportare, quando disponibili:
+data/ora, descrizione, stato (annunciato, proposto, deliberato,
+in corso, concluso), fonte e link, dati/condizioni essenziali,
+prossima data chiave e impatto potenziale sul titolo.
+
+GIUDIZIO OBBLIGATORIO PER OGNI EVENTO
+------------------------------------
+Assegnare a ciascun evento un giudizio con pallino e dicitura:
+🔴 NEGATIVO
+🟡 POSITIVO
+⚪ VALUTABILE
+
+Il giudizio riguarda l'impatto atteso sul prezzo/azionisti, non la
+categoria dell'evento. Deve essere accompagnato da una motivazione breve.
+Non classificare automaticamente come negativo ogni aumento di capitale
+né come positivo ogni dividendo: valutare prezzo, diluizione, condizioni,
+finalità, sostenibilità, effetto tecnico e contesto del titolo.
+Usare VALUTABILE quando l'impatto è incerto, misto, neutrale o dipendente
+da condizioni ancora non definite. Non forzare un giudizio se mancano
+elementi: usare VALUTABILE e spiegare cosa manca.
+
+2) ALTRE NOTIZIE — ULTIME 48 ORE
+--------------------------------
+Dopo il calendario eventi, riportare soltanto le notizie rilevanti
+pubblicate nelle ultime 48 ore.
+Per ciascuna:
+- fonte, data/ora e titolo/argomento;
+- abstract breve e fedele in italiano;
+- interpretazione semplice dell'impatto potenziale sul titolo;
+- distinguere fatti confermati, dichiarazioni e indiscrezioni;
+- indicare se l'impatto appare positivo, negativo, misto o incerto,
+  motivandolo senza trasformarlo in certezza.
+
+TRADUZIONE E CONTROLLO
+----------------------
+Se la fonte è in inglese o altra lingua, tradurre in italiano prima
+di comporre l'abstract. La traduzione può essere effettuata con servizio
+online o procedura interna, ma deve essere verificata sul testo originale:
+nomi, numeri, percentuali, valute, date, negazioni e termini finanziari
+non devono essere alterati. Se il testo originale non è accessibile o
+la traduzione non è verificabile, dichiararlo e non inventare contenuti.
+Non limitarsi a mostrare titoli inglesi o una semplice etichetta sentiment.
+
+FONTI E AFFIDABILITÀ
+--------------------
+Privilegiare fonti ufficiali: sito Investor Relations dell'emittente,
+comunicati regolamentati/SDIR e stoccaggio autorizzato, Borsa/Euronext
+e autorità competenti (es. CONSOB per documenti e prospetti).
+Usare provider/newswire affidabili per le altre notizie, verificando
+data e ticker. Aggregatori e motori di ricerca servono per individuare
+la notizia, non sostituiscono la verifica della fonte originaria.
+Non dedurre l'assenza di eventi da una ricerca fallita: indicare
+"nessun evento trovato nelle fonti consultate" e specificare i limiti.
+
+FORMATO TELEGRAM
+----------------
+/news deve presentare nell'ordine:
+A) CALENDARIO EVENTI / CORPORATE ACTION — sezione prioritaria;
+B) ALTRE NOTIZIE — ultime 48 ore, abstract italiano e interpretazione;
+C) SINTESI FINALE — prossima data critica e principale rischio/opportunità.
+Se una sezione è vuota, dichiararlo esplicitamente.
+Messaggio compatto, leggibile da smartphone, senza duplicati e senza
+riempitivi. Non confondere eventi futuri con notizie già avvenute.
+
+TEST DI ACCETTAZIONE
+--------------------
+- Il calendario eventi precede sempre le news ordinarie.
+- Dividendi e aumenti di capitale riportano date e condizioni note.
+- Ogni evento ha uno e un solo giudizio tra NEGATIVO, POSITIVO, VALUTABILE,
+  con motivazione coerente e non automatica.
+- Le notizie delle ultime 48 ore hanno abstract in italiano verificato
+  rispetto alla fonte e interpretazione dell'impatto.
+- Date, importi, percentuali e valute sono preservati nella traduzione.
+- Fonti, timestamp e incertezze sono espliciti; nessuna notizia inventata.
+================================================================================
+
+
+================================================================================
+AGGIORNAMENTO v2.7 — /CANDLES: PATTERN GIAPPONESI E PNG (27 Nov 2026)
+================================================================================
+PRIORITÀ UTENTE
+---------------
+/candles deve privilegiare i pattern più forti delle candele giapponesi e
+spiegarli visivamente. Le configurazioni classiche (doppi minimi/massimi,
+testa e spalle) sono contesto secondario, non la selezione primaria.
+
+NOMENCLATURA DA STUDIARE E RENDERE FRUIBILE
+-------------------------------------------
+1 candela: Doji (Dragonfly, Gravestone, Long-legged), Spinning Top,
+Marubozu, Hammer, Hanging Man, Inverted Hammer, Shooting Star.
+2 candele: Bullish/Bearish Engulfing, Harami/Harami Cross, Piercing Line,
+Dark Cloud Cover, Tweezer Top/Bottom.
+3 candele: Morning Star/Morning Doji Star, Evening Star/Evening Doji Star,
+Three White Soldiers, Three Black Crows.
+Continuazione a 5 candele: Rising Three Methods e Falling Three Methods.
+Gap/window e Tasuki solo se il gap è realmente osservabile nel mercato/timeframe.
+
+Per ogni pattern: anatomia OHLC, contesto/trend precedente, psicologia,
+direzione, trigger di conferma, invalidazione e limiti.
+La stessa forma non ha sempre lo stesso significato: Hammer dopo discesa,
+Hanging Man dopo salita; Shooting Star dopo salita, Inverted Hammer dopo discesa.
+Doji e Spinning Top indicano indecisione e non possono generare da soli un
+segnale LONG/SHORT. Separare inversione e continuazione.
+
+RANKING E SPIEGAZIONE
+---------------------
+Priorità: pattern candlestick multi-candela forti e confermati, poi due
+candele, poi singole candele contestualizzate. Pattern non confermati restano
+osservazioni, non ingressi. Valutare chiusura su barra completata, volume
+relativo, livelli, trend e allineamento multi-timeframe. Il punteggio è
+evidenza tecnica, non probabilità statistica di profitto.
+Spiegazione italiana semplice: chi ha spinto il prezzo, chi lo ha respinto,
+cosa raccontano corpo/stoppini e quale livello deve essere superato per
+confermare il movimento.
+
+PNG /CANDLES
+------------
+Logo assets/SIMULazionario_logo.svg in alto a sinistra; sfondo bianco;
+candele e stoppini ad alto contrasto; pattern evidenziato graficamente e
+nominato; prezzo, trigger, invalidazione e target a tre decimali; timeframe
+guida e didascalia in italiano leggibile su Android. Niente barra superiore
+decorativa o numeri temporali X affollati. Le figure classiche restano
+secondarie. Non dichiarare pronto senza test reali del PNG e del comando.
+
+INTEGRAZIONE CON GLI AGGIORNAMENTI DEGLI ULTIMI MINUTI
+-----------------------------------------------------
+Restano vincolanti anche:
+- /trend v2.5: tre sezioni distinte confermate/in formazione/pre-rottura.
+- /news v2.6: calendario societario prioritario, giudizio 🔴 NEGATIVO,
+  🟡 POSITIVO, ⚪ VALUTABILE motivato; altre news 48h in italiano.
+- /candles v2.7: pattern giapponesi prioritari e spiegazione visuale.
+Il file docs/graphic-output/README.md è il contratto architetturale comune
+per PNG, descrizioni e qualità dei dati. Non duplicare regole in conflitto.
+================================================================================

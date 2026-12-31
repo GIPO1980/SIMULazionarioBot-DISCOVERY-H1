@@ -1,0 +1,1624 @@
+AUDIT FVG E GRAFICA BUSINESS
+MODALITA: SOLA LETTURA
+ROOT: /data/data/com.termux/files/home/DISCOVERY_1H
+
+FILE ANALIZZATI: 1003
+
+===========================================================================
+FVG E FAIR VALUE GAP
+
+FILE: architettura.txt
+SHA256: 0c3abd27e6ee893c4569f9ebe812561f3f3429a8f880a4ba2658e7cc31e43950
+139: 1. **Order Flow Imbalance (OFI)** — misura lo squilibrio tra pressione in acquisto e in vendita. La differenza ΔBidSize − ΔAskSize è una semplificazione: una definizione robusta deve considerare variazioni di prezzo e profondità, ordini agg
+
+FILE: candle_engine.py
+SHA256: 6e94dc966d63755383fddb42e7055c5196cf46b9ff3564d59a7dbc2fccae5086
+200:     trend3 = _trend(data, i - 2, cfg)  # context before a three-candle formation
+265:     # Three-candle formations. The first candle must establish direction.
+
+FILE: pattern_engine.py
+SHA256: 08b7c2830b0f7253c720555e6ab583f1ae45b5d47ab1b993ee5d2290fa2e8e10
+31:     """Recognize common one-, two- and three-candle Japanese patterns."""
+42:     # Three-candle formations take precedence over overlapping two/one-candle shapes.
+
+FILE: AUDIT_FVG_STAGE_BUSINESS.py
+SHA256: 057769ff6e729f79bbc683db561b9d9e89d77ec08638b73d42743ba9c3c007d9
+9:     "FVG E FAIR VALUE GAP": re.compile(
+11:         r"imbalance|inefficien|three[\s_-]*candle",
+47:         "AUDIT FVG E GRAFICA BUSINESS",
+
+FILE: crypto_shadow/monitor.py
+SHA256: 3c41107636ccef7b452864c3a537267388ba64237a5e820a2a248da4b1b46f3d
+92:     # Three-bar Fair Value Gaps (FVG), nearest zones only.
+151:             z=r["nearest_fvg"][0]; lines.append(f"FVG: {z['type'].replace('_',' ')} {z['low']:.4f}-{z['high']:.4f} · distanza {z['distance_pct']:.2f}%")
+
+FILE: docs/CRYPTO_SHADOW_MONITOR.md
+SHA256: 06a37d0fb3ca9a8c173f76e885f88eccf55cc4fc2bdade434acf0d36b80923e1
+22: - Supporting context: RSI(14), MACD(12,26,9), ATR(14), relative volume, prior 32-bar support/resistance, breakout/breakdown proximity, three-candle Fair Value Gaps and current-session opening gap where identifiable.
+31: - Telegram output: {"telegram":true}; requires SCANNER_TELEGRAM_ENABLED=true plus TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID. It sends a digest with direction/votes, RSI/MACD, volume ratio, nearest breakout levels, nearest FVG, session gap, wa
+
+FILE: docs/PR84_FUNCTIONAL_SPEC.md
+SHA256: 173a31906a7707b83d67b44ef833051cb392ada4ae78e06fafd4bcb7b8cd997a
+62: - GAP analysis: session opening gaps and three-candle Fair Value Gaps, direction, upper/lower boundaries, size, distance from price, and mitigation/absorption state.
+75: - **GAP chart:** render only when one or more relevant session-gap/FVG zones exist. Show zones above/below price, boundaries, distance and mitigation state. Do not emit an empty or misleading chart.
+88: - A relevant nearby FVG/session gap or a material change in its mitigation state.
+
+FILE: DISCOVERY_1H/architettura.txt
+SHA256: 0c3abd27e6ee893c4569f9ebe812561f3f3429a8f880a4ba2658e7cc31e43950
+139: 1. **Order Flow Imbalance (OFI)** — misura lo squilibrio tra pressione in acquisto e in vendita. La differenza ΔBidSize − ΔAskSize è una semplificazione: una definizione robusta deve considerare variazioni di prezzo e profondità, ordini agg
+
+FILE: DISCOVERY_1H/candle_engine.py
+SHA256: 6e94dc966d63755383fddb42e7055c5196cf46b9ff3564d59a7dbc2fccae5086
+200:     trend3 = _trend(data, i - 2, cfg)  # context before a three-candle formation
+265:     # Three-candle formations. The first candle must establish direction.
+
+FILE: DISCOVERY_1H/pattern_engine.py
+SHA256: 08b7c2830b0f7253c720555e6ab583f1ae45b5d47ab1b993ee5d2290fa2e8e10
+31:     """Recognize common one-, two- and three-candle Japanese patterns."""
+42:     # Three-candle formations take precedence over overlapping two/one-candle shapes.
+
+FILE: DISCOVERY_1H/crypto_shadow/monitor.py
+SHA256: 3c41107636ccef7b452864c3a537267388ba64237a5e820a2a248da4b1b46f3d
+92:     # Three-bar Fair Value Gaps (FVG), nearest zones only.
+151:             z=r["nearest_fvg"][0]; lines.append(f"FVG: {z['type'].replace('_',' ')} {z['low']:.4f}-{z['high']:.4f} · distanza {z['distance_pct']:.2f}%")
+
+FILE: DISCOVERY_1H/docs/CRYPTO_SHADOW_MONITOR.md
+SHA256: 06a37d0fb3ca9a8c173f76e885f88eccf55cc4fc2bdade434acf0d36b80923e1
+22: - Supporting context: RSI(14), MACD(12,26,9), ATR(14), relative volume, prior 32-bar support/resistance, breakout/breakdown proximity, three-candle Fair Value Gaps and current-session opening gap where identifiable.
+31: - Telegram output: {"telegram":true}; requires SCANNER_TELEGRAM_ENABLED=true plus TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID. It sends a digest with direction/votes, RSI/MACD, volume ratio, nearest breakout levels, nearest FVG, session gap, wa
+
+FILE: DISCOVERY_1H/docs/PR84_FUNCTIONAL_SPEC.md
+SHA256: 173a31906a7707b83d67b44ef833051cb392ada4ae78e06fafd4bcb7b8cd997a
+62: - GAP analysis: session opening gaps and three-candle Fair Value Gaps, direction, upper/lower boundaries, size, distance from price, and mitigation/absorption state.
+75: - **GAP chart:** render only when one or more relevant session-gap/FVG zones exist. Show zones above/below price, boundaries, distance and mitigation state. Do not emit an empty or misleading chart.
+88: - A relevant nearby FVG/session gap or a material change in its mitigation state.
+
+TOTALE CORRISPONDENZE: 27
+
+===========================================================================
+GAP E ZONE PREZZO
+
+FILE: ARCHITETTURA.TXT
+SHA256: 03f491fdc46dde058545ad23d3b4133a930138ee86ce167108b6ba4cd5c0ddcc
+198:   freschezza e gap;
+
+FILE: MANCONF.TXT
+SHA256: d3b7e288acf89184793d7e94edd4cc2f6d0850ef75f21118969179729a3a47c9
+11: Intercettare scarti di prezzo (gap) e spike di volume su azioni italiane
+443: Gap/window e Tasuki solo se il gap è realmente osservabile nel mercato/timeframe.
+
+FILE: README.md
+SHA256: a4cbfdfaf3ea6e542dfdb63d5fd62c2d3a0bfa4decd4b3ce76d4c03a1f092a49
+29: Daily/1H forniscono lo storico; M1 è la granularità intraday operativa canonica. 5m/1h possono essere derivati da M1 quando necessari a uno scanner; 60m/4h da dati orari e Weekly dal Daily quando richiesto. Barre chiuse, sessioni, calendari
+
+FILE: bnp_gap_quotes.py
+SHA256: 02ee7b0efef2d25a46cbeb077e0b3730868dfa83793d8e0e5dc29a9219ab97e8
+1: """Fresh BNP indicative spot overlay for /gap; never substitutes for OHLC history."""
+113:     """Overlay fresh BNP spot prices on Yahoo-derived gap structure; drop already-filled gaps."""
+122:             if (item["gap_side"] == "UP" and price <= fill) or (item["gap_side"] == "DOWN" and price >= fill):
+127:             item["distance_pct"] = ((price / fill - 1) * 100 if item["gap_side"] == "UP"
+
+FILE: gap_scanner.py
+SHA256: f8cdb34feadd3bdfbf70b22ea0c114e572515bcbc2ee4af296a7cbc82ec420f4
+1: """Gap scanner: detect unfilled opening gaps and price approaches to gap-fill levels.
+5: with a recent, still-open gap. A gap is an observation, not a directional trade signal.
+24: MIN_GAP_PCT = 0.8
+57: def _gap_candidates(daily, lookback=LOOKBACK_SESSIONS, min_gap_pct=MIN_GAP_PCT):
+58:     """Return recent unfilled gaps; a later touch of the prior close means filled."""
+73:         gap_open = float(d["Open"].iloc[i])
+74:         if prev_close <= 0 or gap_open <= 0:
+76:         gap_pct = (gap_open / prev_close - 1.0) * 100.0
+77:         threshold = max(float(min_gap_pct), (atr / prev_close * 100.0) * 0.30)
+78:         if abs(gap_pct) < threshold:
+80:         side = "UP" if gap_pct > 0 else "DOWN"
+81:         # A gap is filled once a subsequent session trades back to the prior close.
+87:             "gap_side": side,
+88:             "gap_pct": float(gap_pct),
+89:             "gap_open": gap_open,
+91:             "gap_date": pd.Timestamp(d.index[i]).isoformat(),
+93:             "gap_low": min(prev_close, gap_open),
+94:             "gap_high": max(prev_close, gap_open),
+113:     for gap in candidates:
+114:         fill = float(gap["fill_price"])
+115:         if gap["gap_side"] == "UP":
+125:         is_new_gap = int(gap.get("age_sessions", 99)) == 0
+126:         if distance > max_approach_pct and not is_new_gap:
+128:         if not moving_toward and distance > IMMINENT_PCT and not is_new_gap:
+130:         item = dict(gap)
+139:             "status": ("NUOVO GAP — ANCORA APERTO" if is_new_gap else "QUASI COMPLETATO" if distance <= IMMINENT_PCT else "IN AVVICINAMENTO"),
+140:             "is_new_gap": is_new_gap,
+145:     # Prefer the nearest unfilled level, then the most recent gap.
+156:     candidates = _gap_candidates(daily)
+165: def _premarket_candidate(symbol, daily, extended, now=None, min_gap_pct=MIN_GAP_PCT):
+166:     """Return an indicative US pre-market gap, never an official opening gap."""
+198:     if abs(pct) < float(min_gap_pct):
+205:         "symbol": symbol, "gap_side": side, "gap_pct": float(pct),
+206:         "gap_open": price, "fill_price": previous_close,
+207:         "gap_date": now_et.date().isoformat(), "age_sessions": 0,
+
+FILE: indicator_scanners.py
+SHA256: 82265639efd0a7d19927209d9c0c8d9c55f4917b1ddd75d92f28d0888d2e7725
+104:     line_gap=t-k
+105:     gap=abs(line_gap)/max(abs(c),1e-12)*100
+141:       f"Scarto Tenkan−Kijun {line_gap:+.2f} ({line_gap/max(abs(c),1e-12)*100:+.2f}% del prezzo): è un divario di momentum, NON un target né una previsione di movimento della stessa percentuale. "
+
+FILE: m15_pipeline_adapters.py
+SHA256: 938b10135dc74ddb6a3568811217163d6b914808521985053b8fa1f33ffda8e5
+26:     ("CANDLE","VOLUME","CLOUD","BANDS","GAP","FAKE","LONG","SHORT","TREND")}
+303:         # GAP is explicitly NOT_RUN when certified exchange-session IDs are absent.
+
+FILE: m15_scanner_replay.py
+SHA256: a63afd1b2864d3d830df749046b1bd0f3d815453f7b28ae88e24ecbd6c8a5f88
+15: SCANNER_IDS=("TREND","LONG","SHORT","GAP","FAKE","VOLUME","CANDLE","CLOUD","BANDS")
+78:     elif scanner=="GAP":
+95:             unfilled=bool(row.Low>prev_close) if side=="UP" else bool(row.High<prev_close)
+96:             if unfilled:
+97:                 emit("SESSION_GAP_UNFILLED","LONG" if side=="UP" else "SHORT",
+98:                      gap_side=side,gap_pct=pct,prior_session_close=prev_close,
+167:             "gap_min_pct":0.8,"gap_atr_fraction":0.30,"fake_range_bars":12,
+184:             minimum={"CANDLE":20,"VOLUME":21,"FAKE":13,"GAP":2,"BANDS":21,"CLOUD":79,"LONG":101,"SHORT":101,"TREND":101}[scanner]
+187:             if scanner=="GAP" and ("Session_Id" not in prefix.columns or pd.isna(prefix["Session_Id"].iloc[-1])):
+353:         "gap_not_run_listings":[x["canonical_listing_id"] for x in reports if x["scanner_counts"]["GAP"]["NOT_RUN"]>0],
+
+FILE: market_history_workbook.py
+SHA256: f270c3c9ac0ab1ea32b743d8af604eeea47062ce34c90762b9c2d8783e72d564
+376:         gaps = [
+380:         cadence = round(median(gaps), 2) if gaps else None
+381:         max_gap = round(max(gaps), 2) if gaps else None
+382:         gaps_over_10m = sum(gap > 10 for gap in gaps)
+384:             status = "GAP_5M_RILEVATO" if gaps_over_10m else ("OK" if len(parsed_times) > 1 else "DATI_INSUFFICIENTI")
+399:             "gap_massimo_minuti": max_gap,
+400:             "intervalli_oltre_10m": gaps_over_10m,
+406:         ["ticker", "intervallo", "fonte", "osservazioni", "prima_osservazione", "ultima_osservazione", "cadenza_mediana_minuti", "gap_massimo_minuti", "intervalli_oltre_10m", "stato_copertura", "qualita"],
+
+FILE: mrc_olistica.py
+SHA256: 78b8bea85ed954a40c6def3992262ec2c8d61c37871f0a02b98d7faab2eccd59
+24:     "GAP", "VOLUME", "FRATTALI", "FAKE", "MA_CROSS",
+
+FILE: mrc_shadow.py
+SHA256: 638ab315fe04895c546d8c683e5f10ee019a0f4d2b282198239473f501b31a2f
+22: CANDLE_PRIORITY = ("CANDLE", "FRATTALI", "LONG", "SHORT", "TREND", "BANDS_CLOUD", "GAP_FAKE")
+
+FILE: projections.py
+SHA256: 5b37278be956377b89803646e66d1c815913c9bb4b87999e008dd6be1d166696
+78:       "Confidenza non qualificabile come alta: due mesi e dati daily non bastano per una previsione certa; news, gap e volatilità possono invalidarla.")
+
+FILE: scanner_ledger.py
+SHA256: 1ee4d787c512e55a9d644beb7aeb2f950db8d71c3c10128c65a4f15fb7cdbe3e
+15: SCANNERS = {"CANDLE", "TREND", "LONG", "SHORT", "BANDS", "CLOUD", "GAP", "VOLUME", "FRATTALI", "FAKE", "MA_CROSS"}
+
+FILE: scanner_outcome_taxonomy.py
+SHA256: ed34d2c22753069391fe2727778a0d4916da1cf9f18c420746ae23413a577e7e
+47:     "GAP_OPEN",
+48:     "GAP_APPROACHING",
+49:     "GAP_PARTIAL_FILL",
+50:     "GAP_FILLED",
+51:     "GAP_INVALIDATED",
+52:     "GAP_EXPIRED",
+
+FILE: telegram_bot.py
+SHA256: b90118fc4f8f652d960c5bb1461026fbd8cdc15c442859f7cd28fdfb01f5b37d
+161: async def gap_cmd(update:Update,context:ContextTypes.DEFAULT_TYPE):
+162:     await _track_usage("gap")
+163:     msg=await update.effective_message.reply_text("⏳ Ricerca gap up/down e livelli ancora aperti su Italia, Mid Cap e USA…")
+166:         from gap_scanner import scan,format_report,plot_gap_chart,cleanup_chart,_gap_operational_note
+173:                 chart=await asyncio.to_thread(plot_gap_chart,[item])
+176:                 caption=(f"{item['symbol']} · GAP {item['gap_side']} {item['gap_pct']:+.2f}%\n"
+177:                          f"{_gap_operational_note(item)}")
+181:                 logging.warning("GAP PNG unavailable for %s: %s",item.get("symbol","?"),type(chart_exc).__name__)
+186:         logging.exception("gap scan failed")
+187:         await msg.edit_text("Scansione GAP non completata: feed insufficienti o errore tecnico. Nessun gap o prezzo viene inventato.")
+562:           "/gap — gap up/down recenti ancora aperti e titoli vicini al riempimento, con PNG\n"
+571:           "/storico_eventi [CATEGORIA] [filtri] — riepilogo storico append-only di GAP, Ichimoku, breakout e pattern")
+595:                         "Filtro non valido. Usa categoria=GAP, listino=FTSE_MIB, "
+605:                     "Uso: /storico_eventi [GAP|ICHIMOKU|BREAKOUT|PATTERN] "
+655:         gap_item=None
+656:         gap_check_ok=False
+658:             from gap_scanner import analyze_symbol
+659:             gap_item=await asyncio.to_thread(analyze_symbol,ticker)
+660:             gap_check_ok=True
+661:         except Exception as gap_exc:
+662:             logging.warning("analysis gap overlay unavailable for %s: %s",ticker,type(gap_exc).__name__)
+697:         if gap_item:
+698:             gap_label="GAP UP" if gap_item["gap_side"]=="UP" else "GAP DOWN"
+699:             lines += ["", "*Gap aperto / possibile riempimento*",
+700:                 f"• {gap_label} {gap_item['gap_pct']:+.2f}% del {gap_item['gap_date'][:10]}",
+701:                 f"• Apertura: {gap_item['gap_open']:.3f} | livello di riempimento: {gap_item['fill_price']:.3f}",
+702:                 f"• Prezzo ultimo 1h chiuso: {gap_item['price']:.3f} | distanza dal riempimento: {gap_item['distance_pct']:.2f}%",
+703:                 f"• {gap_item['status']} — variazione recente 1h {gap_item['recent_change_pct']:+.2f}%",
+704:                 "• Il gap può restare aperto: non è un segnale automatico LONG/SHORT."]
+705:         elif gap_check_ok:
+706:             lines += ["", "*Gap aperto*", "Nessun gap recente ancora aperto o in avvicinamento al livello di riempimento."]
+708:             lines += ["", "*Gap aperto*", "Verifica gap non disponibile per dati insufficienti; l'assenza di un risultato non significa che non esistano gap."]
+759:         if gap_item:
+761:                 from gap_scanner import plot_gap_chart,cleanup_chart
+762:                 gap_chart=await asyncio.to_thread(plot_gap_chart,[gap_item],None,f"{report['symbol']} — gap aperto")
+
+FILE: trend_chart.py
+SHA256: ee98a864b4650e4ecfedeaec56f4b3dbd5502355269a4473f0a5b4dc65d65f5b
+89:     # Like /gap, make the distance zone itself visible, not just its boundary.
+
+FILE: AUDIT_FVG_STAGE_BUSINESS.py
+SHA256: 057769ff6e729f79bbc683db561b9d9e89d77ec08638b73d42743ba9c3c007d9
+9:     "FVG E FAIR VALUE GAP": re.compile(
+10:         r"\bFVG\b|fair[\s_-]*value[\s_-]*gap|"
+14:     "GAP E ZONE PREZZO": re.compile(
+15:         r"gap|unfilled|mitigation|order[\s_-]*block|"
+
+FILE: business_visual_style.py
+SHA256: bdc1296775ba3a1cfd428e5fe3fb35b65ec795ab21941bdb59969cb72f3388d2
+116:     gap=5,
+141:         x + dot_radius * 2 + gap,
+
+FILE: AUDIT_ABBINAMENTO_PALETTE_BUSINESS.txt
+SHA256: d8f1b00c8de521e7759712d670686a748a22a9c650ebdc62195e727f2af8ec48
+1661:   141:         x + dot_radius * 2 + gap,
+1967:    38:     "Gap",
+1999:    77:     "Gap": 1.0,
+
+FILE: business_structure_engine.py
+SHA256: 3b7652df0deaba538e97bd206f7b0a10564ec3d1fb8419d16ed88cb85fd5f083
+195:     relative_slope_gap = (
+200:     if abs(change) <= 8.0 and relative_slope_gap <= 0.12:
+206:     if relative_slope_gap > 0.12:
+
+FILE: business_pose_scoring.py
+SHA256: 8963e0ba7d77104c4c7edc90de6b275d782a6a23795eb3853cff487934c4dce8
+38:     "Gap",
+77:     "Gap": 1.0,
+
+FILE: .circleci/config.yml
+SHA256: 3adef0497b41079d23c22e02ffd17fe6e7dfb63c2760f054dbb7d95289739e7e
+22:           command: python -m pytest -q tests/test_crypto_shadow_monitor.py tests/test_crypto_shadow_discovery.py tests/test_monitor_gap_direction.py tests/test_telegram_discovery.py tests/test_instrument_presentation.py
+
+FILE: config/premium_us_trend.yaml
+SHA256: 6cc348d02b89ce870fe58f96b50cdecf865e7926c86f6b3c9dd16cfd11ecec68
+92:     - "/gap"
+
+FILE: crypto_shadow/monitor.py
+SHA256: 3c41107636ccef7b452864c3a537267388ba64237a5e820a2a248da4b1b46f3d
+51:     # Le discontinuita M5 non bloccano la validazione: i gap di mercato
+92:     # Three-bar Fair Value Gaps (FVG), nearest zones only.
+103:     # Session opening gap relative to prior session close; Italy timestamps mapped to Rome.
+105:     day=pd.Series(idx.date,index=f.index); today=day.iloc[-1]; td=f[day==today]; prev=f[day<today]; gap=None
+107:         pc=float(prev.close.iloc[-1]); so=float(td.open.iloc[0]); gap_direction="UP" if so>pc else "DOWN" if so<pc else "NONE"; status="NONE" if gap_direction=="NONE" else "OPEN" if (gap_direction=="UP" and price>=so) or (gap_direction=="DO
+118:     "momentum":momentum,"breakout":breakout,"nearest_fvg":sorted(open_z,key=lambda z:z["distance_pct"])[:3],"session_gap":gap,"warnings":warnings,
+152:         if r["session_gap"]: lines.append(f"Gap sessione: {r['session_gap']['direction']} {r['session_gap']['size_pct']:+.2f}% · {r['session_gap']['status']}")
+
+FILE: docs/CRYPTO_SHADOW_MONITOR.md
+SHA256: 06a37d0fb3ca9a8c173f76e885f88eccf55cc4fc2bdade434acf0d36b80923e1
+22: - Supporting context: RSI(14), MACD(12,26,9), ATR(14), relative volume, prior 32-bar support/resistance, breakout/breakdown proximity, three-candle Fair Value Gaps and current-session opening gap where identifiable.
+31: - Telegram output: {"telegram":true}; requires SCANNER_TELEGRAM_ENABLED=true plus TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID. It sends a digest with direction/votes, RSI/MACD, volume ratio, nearest breakout levels, nearest FVG, session gap, wa
+
+FILE: docs/DATA_UNIVERSE_POLICY.md
+SHA256: 87c818b5848737f51afa7595e91c60a419f86e44d042412aa153129e89500fb5
+25: - Un solo provider primario per ciascuna serie mercato/timeframe. Un secondo provider è ammesso solo per un gap o caso limite documentato, come fallback esplicito o controllo indipendente; non deve generare una seconda serie duplicata.
+
+FILE: docs/FREE_HISTORICAL_DATA_SOURCE_MATRIX.md
+SHA256: b90bb6a20b0e4554f88aeeb254469ecabbe206cb9fa465daae3fe12798528ac1
+38: 6. **Gap repair:** tentare il recupero solo da una fonte che abbia realmente il periodo mancante; registrare il cambio di provider. Non unire fonti come se fossero una serie omogenea.
+50: - test OHLCV, timestamp, timezone, sessioni, duplicati e gap.
+
+FILE: docs/MARKET_DATA_HISTORY_STANDARD.md
+SHA256: 992788718b1b119e77a63fa290cc704773df516680ca63cb7f8c955266657909
+37: 5. Il foglio Copertura calcola cadenza mediana, gap massimo e numero di intervalli oltre 10 minuti; una serie nominalmente 5m con gap superiori a 10 minuti viene segnalata GAP_5M_RILEVATO.
+
+FILE: docs/MRC_KNOWLEDGE_MEGA_SCHEMA.md
+SHA256: 318037faf80d6e1f1894773696cad37eefcc2f33ef46f941d064b1fc9873cb3a
+26:     gaps_conflicts/YYYY/MM/DD/part-<run_id>.jsonl.gz
+44: | `record_type` | OBSERVATION, FEATURE, EVENT, GAP, CONFLICT, DECISION |
+79: ### GAP / CONFLICT
+178: 4. Se una fonte è assente, inaccessibile o non qualificata, registrare GAP/UNAVAILABLE e proseguire con le altre fonti compatibili.
+
+FILE: docs/MRC_MASTER_ARCHITECTURE_AND_OPERATIONS.md
+SHA256: 0a4c91e7b076a4a9ee7ed7316e481070b0364e885beb6b29257103dd11015873
+74: Uso previsto: distribuzioni storiche, trend, volatilità, gap, range, stagionalità, frattali/analogie, frequenze condizionate, livelli e probabilità empiriche con denominatori espliciti.
+79: - Non assumere copertura uniforme: produrre inventario per ticker, ISIN/listing, timeframe, intervallo date, righe, gap e fonte.
+84: Uso previsto: sequenze, accelerazioni/rallentamenti, volumi, rotture e falsi breakout, gap closure, recuperi, ritracciamenti, test di supporti/resistenze, fasce orarie e sviluppo intraday di strutture Daily.
+101: 3. Fallback soltanto se la fonte primaria manca o presenta un gap documentato; la seconda fonte è un'osservazione distinta, non una sostituzione silenziosa.
+108: - copertura, gap, duplicati, qualità, motivo di esclusione e versione parser.
+330: | MRC-004 | Audit read-only FRATTAB M5, inclusi JSONL.GZ e timestamp_utc | OPEN | file inventory, parsing, mapping ISIN/MIC, gap, hash |
+383: La base MRC_KNOWLEDGE organizza record tipizzati: OBSERVATION, FEATURE, EVENT, GAP, CONFLICT e DECISION. Ogni risultato derivato conserva input record IDs/hash, parser o algoritmo/versione, valid_time, known_at, ingested_at, qualità, comple
+421: - Fonti assenti/inaccessibili/non qualificate: GAP/UNAVAILABLE esplicito; le altre fonti compatibili continuano a essere utilizzate.
+488: - Reader indisponibile o record non interpretabile produce GAP/UNAVAILABLE/CONFLICT, non dati sintetici.
+550: 5. Le directory mancanti nei path testati sono GAP di inventario, non prova dell'assenza assoluta di quelle fonti da ogni area MEGA.
+
+FILE: docs/MRC_SHADOW_SCANNER_OUTCOMES.md
+SHA256: 919045fcce6030c5ac142532758f248c007ffc49ae1cbec247eba7eab19ce421
+21: 7. \`GAP_FAKE\`
+71: La prima cartella concreta è `data/scanners/CANDLE/`; lo stesso contratto è predisposto per GAP, FAKE, VOLUME, CLOUD, BANDS, LONG, SHORT e TREND. Ogni scanner mantiene eventi, outcome, snapshot statistici e manifest separati. Gli aggregati 
+103: 3. **Dettaglio diagnostico** — campo opzionale `outcome_detail`, specifico del fenomeno: ad esempio `FALSE_BREAKOUT`, `FAILED_CONTINUATION`, `NO_FOLLOW_THROUGH`, `EXHAUSTION`, `PARTIAL_CONFIRMATION`, `GAP_PARTIAL_FILL`, `GAP_FILLED`, `GAP_I
+125: GAP mantiene inoltre un ciclo di vita proprio (aperto, in avvicinamento, parzialmente riempito, riempito, invalidato, scaduto/non valutabile). Il riempimento è un fatto descrittivo; la sua valenza direzionale deve essere valutata separatame
+132: - `FALSE_BREAKOUT` può descrivere una rottura che il mercato ha successivamente negato, se la regola FAKE/GAP/TREND lo definisce e lo verifica;
+174: Le classi comuni descrivono la risposta del mercato: `CONFIRMATION`, `CONTRADICTION`, `NEUTRAL`, `AMBIGUOUS`, `PENDING`, `UNAVAILABLE`, `NOT_EVALUABLE`, `ERROR`. Il dettaglio specialistico (ad esempio `FALSE_BREAKOUT`, `FAILED_CONTINUATION`
+184: - trend/struttura, ampiezza, gap e distanza da livelli rilevanti;
+
+FILE: docs/PR84_FUNCTIONAL_SPEC.md
+SHA256: 173a31906a7707b83d67b44ef833051cb392ada4ae78e06fafd4bcb7b8cd997a
+62: - GAP analysis: session opening gaps and three-candle Fair Value Gaps, direction, upper/lower boundaries, size, distance from price, and mitigation/absorption state.
+75: - **GAP chart:** render only when one or more relevant session-gap/FVG zones exist. Show zones above/below price, boundaries, distance and mitigation state. Do not emit an empty or misleading chart.
+88: - A relevant nearby FVG/session gap or a material change in its mitigation state.
+134: 3. GAP and pattern charts are omitted when there is no relevant qualifying content.
+154: - Treating EMA, RSI, MACD, a pattern, a GAP or a breakout in isolation as a guaranteed trading instruction.
+
+FILE: docs/PREMIUM_HISTORICAL_COVERAGE_POLICY.md
+SHA256: 99a300cb9da0356bf473a6a86bd1b6805c0c60423abd634f8241e8ea0465ddb3
+53: 6. Il recupero dei gap è consentito solo da una fonte che fornisca davvero il periodo mancante e con diritti d'uso verificati. In caso contrario il gap resta esplicito.
+60: - stato: `NOT_STARTED`, `COLLECTING`, `PARTIAL`, `GAP_DETECTED`, `SOURCE_LIMITED`, `BLOCKED_RIGHTS`, `VERIFIED_COMPLETE`;
+64: - gap massimo, gap rilevati e sessioni mancanti;
+90: 4. la raccolta incrementale continua senza duplicati e con monitoraggio dei gap;
+
+FILE: docs/PREMIUM_US_TREND_SELECTION.md
+SHA256: 2542340f58b0d18ba865c2f950aadc9458603de909620305ab90783e0be6cc2a
+50: 1. **Pre-screen multi-scanner:** usare /TOP per aggregare i risultati reali delle famiglie /LONG, /SHORT, /trend, /CANDELE e /frattale; /fake e /gap sono controlli complementari. /TOP resta cross-market, quindi non va interpretato come clas
+
+FILE: docs/SCANNER_EVIDENCE_ACCEPTANCE_SPEC.md
+SHA256: 4e325a6227de7821541bd7a07a288e39111bfa2109978aadd75b7c29840d5114
+189: | Struttura | gap vs close precedente | percent |
+315: ## 8. Gap rispetto al codice attuale in PR #79
+
+FILE: market_fabric_v2/storage_schema.py
+SHA256: 3751064928c45bc2a0b2ed986a222747d87312e30055b46707438f5df491cf16
+281:                 ('TREND','LONG','SHORT','GAP','FAKE','VOLUME','CANDLE','CLOUD','BANDS')),
+299:                 ('TREND','LONG','SHORT','GAP','FAKE','VOLUME','CANDLE','CLOUD','BANDS')),
+
+FILE: tests/test_bnp_gap_quotes.py
+SHA256: afe45932a4bfae4888c3444f8c797d2085951c99c279a12ce6c372bdca66e500
+4: from bnp_gap_quotes import collect_fresh_quotes, apply_quotes
+47: def test_bnp_overlay_updates_spot_and_gap_distance_without_changing_gap_levels():
+49:         "symbol": "ENI.MI", "gap_side": "UP", "fill_price": 24.0,
+50:         "gap_open": 24.8, "price": 24.4, "distance_pct": 1.67,
+60:     assert result["gap_open"] == 24.8
+65: def test_bnp_price_that_has_filled_gap_removes_candidate():
+67:         "symbol": "ENI.MI", "gap_side": "UP", "fill_price": 24.0,
+68:         "gap_open": 24.8, "price": 24.4, "distance_pct": 1.67,
+
+FILE: tests/test_chart_branding.py
+SHA256: 9c64e7db53ff35e4e5a16f42861b41f532134a992184c3c62d1baf23dd5c6273
+54:         "gap_scanner.py": "[.075, .245, .87, .538]",
+
+FILE: tests/test_crypto_shadow_monitor.py
+SHA256: d79c5dc55e672c2f10b5c0af8a423078e0bd7ca789d58a723be8f81e759a7245
+49: def test_intraday_gap_is_non_blocking_for_all_symbols():
+62:     assert "session_gap" in result and "volume_ratio" in result
+
+FILE: tests/test_gap_scanner.py
+SHA256: bee8a31b60cff508132e4d5a8949510bb5680997b5036df0f1e5328d997dc408
+9: def sample_daily(gap_side="UP", filled=False):
+20:     if gap_side == "UP":
+33: def sample_intraday(gap_side="UP", approaching=True):
+35:     if gap_side == "UP":
+45: def test_detects_unfilled_up_gap_and_gap_down():
+46:     up = gap_scanner._gap_candidates(sample_daily("UP"))
+47:     down = gap_scanner._gap_candidates(sample_daily("DOWN"))
+48:     assert up and up[-1]["gap_side"] == "UP"
+49:     assert down and down[-1]["gap_side"] == "DOWN"
+50:     assert up[-1]["fill_price"] < up[-1]["gap_open"]
+51:     assert down[-1]["fill_price"] > down[-1]["gap_open"]
+54: def test_ignores_gaps_already_filled():
+55:     assert gap_scanner._gap_candidates(sample_daily("UP", filled=True)) == []
+56:     assert gap_scanner._gap_candidates(sample_daily("DOWN", filled=True)) == []
+59: def test_reports_older_open_gap_when_price_approaching():
+68:     candidates = gap_scanner._gap_candidates(daily)
+69:     item = gap_scanner._approach("XYZ", daily, sample_intraday("UP", True), candidates)
+71:     assert item["gap_side"] == "UP"
+76:     assert gap_scanner._approach("XYZ", daily, sample_intraday("UP", False), candidates) is None
+78: def test_gap_down_approach_is_measured_in_opposite_direction():
+80:     candidates = gap_scanner._gap_candidates(daily)
+81:     item = gap_scanner._approach("XYZ", daily, sample_intraday("DOWN", True), candidates)
+83:     assert item["gap_side"] == "DOWN"
+100:     assert gap_scanner.load_universe(path) == ["AAA.MI", "BBB", "CCC"]
+103: def test_gap_chart_is_created_as_png(tmp_path):
+105:     item = gap_scanner._approach("XYZ", daily, sample_intraday("UP", True), gap_scanner._gap_candidates(daily))
+106:     path = tmp_path / "gap.png"
+107:     assert gap_scanner.plot_gap_chart([item], str(path)) == str(path)
+112: def test_reports_new_unfilled_gap_even_before_price_turns_toward_fill():
+114:     candidates = gap_scanner._gap_candidates(daily)
+115:     item = gap_scanner._approach("XYZ", daily, sample_intraday("UP", False), candidates)
+117:     assert item["is_new_gap"] is True
+118:     assert item["status"] == "NUOVO GAP — ANCORA APERTO"
+123: def test_scan_fetches_intraday_only_after_daily_gap_filter(monkeypatch):
+125:     no_gap = sample_daily("UP")
+
+FILE: tests/test_m15_scanner_replay.py
+SHA256: 2b1253bc4f2fb290a047e40d3207ecae556167ecf96d5b8b5b6b47d668908c01
+28: def test_gap_is_not_run_without_session_calendar():
+32:     assert out["scanner_counts"]["GAP"]["NOT_RUN"]>0
+50: def test_verified_remote_manifest_replays_local_bytes_and_marks_gap_not_run(tmp_path):
+75:     assert out["gap_not_run_listings"]==["MF1"]
+
+FILE: tests/test_market_history_workbook.py
+SHA256: e077fb9b42cb811d61ff7483a7c7841d79991fc89a3502aecfb249f6b3a38e80
+74:     assert aaa_coverage[9] == "GAP_5M_RILEVATO"
+
+FILE: tests/test_monitor_gap_direction.py
+SHA256: 6b5df9aa873881a395bbc3e686ac3f292b675fe60275ce278e80740cf6bd3da8
+8: class SessionGapDirectionTests(unittest.TestCase):
+9:     def test_session_gap_does_not_overwrite_ema_majority_direction(self):
+29:         self.assertEqual(report["session_gap"]["direction"], "DOWN")
+
+FILE: tests/test_mrc_olistica.py
+SHA256: 16365ab2812e2298568e6e471d70bbb22cfab45840238fa2f696656aab574a71
+36:             "GAP", "VOLUME", "FRATTALI", "FAKE", "MA_CROSS"} == set(SCANNER_FAMILIES)
+72:         make_scanner_observation("GAP", event("GAP", "2")),
+101:     later_source = event("GAP", "later")
+103:     later = make_scanner_observation("GAP", later_source)
+
+FILE: tests/test_mrc_shadow.py
+SHA256: 78b8040c132f91f87d24f166e76bdc89f74b928835251dcc6b77e4ae57281348
+71:                     make_observation(obs("GAP_FAKE"))]
+82:     assert report["by_scanner"]["GAP_FAKE"]["failure_rate_pct"] == 100
+
+FILE: tests/test_scanner_ledger.py
+SHA256: 283576a0b53eccbdf9a4dae802ec1cdf783aafa0ed4ef885d733ed3d09e7f61d
+27:     a=scanner_paths(tmp_path,"CANDLE"); b=scanner_paths(tmp_path,"GAP")
+
+FILE: tests/test_technical_analysis.py
+SHA256: 0a6d70e213276aecdcd7e9f9377a094772f1c51543975e3afc7417401986c78f
+53: def test_projection_price_axis_has_ten_inner_ticks_per_major_gap():
+
+FILE: DISCOVERY_1H/ARCHITETTURA.TXT
+SHA256: 03f491fdc46dde058545ad23d3b4133a930138ee86ce167108b6ba4cd5c0ddcc
+198:   freschezza e gap;
+
+FILE: DISCOVERY_1H/MANCONF.TXT
+SHA256: d3b7e288acf89184793d7e94edd4cc2f6d0850ef75f21118969179729a3a47c9
+11: Intercettare scarti di prezzo (gap) e spike di volume su azioni italiane
+443: Gap/window e Tasuki solo se il gap è realmente osservabile nel mercato/timeframe.
+
+FILE: DISCOVERY_1H/README.md
+SHA256: a4cbfdfaf3ea6e542dfdb63d5fd62c2d3a0bfa4decd4b3ce76d4c03a1f092a49
+29: Daily/1H forniscono lo storico; M1 è la granularità intraday operativa canonica. 5m/1h possono essere derivati da M1 quando necessari a uno scanner; 60m/4h da dati orari e Weekly dal Daily quando richiesto. Barre chiuse, sessioni, calendari
+
+FILE: DISCOVERY_1H/bnp_gap_quotes.py
+SHA256: 02ee7b0efef2d25a46cbeb077e0b3730868dfa83793d8e0e5dc29a9219ab97e8
+1: """Fresh BNP indicative spot overlay for /gap; never substitutes for OHLC history."""
+113:     """Overlay fresh BNP spot prices on Yahoo-derived gap structure; drop already-filled gaps."""
+122:             if (item["gap_side"] == "UP" and price <= fill) or (item["gap_side"] == "DOWN" and price >= fill):
+127:             item["distance_pct"] = ((price / fill - 1) * 100 if item["gap_side"] == "UP"
+
+FILE: DISCOVERY_1H/gap_scanner.py
+SHA256: 33e2f128bdbc9d983cca56f71b92bff24ac3335e8cee8cf83e03e398ca80d63b
+1: """Gap scanner: detect unfilled opening gaps and price approaches to gap-fill levels.
+5: with a recent, still-open gap. A gap is an observation, not a directional trade signal.
+24: MIN_GAP_PCT = 0.8
+57: def _gap_candidates(daily, lookback=LOOKBACK_SESSIONS, min_gap_pct=MIN_GAP_PCT):
+58:     """Return recent unfilled gaps; a later touch of the prior close means filled."""
+73:         gap_open = float(d["Open"].iloc[i])
+74:         if prev_close <= 0 or gap_open <= 0:
+76:         gap_pct = (gap_open / prev_close - 1.0) * 100.0
+77:         threshold = max(float(min_gap_pct), (atr / prev_close * 100.0) * 0.30)
+78:         if abs(gap_pct) < threshold:
+80:         side = "UP" if gap_pct > 0 else "DOWN"
+81:         # A gap is filled once a subsequent session trades back to the prior close.
+87:             "gap_side": side,
+88:             "gap_pct": float(gap_pct),
+89:             "gap_open": gap_open,
+91:             "gap_date": pd.Timestamp(d.index[i]).isoformat(),
+93:             "gap_low": min(prev_close, gap_open),
+94:             "gap_high": max(prev_close, gap_open),
+113:     for gap in candidates:
+114:         fill = float(gap["fill_price"])
+115:         if gap["gap_side"] == "UP":
+125:         is_new_gap = int(gap.get("age_sessions", 99)) == 0
+126:         if distance > max_approach_pct and not is_new_gap:
+128:         if not moving_toward and distance > IMMINENT_PCT and not is_new_gap:
+130:         item = dict(gap)
+139:             "status": ("NUOVO GAP — ANCORA APERTO" if is_new_gap else "QUASI COMPLETATO" if distance <= IMMINENT_PCT else "IN AVVICINAMENTO"),
+140:             "is_new_gap": is_new_gap,
+145:     # Prefer the nearest unfilled level, then the most recent gap.
+156:     candidates = _gap_candidates(daily)
+165: def _premarket_candidate(symbol, daily, extended, now=None, min_gap_pct=MIN_GAP_PCT):
+166:     """Return an indicative US pre-market gap, never an official opening gap."""
+198:     if abs(pct) < float(min_gap_pct):
+205:         "symbol": symbol, "gap_side": side, "gap_pct": float(pct),
+206:         "gap_open": price, "fill_price": previous_close,
+207:         "gap_date": now_et.date().isoformat(), "age_sessions": 0,
+
+FILE: DISCOVERY_1H/indicator_scanners.py
+SHA256: 82265639efd0a7d19927209d9c0c8d9c55f4917b1ddd75d92f28d0888d2e7725
+104:     line_gap=t-k
+105:     gap=abs(line_gap)/max(abs(c),1e-12)*100
+141:       f"Scarto Tenkan−Kijun {line_gap:+.2f} ({line_gap/max(abs(c),1e-12)*100:+.2f}% del prezzo): è un divario di momentum, NON un target né una previsione di movimento della stessa percentuale. "
+
+FILE: DISCOVERY_1H/m15_pipeline_adapters.py
+SHA256: 938b10135dc74ddb6a3568811217163d6b914808521985053b8fa1f33ffda8e5
+26:     ("CANDLE","VOLUME","CLOUD","BANDS","GAP","FAKE","LONG","SHORT","TREND")}
+303:         # GAP is explicitly NOT_RUN when certified exchange-session IDs are absent.
+
+FILE: DISCOVERY_1H/m15_scanner_replay.py
+SHA256: 0b4537388ddda082092b37d143724d0f6052136eafbc74a777cd61b9a96fed61
+15: SCANNER_IDS=("TREND","LONG","SHORT","GAP","FAKE","VOLUME","CANDLE","CLOUD","BANDS")
+78:     elif scanner=="GAP":
+95:             unfilled=bool(row.Low>prev_close) if side=="UP" else bool(row.High<prev_close)
+96:             if unfilled:
+97:                 emit("SESSION_GAP_UNFILLED","LONG" if side=="UP" else "SHORT",
+98:                      gap_side=side,gap_pct=pct,prior_session_close=prev_close,
+167:             "gap_min_pct":0.8,"gap_atr_fraction":0.30,"fake_range_bars":12,
+184:             minimum={"CANDLE":20,"VOLUME":21,"FAKE":13,"GAP":2,"BANDS":21,"CLOUD":79,"LONG":101,"SHORT":101,"TREND":101}[scanner]
+187:             if scanner=="GAP" and ("Session_Id" not in prefix.columns or pd.isna(prefix["Session_Id"].iloc[-1])):
+353:         "gap_not_run_listings":[x["canonical_listing_id"] for x in reports if x["scanner_counts"]["GAP"]["NOT_RUN"]>0],
+
+FILE: DISCOVERY_1H/market_history_workbook.py
+SHA256: f270c3c9ac0ab1ea32b743d8af604eeea47062ce34c90762b9c2d8783e72d564
+376:         gaps = [
+380:         cadence = round(median(gaps), 2) if gaps else None
+381:         max_gap = round(max(gaps), 2) if gaps else None
+382:         gaps_over_10m = sum(gap > 10 for gap in gaps)
+384:             status = "GAP_5M_RILEVATO" if gaps_over_10m else ("OK" if len(parsed_times) > 1 else "DATI_INSUFFICIENTI")
+399:             "gap_massimo_minuti": max_gap,
+400:             "intervalli_oltre_10m": gaps_over_10m,
+406:         ["ticker", "intervallo", "fonte", "osservazioni", "prima_osservazione", "ultima_osservazione", "cadenza_mediana_minuti", "gap_massimo_minuti", "intervalli_oltre_10m", "stato_copertura", "qualita"],
+
+FILE: DISCOVERY_1H/mrc_olistica.py
+SHA256: 78b8bea85ed954a40c6def3992262ec2c8d61c37871f0a02b98d7faab2eccd59
+24:     "GAP", "VOLUME", "FRATTALI", "FAKE", "MA_CROSS",
+
+FILE: DISCOVERY_1H/mrc_shadow.py
+SHA256: 638ab315fe04895c546d8c683e5f10ee019a0f4d2b282198239473f501b31a2f
+22: CANDLE_PRIORITY = ("CANDLE", "FRATTALI", "LONG", "SHORT", "TREND", "BANDS_CLOUD", "GAP_FAKE")
+
+FILE: DISCOVERY_1H/projections.py
+SHA256: 5b37278be956377b89803646e66d1c815913c9bb4b87999e008dd6be1d166696
+78:       "Confidenza non qualificabile come alta: due mesi e dati daily non bastano per una previsione certa; news, gap e volatilità possono invalidarla.")
+
+FILE: DISCOVERY_1H/scanner_ledger.py
+SHA256: 1ee4d787c512e55a9d644beb7aeb2f950db8d71c3c10128c65a4f15fb7cdbe3e
+15: SCANNERS = {"CANDLE", "TREND", "LONG", "SHORT", "BANDS", "CLOUD", "GAP", "VOLUME", "FRATTALI", "FAKE", "MA_CROSS"}
+
+FILE: DISCOVERY_1H/scanner_outcome_taxonomy.py
+SHA256: ed34d2c22753069391fe2727778a0d4916da1cf9f18c420746ae23413a577e7e
+47:     "GAP_OPEN",
+48:     "GAP_APPROACHING",
+49:     "GAP_PARTIAL_FILL",
+50:     "GAP_FILLED",
+51:     "GAP_INVALIDATED",
+52:     "GAP_EXPIRED",
+
+FILE: DISCOVERY_1H/telegram_bot.py
+SHA256: b90118fc4f8f652d960c5bb1461026fbd8cdc15c442859f7cd28fdfb01f5b37d
+161: async def gap_cmd(update:Update,context:ContextTypes.DEFAULT_TYPE):
+162:     await _track_usage("gap")
+163:     msg=await update.effective_message.reply_text("⏳ Ricerca gap up/down e livelli ancora aperti su Italia, Mid Cap e USA…")
+166:         from gap_scanner import scan,format_report,plot_gap_chart,cleanup_chart,_gap_operational_note
+173:                 chart=await asyncio.to_thread(plot_gap_chart,[item])
+176:                 caption=(f"{item['symbol']} · GAP {item['gap_side']} {item['gap_pct']:+.2f}%\n"
+177:                          f"{_gap_operational_note(item)}")
+181:                 logging.warning("GAP PNG unavailable for %s: %s",item.get("symbol","?"),type(chart_exc).__name__)
+186:         logging.exception("gap scan failed")
+187:         await msg.edit_text("Scansione GAP non completata: feed insufficienti o errore tecnico. Nessun gap o prezzo viene inventato.")
+562:           "/gap — gap up/down recenti ancora aperti e titoli vicini al riempimento, con PNG\n"
+571:           "/storico_eventi [CATEGORIA] [filtri] — riepilogo storico append-only di GAP, Ichimoku, breakout e pattern")
+595:                         "Filtro non valido. Usa categoria=GAP, listino=FTSE_MIB, "
+605:                     "Uso: /storico_eventi [GAP|ICHIMOKU|BREAKOUT|PATTERN] "
+655:         gap_item=None
+656:         gap_check_ok=False
+658:             from gap_scanner import analyze_symbol
+659:             gap_item=await asyncio.to_thread(analyze_symbol,ticker)
+660:             gap_check_ok=True
+661:         except Exception as gap_exc:
+662:             logging.warning("analysis gap overlay unavailable for %s: %s",ticker,type(gap_exc).__name__)
+697:         if gap_item:
+698:             gap_label="GAP UP" if gap_item["gap_side"]=="UP" else "GAP DOWN"
+699:             lines += ["", "*Gap aperto / possibile riempimento*",
+700:                 f"• {gap_label} {gap_item['gap_pct']:+.2f}% del {gap_item['gap_date'][:10]}",
+701:                 f"• Apertura: {gap_item['gap_open']:.3f} | livello di riempimento: {gap_item['fill_price']:.3f}",
+702:                 f"• Prezzo ultimo 1h chiuso: {gap_item['price']:.3f} | distanza dal riempimento: {gap_item['distance_pct']:.2f}%",
+703:                 f"• {gap_item['status']} — variazione recente 1h {gap_item['recent_change_pct']:+.2f}%",
+704:                 "• Il gap può restare aperto: non è un segnale automatico LONG/SHORT."]
+705:         elif gap_check_ok:
+706:             lines += ["", "*Gap aperto*", "Nessun gap recente ancora aperto o in avvicinamento al livello di riempimento."]
+708:             lines += ["", "*Gap aperto*", "Verifica gap non disponibile per dati insufficienti; l'assenza di un risultato non significa che non esistano gap."]
+759:         if gap_item:
+761:                 from gap_scanner import plot_gap_chart,cleanup_chart
+762:                 gap_chart=await asyncio.to_thread(plot_gap_chart,[gap_item],None,f"{report['symbol']} — gap aperto")
+
+FILE: DISCOVERY_1H/trend_chart.py
+SHA256: ee98a864b4650e4ecfedeaec56f4b3dbd5502355269a4473f0a5b4dc65d65f5b
+89:     # Like /gap, make the distance zone itself visible, not just its boundary.
+
+FILE: DISCOVERY_1H/business_visual_style.py
+SHA256: bdc1296775ba3a1cfd428e5fe3fb35b65ec795ab21941bdb59969cb72f3388d2
+116:     gap=5,
+141:         x + dot_radius * 2 + gap,
+
+FILE: DISCOVERY_1H/business_structure_engine.py
+SHA256: 3b7652df0deaba538e97bd206f7b0a10564ec3d1fb8419d16ed88cb85fd5f083
+195:     relative_slope_gap = (
+200:     if abs(change) <= 8.0 and relative_slope_gap <= 0.12:
+206:     if relative_slope_gap > 0.12:
+
+FILE: DISCOVERY_1H/business_pose_scoring.py
+SHA256: 8963e0ba7d77104c4c7edc90de6b275d782a6a23795eb3853cff487934c4dce8
+38:     "Gap",
+77:     "Gap": 1.0,
+
+FILE: DISCOVERY_1H/.circleci/config.yml
+SHA256: 3adef0497b41079d23c22e02ffd17fe6e7dfb63c2760f054dbb7d95289739e7e
+22:           command: python -m pytest -q tests/test_crypto_shadow_monitor.py tests/test_crypto_shadow_discovery.py tests/test_monitor_gap_direction.py tests/test_telegram_discovery.py tests/test_instrument_presentation.py
+
+FILE: DISCOVERY_1H/config/premium_us_trend.yaml
+SHA256: 6cc348d02b89ce870fe58f96b50cdecf865e7926c86f6b3c9dd16cfd11ecec68
+92:     - "/gap"
+
+FILE: DISCOVERY_1H/crypto_shadow/monitor.py
+SHA256: 3c41107636ccef7b452864c3a537267388ba64237a5e820a2a248da4b1b46f3d
+51:     # Le discontinuita M5 non bloccano la validazione: i gap di mercato
+92:     # Three-bar Fair Value Gaps (FVG), nearest zones only.
+103:     # Session opening gap relative to prior session close; Italy timestamps mapped to Rome.
+105:     day=pd.Series(idx.date,index=f.index); today=day.iloc[-1]; td=f[day==today]; prev=f[day<today]; gap=None
+107:         pc=float(prev.close.iloc[-1]); so=float(td.open.iloc[0]); gap_direction="UP" if so>pc else "DOWN" if so<pc else "NONE"; status="NONE" if gap_direction=="NONE" else "OPEN" if (gap_direction=="UP" and price>=so) or (gap_direction=="DO
+118:     "momentum":momentum,"breakout":breakout,"nearest_fvg":sorted(open_z,key=lambda z:z["distance_pct"])[:3],"session_gap":gap,"warnings":warnings,
+152:         if r["session_gap"]: lines.append(f"Gap sessione: {r['session_gap']['direction']} {r['session_gap']['size_pct']:+.2f}% · {r['session_gap']['status']}")
+
+FILE: DISCOVERY_1H/docs/CRYPTO_SHADOW_MONITOR.md
+SHA256: 06a37d0fb3ca9a8c173f76e885f88eccf55cc4fc2bdade434acf0d36b80923e1
+22: - Supporting context: RSI(14), MACD(12,26,9), ATR(14), relative volume, prior 32-bar support/resistance, breakout/breakdown proximity, three-candle Fair Value Gaps and current-session opening gap where identifiable.
+31: - Telegram output: {"telegram":true}; requires SCANNER_TELEGRAM_ENABLED=true plus TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID. It sends a digest with direction/votes, RSI/MACD, volume ratio, nearest breakout levels, nearest FVG, session gap, wa
+
+FILE: DISCOVERY_1H/docs/DATA_UNIVERSE_POLICY.md
+SHA256: 87c818b5848737f51afa7595e91c60a419f86e44d042412aa153129e89500fb5
+25: - Un solo provider primario per ciascuna serie mercato/timeframe. Un secondo provider è ammesso solo per un gap o caso limite documentato, come fallback esplicito o controllo indipendente; non deve generare una seconda serie duplicata.
+
+FILE: DISCOVERY_1H/docs/FREE_HISTORICAL_DATA_SOURCE_MATRIX.md
+SHA256: b90bb6a20b0e4554f88aeeb254469ecabbe206cb9fa465daae3fe12798528ac1
+38: 6. **Gap repair:** tentare il recupero solo da una fonte che abbia realmente il periodo mancante; registrare il cambio di provider. Non unire fonti come se fossero una serie omogenea.
+50: - test OHLCV, timestamp, timezone, sessioni, duplicati e gap.
+
+FILE: DISCOVERY_1H/docs/MARKET_DATA_HISTORY_STANDARD.md
+SHA256: 992788718b1b119e77a63fa290cc704773df516680ca63cb7f8c955266657909
+37: 5. Il foglio Copertura calcola cadenza mediana, gap massimo e numero di intervalli oltre 10 minuti; una serie nominalmente 5m con gap superiori a 10 minuti viene segnalata GAP_5M_RILEVATO.
+
+FILE: DISCOVERY_1H/docs/MRC_KNOWLEDGE_MEGA_SCHEMA.md
+SHA256: 318037faf80d6e1f1894773696cad37eefcc2f33ef46f941d064b1fc9873cb3a
+26:     gaps_conflicts/YYYY/MM/DD/part-<run_id>.jsonl.gz
+44: | `record_type` | OBSERVATION, FEATURE, EVENT, GAP, CONFLICT, DECISION |
+79: ### GAP / CONFLICT
+178: 4. Se una fonte è assente, inaccessibile o non qualificata, registrare GAP/UNAVAILABLE e proseguire con le altre fonti compatibili.
+
+FILE: DISCOVERY_1H/docs/MRC_MASTER_ARCHITECTURE_AND_OPERATIONS.md
+SHA256: 0a4c91e7b076a4a9ee7ed7316e481070b0364e885beb6b29257103dd11015873
+74: Uso previsto: distribuzioni storiche, trend, volatilità, gap, range, stagionalità, frattali/analogie, frequenze condizionate, livelli e probabilità empiriche con denominatori espliciti.
+79: - Non assumere copertura uniforme: produrre inventario per ticker, ISIN/listing, timeframe, intervallo date, righe, gap e fonte.
+84: Uso previsto: sequenze, accelerazioni/rallentamenti, volumi, rotture e falsi breakout, gap closure, recuperi, ritracciamenti, test di supporti/resistenze, fasce orarie e sviluppo intraday di strutture Daily.
+101: 3. Fallback soltanto se la fonte primaria manca o presenta un gap documentato; la seconda fonte è un'osservazione distinta, non una sostituzione silenziosa.
+108: - copertura, gap, duplicati, qualità, motivo di esclusione e versione parser.
+330: | MRC-004 | Audit read-only FRATTAB M5, inclusi JSONL.GZ e timestamp_utc | OPEN | file inventory, parsing, mapping ISIN/MIC, gap, hash |
+383: La base MRC_KNOWLEDGE organizza record tipizzati: OBSERVATION, FEATURE, EVENT, GAP, CONFLICT e DECISION. Ogni risultato derivato conserva input record IDs/hash, parser o algoritmo/versione, valid_time, known_at, ingested_at, qualità, comple
+421: - Fonti assenti/inaccessibili/non qualificate: GAP/UNAVAILABLE esplicito; le altre fonti compatibili continuano a essere utilizzate.
+488: - Reader indisponibile o record non interpretabile produce GAP/UNAVAILABLE/CONFLICT, non dati sintetici.
+550: 5. Le directory mancanti nei path testati sono GAP di inventario, non prova dell'assenza assoluta di quelle fonti da ogni area MEGA.
+
+FILE: DISCOVERY_1H/docs/MRC_SHADOW_SCANNER_OUTCOMES.md
+SHA256: 919045fcce6030c5ac142532758f248c007ffc49ae1cbec247eba7eab19ce421
+21: 7. \`GAP_FAKE\`
+71: La prima cartella concreta è `data/scanners/CANDLE/`; lo stesso contratto è predisposto per GAP, FAKE, VOLUME, CLOUD, BANDS, LONG, SHORT e TREND. Ogni scanner mantiene eventi, outcome, snapshot statistici e manifest separati. Gli aggregati 
+103: 3. **Dettaglio diagnostico** — campo opzionale `outcome_detail`, specifico del fenomeno: ad esempio `FALSE_BREAKOUT`, `FAILED_CONTINUATION`, `NO_FOLLOW_THROUGH`, `EXHAUSTION`, `PARTIAL_CONFIRMATION`, `GAP_PARTIAL_FILL`, `GAP_FILLED`, `GAP_I
+125: GAP mantiene inoltre un ciclo di vita proprio (aperto, in avvicinamento, parzialmente riempito, riempito, invalidato, scaduto/non valutabile). Il riempimento è un fatto descrittivo; la sua valenza direzionale deve essere valutata separatame
+132: - `FALSE_BREAKOUT` può descrivere una rottura che il mercato ha successivamente negato, se la regola FAKE/GAP/TREND lo definisce e lo verifica;
+174: Le classi comuni descrivono la risposta del mercato: `CONFIRMATION`, `CONTRADICTION`, `NEUTRAL`, `AMBIGUOUS`, `PENDING`, `UNAVAILABLE`, `NOT_EVALUABLE`, `ERROR`. Il dettaglio specialistico (ad esempio `FALSE_BREAKOUT`, `FAILED_CONTINUATION`
+184: - trend/struttura, ampiezza, gap e distanza da livelli rilevanti;
+
+FILE: DISCOVERY_1H/docs/PR84_FUNCTIONAL_SPEC.md
+SHA256: 173a31906a7707b83d67b44ef833051cb392ada4ae78e06fafd4bcb7b8cd997a
+62: - GAP analysis: session opening gaps and three-candle Fair Value Gaps, direction, upper/lower boundaries, size, distance from price, and mitigation/absorption state.
+75: - **GAP chart:** render only when one or more relevant session-gap/FVG zones exist. Show zones above/below price, boundaries, distance and mitigation state. Do not emit an empty or misleading chart.
+88: - A relevant nearby FVG/session gap or a material change in its mitigation state.
+134: 3. GAP and pattern charts are omitted when there is no relevant qualifying content.
+154: - Treating EMA, RSI, MACD, a pattern, a GAP or a breakout in isolation as a guaranteed trading instruction.
+
+FILE: DISCOVERY_1H/docs/PREMIUM_HISTORICAL_COVERAGE_POLICY.md
+SHA256: 99a300cb9da0356bf473a6a86bd1b6805c0c60423abd634f8241e8ea0465ddb3
+53: 6. Il recupero dei gap è consentito solo da una fonte che fornisca davvero il periodo mancante e con diritti d'uso verificati. In caso contrario il gap resta esplicito.
+60: - stato: `NOT_STARTED`, `COLLECTING`, `PARTIAL`, `GAP_DETECTED`, `SOURCE_LIMITED`, `BLOCKED_RIGHTS`, `VERIFIED_COMPLETE`;
+64: - gap massimo, gap rilevati e sessioni mancanti;
+90: 4. la raccolta incrementale continua senza duplicati e con monitoraggio dei gap;
+
+FILE: DISCOVERY_1H/docs/PREMIUM_US_TREND_SELECTION.md
+SHA256: 2542340f58b0d18ba865c2f950aadc9458603de909620305ab90783e0be6cc2a
+50: 1. **Pre-screen multi-scanner:** usare /TOP per aggregare i risultati reali delle famiglie /LONG, /SHORT, /trend, /CANDELE e /frattale; /fake e /gap sono controlli complementari. /TOP resta cross-market, quindi non va interpretato come clas
+
+FILE: DISCOVERY_1H/docs/SCANNER_EVIDENCE_ACCEPTANCE_SPEC.md
+SHA256: 4e325a6227de7821541bd7a07a288e39111bfa2109978aadd75b7c29840d5114
+189: | Struttura | gap vs close precedente | percent |
+315: ## 8. Gap rispetto al codice attuale in PR #79
+
+FILE: DISCOVERY_1H/market_fabric_v2/storage_schema.py
+SHA256: 3751064928c45bc2a0b2ed986a222747d87312e30055b46707438f5df491cf16
+281:                 ('TREND','LONG','SHORT','GAP','FAKE','VOLUME','CANDLE','CLOUD','BANDS')),
+299:                 ('TREND','LONG','SHORT','GAP','FAKE','VOLUME','CANDLE','CLOUD','BANDS')),
+
+FILE: DISCOVERY_1H/tests/test_bnp_gap_quotes.py
+SHA256: afe45932a4bfae4888c3444f8c797d2085951c99c279a12ce6c372bdca66e500
+4: from bnp_gap_quotes import collect_fresh_quotes, apply_quotes
+47: def test_bnp_overlay_updates_spot_and_gap_distance_without_changing_gap_levels():
+49:         "symbol": "ENI.MI", "gap_side": "UP", "fill_price": 24.0,
+50:         "gap_open": 24.8, "price": 24.4, "distance_pct": 1.67,
+60:     assert result["gap_open"] == 24.8
+65: def test_bnp_price_that_has_filled_gap_removes_candidate():
+67:         "symbol": "ENI.MI", "gap_side": "UP", "fill_price": 24.0,
+68:         "gap_open": 24.8, "price": 24.4, "distance_pct": 1.67,
+
+FILE: DISCOVERY_1H/tests/test_chart_branding.py
+SHA256: 9c64e7db53ff35e4e5a16f42861b41f532134a992184c3c62d1baf23dd5c6273
+54:         "gap_scanner.py": "[.075, .245, .87, .538]",
+
+FILE: DISCOVERY_1H/tests/test_crypto_shadow_monitor.py
+SHA256: d79c5dc55e672c2f10b5c0af8a423078e0bd7ca789d58a723be8f81e759a7245
+49: def test_intraday_gap_is_non_blocking_for_all_symbols():
+62:     assert "session_gap" in result and "volume_ratio" in result
+
+FILE: DISCOVERY_1H/tests/test_gap_scanner.py
+SHA256: 9be3f312fcf51f1fec7ab14dba19ca5643f49019476ab57ac4fd717d44bc9fbf
+9: def sample_daily(gap_side="UP", filled=False):
+20:     if gap_side == "UP":
+33: def sample_intraday(gap_side="UP", approaching=True):
+35:     if gap_side == "UP":
+45: def test_detects_unfilled_up_gap_and_gap_down():
+46:     up = gap_scanner._gap_candidates(sample_daily("UP"))
+47:     down = gap_scanner._gap_candidates(sample_daily("DOWN"))
+48:     assert up and up[-1]["gap_side"] == "UP"
+49:     assert down and down[-1]["gap_side"] == "DOWN"
+50:     assert up[-1]["fill_price"] < up[-1]["gap_open"]
+51:     assert down[-1]["fill_price"] > down[-1]["gap_open"]
+54: def test_ignores_gaps_already_filled():
+55:     assert gap_scanner._gap_candidates(sample_daily("UP", filled=True)) == []
+56:     assert gap_scanner._gap_candidates(sample_daily("DOWN", filled=True)) == []
+59: def test_reports_older_open_gap_when_price_approaching():
+68:     candidates = gap_scanner._gap_candidates(daily)
+69:     item = gap_scanner._approach("XYZ", daily, sample_intraday("UP", True), candidates)
+71:     assert item["gap_side"] == "UP"
+76:     assert gap_scanner._approach("XYZ", daily, sample_intraday("UP", False), candidates) is None
+78: def test_gap_down_approach_is_measured_in_opposite_direction():
+80:     candidates = gap_scanner._gap_candidates(daily)
+81:     item = gap_scanner._approach("XYZ", daily, sample_intraday("DOWN", True), candidates)
+83:     assert item["gap_side"] == "DOWN"
+100:     assert gap_scanner.load_universe(path) == ["AAA.MI", "BBB", "CCC"]
+103: def test_gap_chart_is_created_as_png(tmp_path):
+105:     item = gap_scanner._approach("XYZ", daily, sample_intraday("UP", True), gap_scanner._gap_candidates(daily))
+106:     path = tmp_path / "gap.png"
+107:     assert gap_scanner.plot_gap_chart([item], str(path)) == str(path)
+112: def test_reports_new_unfilled_gap_even_before_price_turns_toward_fill():
+114:     candidates = gap_scanner._gap_candidates(daily)
+115:     item = gap_scanner._approach("XYZ", daily, sample_intraday("UP", False), candidates)
+117:     assert item["is_new_gap"] is True
+118:     assert item["status"] == "NUOVO GAP — ANCORA APERTO"
+123: def test_scan_fetches_intraday_only_after_daily_gap_filter(monkeypatch):
+125:     no_gap = sample_daily("UP")
+
+FILE: DISCOVERY_1H/tests/test_m15_scanner_replay.py
+SHA256: d5fa4effa5c5ef95cfcb7cc98ae9276e0df1ccad39c66e312edd4a02d325eff4
+28: def test_gap_is_not_run_without_session_calendar():
+32:     assert out["scanner_counts"]["GAP"]["NOT_RUN"]>0
+50: def test_verified_remote_manifest_replays_local_bytes_and_marks_gap_not_run(tmp_path):
+75:     assert out["gap_not_run_listings"]==["MF1"]
+
+FILE: DISCOVERY_1H/tests/test_market_history_workbook.py
+SHA256: e077fb9b42cb811d61ff7483a7c7841d79991fc89a3502aecfb249f6b3a38e80
+74:     assert aaa_coverage[9] == "GAP_5M_RILEVATO"
+
+FILE: DISCOVERY_1H/tests/test_monitor_gap_direction.py
+SHA256: 6b5df9aa873881a395bbc3e686ac3f292b675fe60275ce278e80740cf6bd3da8
+8: class SessionGapDirectionTests(unittest.TestCase):
+9:     def test_session_gap_does_not_overwrite_ema_majority_direction(self):
+29:         self.assertEqual(report["session_gap"]["direction"], "DOWN")
+
+FILE: DISCOVERY_1H/tests/test_mrc_olistica.py
+SHA256: 16365ab2812e2298568e6e471d70bbb22cfab45840238fa2f696656aab574a71
+36:             "GAP", "VOLUME", "FRATTALI", "FAKE", "MA_CROSS"} == set(SCANNER_FAMILIES)
+72:         make_scanner_observation("GAP", event("GAP", "2")),
+101:     later_source = event("GAP", "later")
+103:     later = make_scanner_observation("GAP", later_source)
+
+FILE: DISCOVERY_1H/tests/test_mrc_shadow.py
+SHA256: 78b8040c132f91f87d24f166e76bdc89f74b928835251dcc6b77e4ae57281348
+71:                     make_observation(obs("GAP_FAKE"))]
+82:     assert report["by_scanner"]["GAP_FAKE"]["failure_rate_pct"] == 100
+
+FILE: DISCOVERY_1H/tests/test_scanner_ledger.py
+SHA256: 283576a0b53eccbdf9a4dae802ec1cdf783aafa0ed4ef885d733ed3d09e7f61d
+27:     a=scanner_paths(tmp_path,"CANDLE"); b=scanner_paths(tmp_path,"GAP")
+
+FILE: DISCOVERY_1H/tests/test_technical_analysis.py
+SHA256: 0a6d70e213276aecdcd7e9f9377a094772f1c51543975e3afc7417401986c78f
+53: def test_projection_price_axis_has_ten_inner_ticks_per_major_gap():
+
+FILE: DISCOVERY_1H/rdx/audit/pre_install_20261228T173551Z.txt
+SHA256: a88f66ed51a96654d805b4a710fe2676ed8a540ebaee3c7d4f64938efade1c39
+216:  TABLE DELIVERIES  COLUMNS run_id,listing_id,observations,valid_returns,first_timestamp,last_timestamp,median_interval_seconds,gap_limit_seconds,large_gaps
+218:  TABLE RUNS  COLUMNS run_id,source_panel,source_panel_sha256,listings,observations,consumer_count,results_count,gap_multiplier,status,certification
+221:  TABLE DELIVERIES  COLUMNS run_id,listing_id,observations,valid_returns,first_timestamp,last_timestamp,median_interval_seconds,gap_limit_seconds,large_gaps
+223:  TABLE RUNS  COLUMNS run_id,source_panel,source_panel_sha256,listings,observations,consumer_count,results_count,gap_multiplier,status,certification
+226:  TABLE DELIVERIES  COLUMNS run_id,listing_id,observations,valid_returns,first_timestamp,last_timestamp,median_interval_seconds,gap_limit_seconds,large_gaps
+228:  TABLE RUNS  COLUMNS run_id,source_panel,source_panel_sha256,listings,observations,consumer_count,results_count,gap_multiplier,status,certification
+231:  TABLE DELIVERIES  COLUMNS run_id,listing_id,observations,valid_returns,first_timestamp,last_timestamp,median_interval_seconds,gap_limit_seconds,large_gaps
+233:  TABLE RUNS  COLUMNS run_id,source_panel,source_panel_sha256,listings,observations,consumer_count,results_count,gap_multiplier,status,certification
+236:  TABLE DELIVERIES  COLUMNS run_id,listing_id,observations,valid_returns,first_timestamp,last_timestamp,median_interval_seconds,gap_limit_seconds,large_gaps
+238:  TABLE RUNS  COLUMNS run_id,source_panel,source_panel_sha256,listings,observations,consumer_count,results_count,gap_multiplier,status,certification
+241:  TABLE DELIVERIES  COLUMNS run_id,listing_id,observations,valid_returns,first_timestamp,last_timestamp,median_interval_seconds,gap_limit_seconds,large_gaps
+243:  TABLE RUNS  COLUMNS run_id,source_panel,source_panel_sha256,listings,observations,consumer_count,results_count,gap_multiplier,status,certification
+1044: [PROVIDER_REF] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/gap_scanner.py: market_data_hub
+1059: [PROVIDER_REF] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/tests/test_gap_scanner.py: market_data_hub
+
+FILE: DISCOVERY_1H/media/videos/VIDEO_ARCHITECTURE.md
+SHA256: f08b1e4fb891dced154719556c2b073a6432b1c2188fde6bff0b8998517421f9
+114: La rassegna è condotta a turno dai personaggi: ciascuno presenta un motore di analisi realmente disponibile, spiega in linguaggio semplice cosa cerca e commenta il relativo output. /gap e /fake sono esempi iniziali di scanner da assegnare a
+161: - **/gap → /news:** per ogni ticker effettivamente restituito da /gap, invocare /news sul medesimo ticker. Elena riassume in italiano le notizie pertinenti, evidenzia eventuali catalizzatori e illustra possibili ripercussioni sul titolo, di
+171: 7. Registrare nel manifest ticker, scanner sorgente (/gap o /fake), comando associato (/news o /contesto), timestamp, fonti e stato di traduzione/validazione.
+173: **Prerequisito tecnico:** gli abbinamenti /gap→/news e /fake→/contesto sono regole narrative e di orchestrazione concordate. Prima di attivarli automaticamente, verificare che i quattro comandi siano effettivamente disponibili, che /news e 
+181: - Elena approfondisce esclusivamente i ticker selezionati dagli scanner iniziali: **/gap → /news** e **/fake → /contesto**.
+203: - Gli orari **10:01 (sessione europea)** e **15:01 (sessione USA)** non sono eliminati: restano slot riservati all'esecuzione/presentazione dei comandi `/gap` e `/fake`. Non indicano la chiusura della rassegna. Dopo i risultati, Elena svolg
+212: Per i segmenti narrativi dedicati a /gap e /fake, selezionare casualmente il presentatore tra **GIPO, IVO e FERNAN DALIO**. L'associazione con il quotidiano è fissa: GIPO/LeSòle24ore, IVO/PorcLeMonde, FERNAN DALIO/MdF. Evitare, se possibile
+235: Questa matrice si aggiunge ai ruoli già assegnati a Elena Aruttob, George Colombo e ai presentatori casuali GIPO, IVO e Fernan Dalio per `/gap` e `/fake`.
+255: ## 20. Regola temporale definitiva — slot /gap e /fake, passaggio di conduzione e chiusura
+260: - **10:01, sessione europea:** slot riservato ai comandi `/gap` e `/fake`.
+261: - **15:01, sessione USA:** slot riservato ai comandi `/gap` e `/fake`.
+266: - Elena Aruttob prende in carico i ticker effettivamente emersi dagli scanner: `/gap` → `/news` e `/fake` → `/contesto`.
+
+FILE: DISCOVERY_1H/media/videos/characters/CHARACTER_BIBLE.md
+SHA256: 731f49d915d2d207dff50cd3b98c8fca1db08306c77cb6cd8e2b7eee5e58b849
+41: - Elena cura /news e /contesto soltanto nella fase iniziale di negoziazione, quando vengono analizzati gli output di /gap e /fake.
+42: - Associa rigorosamente /gap → /news e /fake → /contesto, limitandosi agli stessi ticker e alla stessa sessione.
+51: ## Regola di assegnazione casuale dei presentatori /gap e /fake
+52: Nella fase iniziale, la presentazione narrativa di /gap e /fake viene assegnata con estrazione casuale tra **GIPO, IVO e FERNAN DALIO**. La scelta riguarda soltanto chi racconta il risultato, non la selezione dei ticker né i dati. Ogni pers
+
+FILE: DISCOVERY_1H/media/videos/items/ITEM_BIBLE.md
+SHA256: 682dc01bfda68182a3f225efb04056dea62988231e4332b5f8a09d7ffd689084
+113: Per la presentazione narrativa dei risultati di /gap e /fake, il personaggio viene estratto casualmente tra GIPO, IVO e FERNAN DALIO. Il quotidiano associato deve seguire il personaggio selezionato: ITEM-001 LeSòle24ore per GIPO; ITEM-002 P
+
+FILE: DISCOVERY_1H/media/videos/locations/LOCATION_BIBLE.md
+SHA256: 663a242a767e7a5dc31c5ee2395828250096bb340816172047a3a3c28e6a081c
+151: Nei set ricorrenti prevedere una transizione leggibile tra la prima fase informativa di Elena (approfondimenti /news e /contesto collegati a /gap e /fake) e la rubrica pattern condotta da George Colombo. Il passaggio avviene dopo le **10:50
+
+FILE: DISCOVERY_1H/media/videos/storytelling/README.md
+SHA256: 7c22db89a9da1af7b40a744fdfa2a8a6802c1a33314b029672d8d5a96df465ae
+49: - Esempi di motori da assegnare ai personaggi: /gap e /fake; gli altri comandi vanno inseriti solo dopo aver verificato che esistano e siano operativi nella versione corrente del bot.
+60: - **10:01 ora di Roma:** slot riservato all'esecuzione/presentazione di `/gap` e `/fake` nella sessione europea.
+61: - **15:01 ora di Roma:** slot riservato all'esecuzione/presentazione di `/gap` e `/fake` nella sessione USA.
+67: 3. Primo personaggio lancia il proprio scanner (es. /gap), compare il PNG e il personaggio ne legge i punti chiave.
+70: 6. Brevi reazioni e passaggio agli approfondimenti di Elena; lo slot 10:01/15:01 resta dedicato ai risultati effettivi di /gap e /fake, senza chiudere la rassegna.
+77: - **Sessione europea:** lo slot delle **10:01** è riservato all'esecuzione/presentazione di `/gap` e `/fake`. Elena approfondisce successivamente i ticker ottenuti con `/news` e `/contesto`, fino al passaggio a Colombo delle **10:50**.
+78: - **Sessione USA:** la routine mantiene l'avvio indicativo dalle **13:00**; lo slot delle **15:01** è riservato all'esecuzione/presentazione di `/gap` e `/fake`. Elena approfondisce successivamente i ticker ottenuti fino al passaggio a Colo
+91: - **Output di /gap → /news:** per ciascun ticker restituito da /gap, associare ed eseguire /news sullo stesso ticker. Elena seleziona le notizie realmente pertinenti, ne propone un breve riassunto in italiano e spiega i possibili catalizzat
+93: - **Vincolo di corrispondenza:** ticker e sessione devono corrispondere esattamente tra scanner e approfondimento. Non aggiungere titoli che non siano stati estratti da /gap o /fake nella sessione in corso.
+97: Gli abbinamenti /gap→/news e /fake→/contesto sono regole editoriali del format; prima dell'automazione va verificato che entrambi i comandi siano presenti, funzionanti e richiamabili dal flusso /video.
+105: - Elena interviene soltanto nella fase iniziale di negoziazione, durante la lettura degli output di /gap e /fake.
+106: - Associa /gap → /news e /fake → /contesto, sempre sugli stessi ticker, mercato e sessione dello scanner sorgente.
+121: Le soglie **10:50 EU** e **15:30 USA** sono orari di passaggio della conduzione da Elena a Colombo. Gli orari **10:01 EU** e **15:01 USA** restano invece riservati ai comandi **/gap** e **/fake**: non sono stati eliminati e non rappresentan
+125: ## Sorteggio dei presentatori per /gap e /fake
+126: Nella prima fase della rassegna, il personaggio che presenta ciascun risultato di /gap o /fake viene scelto casualmente tra **GIPO, IVO e FERNAN DALIO**. Associare sempre il quotidiano corretto: GIPO con LeSòle24ore, IVO con PorcLeMonde, Fe
+
+FILE: DISCOVERY_1H/docs/graphic-output/GRAPH_DESCRIPTION_CONTRACT.md
+SHA256: 8ec65e2f1faa3a8814668eaf9810266357918e108970227da94b324c16518e64
+11: evidence_type: "GAP / FAKE_MOVE / CANDLE_PATTERN / TREND_BREAK / ..."
+50: ### GAP
+52: gap:
+
+FILE: DISCOVERY_1H/docs/graphic-output/README.md
+SHA256: 9f0c64e74b75f66996ec5f0d775afb99dbc33d994f27c655bc307fb60051c52b
+22: - **Area della distanza dalla trendline**: nei grafici che mostrano prezzo corrente e trendline/livello di rottura, evidenziare con una fascia trasparente l'intero intervallo verticale tra prezzo e trendline, in modo analogo all'area GAP di
+75: ### /gap
+76: - Gap UP/DOWN o pre-market potenziale (mai chiamare confermato un pre-market).
+77: - Percentuale gap, apertura gap, chiusura precedente/livello di riempimento, area gap.
+82: - Candele con spike visibili, area gap evidenziata e linee distinte per apertura, prezzo e livello di chiusura completa.
+178:   eventuali gap/window e Tasuki solo quando il mercato e il timeframe rendono
+179:   il gap effettivamente osservabile.
+368: - Condividere componenti trasversali solo quando sono realmente generici (accesso dati, normalizzazione, calendario, indicatori comuni, rendering standard, logging); mantenere nei moduli specialistici le regole proprie di /trend, /candles, 
+455: - `/TOP` può usare il contesto come filtro e fattore di ranking, mantenendolo distinto dai voti tecnici; `/LONG`, `/SHORT`, `/trend`, `/gap`, `/candles`, `/clouds` e `/bands` possono consultare le evidenze pertinenti senza duplicare il data
+
+FILE: DISCOVERY_1H/data/FRATTAB/README.md
+SHA256: 0b8f79785f81f10f1125dcc7e63e8fca3a75f91c6b7659cb39c613c0ddfb6cd0
+9: - 7 scanner censiti: FRATTALI, LONG, SHORT, TREND, CANDLE, BANDS_CLOUD, GAP_FAKE.
+
+FILE: DISCOVERY_1H/data/FRATTAB/SCHEMA.md
+SHA256: a018af46ec2aa6c97ac9c525370d6976d54b1f0c12e3006f1433454762e001ff
+7: instrument_key, provider, provider_instrument_id, exchange/MIC, currency, timeframe, price_side, bar_timestamp_utc, open, high, low, close, volume, volume_unit, volume_semantics, origin (NATIVE/DERIVED), source_timeframe, aggregation_rule, 
+10: Una riga per strumento/timeframe. Deve contenere stato mapping, disponibilità nativa/derivata, prima/ultima barra, barre valide, gap, qualità, stato cache indicatori/pattern/sessioni, barre di warm-up, search_ready e ultimo aggiornamento. S
+16: - Pattern: candlestick single/multi-bar, gap/session discontinuities, false-break candidates.
+38: NOT_MAPPED, SOURCE_MAPPING_PENDING, SOURCE_COVERAGE_DECLARED_NOT_DOWNLOADED, NOT_STARTED, COLLECTING, PARTIAL, GAP_DETECTED, SOURCE_LIMITED, BLOCKED_RIGHTS, VERIFIED_COMPLETE. Feature: NOT_BUILT, BUILDING, BUILT_UNVERIFIED, VERIFIED. Solo V
+45: Registrare tempi reali di request/download, decode, normalize, validate, aggregate, index build, MEGA upload e totale; byte raw/decoded/normalized/derived/compressed; barre valide/gap/duplicati/errori; hash e status. Nessun tempo stimato va
+
+FILE: DISCOVERY_1H/data/usage/daily/2026-11-27.json
+SHA256: 21b92183c54497fefb11c13442923f58d8f8f876cd96e4b4a31ddf197b2aeae4
+1: {"counts":{"analisi:NVDA":1,"analisi:SPCX":1,"analisi:STLAM.MI":3,"candele":5,"cloud:FCT.MI":1,"fake:PRY.MI":1,"fake:STLAM.MI":1,"frattale":1,"gap":3,"top":1},"date":"2026-11-27","schema_version":1}
+
+FILE: DISCOVERY_1H/data/usage/daily/2026-11-30.json
+SHA256: a17d5004e444b9ac8abb2b97701c540e4adbb0549319e38d48875e37713ddd37
+1: {"counts":{"analisi:LAES":1,"analisi:PRY.MI":1,"analisi:QTEX":1,"analisi:SPCX":1,"analisi:STLAM.MI":1,"candele":2,"fake":1,"gap":1,"news:PRY.MI":1,"top":3,"trend":5},"date":"2026-11-30","schema_version":1}
+
+FILE: DISCOVERY_1H/data/usage/daily/2026-12-01.json
+SHA256: b93d91f3b3cc3e4ae105dfa39f618f1fa23ade7630a96e392d1b1cbc7edd8d7b
+1: {"counts":{"analisi:BE":1,"analisi:CIR.MI":1,"analisi:GOOG":1,"analisi:NVDA":1,"analisi:PRY.MI":2,"fake":1,"gap":3,"trend":4},"date":"2026-12-01","schema_version":1}
+
+FILE: DISCOVERY_1H/data/usage/daily/2026-12-02.json
+SHA256: bfdf265494cdd0340e5b2339299da7efd6a99252bd9176b6f1db948698bb230c
+1: {"counts":{"analisi:CLOUD":1,"analisi:PRY.MI":1,"analisi:STLA.MI":1,"bands:ENI":1,"candele":3,"cloud:STLAM.MI":1,"cloud:STLAN.MI":1,"gap":2,"top":5,"trend":1},"date":"2026-12-02","schema_version":1}
+
+FILE: DISCOVERY_1H/assets/characters/README.md
+SHA256: 45f8d08bacc4a22a656e8ba1e9282fa58bd698db9140fb48101c3f63afa1ac7c
+66: - **ELENA ARUTTOB:** /gap→/news e /fake→/contesto nella fase iniziale della negoziazione.
+
+FILE: DISCOVERY_1H/assets/characters/VOICE_BIBLE.md
+SHA256: 6a3f24e7546c656cfd78235e759fc22e599e8055039935448b30ad2744769078
+110: - **Funzione narrativa:** approfondimento informativo soltanto nella prima fase di negoziazione, collegato ai ticker di /gap e /fake.
+
+FILE: DISCOVERY_1H/assets/characters/ELENA_ARUTTOB/PHRASES.md
+SHA256: 58b4e04992b1a7944f79b5902a515fd8bc20bc41f274139e1f9bd9859c2b2bf1
+8: Italiano con inflessione brianzola riconoscibile ma naturale e comprensibile. Conduzione chiara, sintetica e autorevole. Elena presenta approfondimenti informativi nella fase iniziale di negoziazione per i ticker di /gap e /fake; distingue 
+19: ## Frasi tipiche — /gap e /news
+
+FILE: DISCOVERY_1H/assets/characters/ELENA_ARUTTOB/README.md
+SHA256: 92cd9c5a3eb8a9a3a53207e8f229d19ceb257c637d41e5d50f47d3c2d47337be
+17: - Elena è responsabile degli approfondimenti informativi **solo nella fase iniziale di negoziazione**, quando si analizzano i risultati di /gap e /fake.
+18: - Associa /gap → /news sul medesimo ticker e /fake → /contesto sul medesimo ticker; non introduce titoli estranei agli output degli scanner.
+
+FILE: DISCOVERY_1H/assets/characters/ELENA_ARUTTOB/VOICE.md
+SHA256: 0b679db5fca416e33b930a4be5bba9c906b274ea225113ed9c97022ddd2f6158
+6: - Funzione: approfondimento informativo nella prima fase di negoziazione, per i ticker di /gap e /fake.
+
+FILE: DISCOVERY_1H/assets/characters/LA_TRANFA_DI_SPADE/README.md
+SHA256: c8b7651a61e4b7564996669195bf96b5df41ea9bb173b52592dbe1cb7e20453b
+12: La TRANFA è la responsabile delle aree di mercato e dei titoli **non già coperti dagli scanner e dalle rubriche assegnati agli altri personaggi**. Il suo compito è completare la copertura dell'universo osservato, non duplicare i risultati d
+
+FILE: rdx/audit/pre_install_20261228T173551Z.txt
+SHA256: a88f66ed51a96654d805b4a710fe2676ed8a540ebaee3c7d4f64938efade1c39
+216:  TABLE DELIVERIES  COLUMNS run_id,listing_id,observations,valid_returns,first_timestamp,last_timestamp,median_interval_seconds,gap_limit_seconds,large_gaps
+218:  TABLE RUNS  COLUMNS run_id,source_panel,source_panel_sha256,listings,observations,consumer_count,results_count,gap_multiplier,status,certification
+221:  TABLE DELIVERIES  COLUMNS run_id,listing_id,observations,valid_returns,first_timestamp,last_timestamp,median_interval_seconds,gap_limit_seconds,large_gaps
+223:  TABLE RUNS  COLUMNS run_id,source_panel,source_panel_sha256,listings,observations,consumer_count,results_count,gap_multiplier,status,certification
+226:  TABLE DELIVERIES  COLUMNS run_id,listing_id,observations,valid_returns,first_timestamp,last_timestamp,median_interval_seconds,gap_limit_seconds,large_gaps
+228:  TABLE RUNS  COLUMNS run_id,source_panel,source_panel_sha256,listings,observations,consumer_count,results_count,gap_multiplier,status,certification
+231:  TABLE DELIVERIES  COLUMNS run_id,listing_id,observations,valid_returns,first_timestamp,last_timestamp,median_interval_seconds,gap_limit_seconds,large_gaps
+233:  TABLE RUNS  COLUMNS run_id,source_panel,source_panel_sha256,listings,observations,consumer_count,results_count,gap_multiplier,status,certification
+236:  TABLE DELIVERIES  COLUMNS run_id,listing_id,observations,valid_returns,first_timestamp,last_timestamp,median_interval_seconds,gap_limit_seconds,large_gaps
+238:  TABLE RUNS  COLUMNS run_id,source_panel,source_panel_sha256,listings,observations,consumer_count,results_count,gap_multiplier,status,certification
+241:  TABLE DELIVERIES  COLUMNS run_id,listing_id,observations,valid_returns,first_timestamp,last_timestamp,median_interval_seconds,gap_limit_seconds,large_gaps
+243:  TABLE RUNS  COLUMNS run_id,source_panel,source_panel_sha256,listings,observations,consumer_count,results_count,gap_multiplier,status,certification
+1044: [PROVIDER_REF] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/gap_scanner.py: market_data_hub
+1059: [PROVIDER_REF] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/tests/test_gap_scanner.py: market_data_hub
+
+FILE: media/videos/VIDEO_ARCHITECTURE.md
+SHA256: f08b1e4fb891dced154719556c2b073a6432b1c2188fde6bff0b8998517421f9
+114: La rassegna è condotta a turno dai personaggi: ciascuno presenta un motore di analisi realmente disponibile, spiega in linguaggio semplice cosa cerca e commenta il relativo output. /gap e /fake sono esempi iniziali di scanner da assegnare a
+161: - **/gap → /news:** per ogni ticker effettivamente restituito da /gap, invocare /news sul medesimo ticker. Elena riassume in italiano le notizie pertinenti, evidenzia eventuali catalizzatori e illustra possibili ripercussioni sul titolo, di
+171: 7. Registrare nel manifest ticker, scanner sorgente (/gap o /fake), comando associato (/news o /contesto), timestamp, fonti e stato di traduzione/validazione.
+173: **Prerequisito tecnico:** gli abbinamenti /gap→/news e /fake→/contesto sono regole narrative e di orchestrazione concordate. Prima di attivarli automaticamente, verificare che i quattro comandi siano effettivamente disponibili, che /news e 
+181: - Elena approfondisce esclusivamente i ticker selezionati dagli scanner iniziali: **/gap → /news** e **/fake → /contesto**.
+203: - Gli orari **10:01 (sessione europea)** e **15:01 (sessione USA)** non sono eliminati: restano slot riservati all'esecuzione/presentazione dei comandi `/gap` e `/fake`. Non indicano la chiusura della rassegna. Dopo i risultati, Elena svolg
+212: Per i segmenti narrativi dedicati a /gap e /fake, selezionare casualmente il presentatore tra **GIPO, IVO e FERNAN DALIO**. L'associazione con il quotidiano è fissa: GIPO/LeSòle24ore, IVO/PorcLeMonde, FERNAN DALIO/MdF. Evitare, se possibile
+235: Questa matrice si aggiunge ai ruoli già assegnati a Elena Aruttob, George Colombo e ai presentatori casuali GIPO, IVO e Fernan Dalio per `/gap` e `/fake`.
+255: ## 20. Regola temporale definitiva — slot /gap e /fake, passaggio di conduzione e chiusura
+260: - **10:01, sessione europea:** slot riservato ai comandi `/gap` e `/fake`.
+261: - **15:01, sessione USA:** slot riservato ai comandi `/gap` e `/fake`.
+266: - Elena Aruttob prende in carico i ticker effettivamente emersi dagli scanner: `/gap` → `/news` e `/fake` → `/contesto`.
+
+FILE: media/videos/characters/CHARACTER_BIBLE.md
+SHA256: 731f49d915d2d207dff50cd3b98c8fca1db08306c77cb6cd8e2b7eee5e58b849
+41: - Elena cura /news e /contesto soltanto nella fase iniziale di negoziazione, quando vengono analizzati gli output di /gap e /fake.
+42: - Associa rigorosamente /gap → /news e /fake → /contesto, limitandosi agli stessi ticker e alla stessa sessione.
+51: ## Regola di assegnazione casuale dei presentatori /gap e /fake
+52: Nella fase iniziale, la presentazione narrativa di /gap e /fake viene assegnata con estrazione casuale tra **GIPO, IVO e FERNAN DALIO**. La scelta riguarda soltanto chi racconta il risultato, non la selezione dei ticker né i dati. Ogni pers
+
+FILE: media/videos/items/ITEM_BIBLE.md
+SHA256: 682dc01bfda68182a3f225efb04056dea62988231e4332b5f8a09d7ffd689084
+113: Per la presentazione narrativa dei risultati di /gap e /fake, il personaggio viene estratto casualmente tra GIPO, IVO e FERNAN DALIO. Il quotidiano associato deve seguire il personaggio selezionato: ITEM-001 LeSòle24ore per GIPO; ITEM-002 P
+
+FILE: media/videos/locations/LOCATION_BIBLE.md
+SHA256: 663a242a767e7a5dc31c5ee2395828250096bb340816172047a3a3c28e6a081c
+151: Nei set ricorrenti prevedere una transizione leggibile tra la prima fase informativa di Elena (approfondimenti /news e /contesto collegati a /gap e /fake) e la rubrica pattern condotta da George Colombo. Il passaggio avviene dopo le **10:50
+
+FILE: media/videos/storytelling/README.md
+SHA256: 7c22db89a9da1af7b40a744fdfa2a8a6802c1a33314b029672d8d5a96df465ae
+49: - Esempi di motori da assegnare ai personaggi: /gap e /fake; gli altri comandi vanno inseriti solo dopo aver verificato che esistano e siano operativi nella versione corrente del bot.
+60: - **10:01 ora di Roma:** slot riservato all'esecuzione/presentazione di `/gap` e `/fake` nella sessione europea.
+61: - **15:01 ora di Roma:** slot riservato all'esecuzione/presentazione di `/gap` e `/fake` nella sessione USA.
+67: 3. Primo personaggio lancia il proprio scanner (es. /gap), compare il PNG e il personaggio ne legge i punti chiave.
+70: 6. Brevi reazioni e passaggio agli approfondimenti di Elena; lo slot 10:01/15:01 resta dedicato ai risultati effettivi di /gap e /fake, senza chiudere la rassegna.
+77: - **Sessione europea:** lo slot delle **10:01** è riservato all'esecuzione/presentazione di `/gap` e `/fake`. Elena approfondisce successivamente i ticker ottenuti con `/news` e `/contesto`, fino al passaggio a Colombo delle **10:50**.
+78: - **Sessione USA:** la routine mantiene l'avvio indicativo dalle **13:00**; lo slot delle **15:01** è riservato all'esecuzione/presentazione di `/gap` e `/fake`. Elena approfondisce successivamente i ticker ottenuti fino al passaggio a Colo
+91: - **Output di /gap → /news:** per ciascun ticker restituito da /gap, associare ed eseguire /news sullo stesso ticker. Elena seleziona le notizie realmente pertinenti, ne propone un breve riassunto in italiano e spiega i possibili catalizzat
+93: - **Vincolo di corrispondenza:** ticker e sessione devono corrispondere esattamente tra scanner e approfondimento. Non aggiungere titoli che non siano stati estratti da /gap o /fake nella sessione in corso.
+97: Gli abbinamenti /gap→/news e /fake→/contesto sono regole editoriali del format; prima dell'automazione va verificato che entrambi i comandi siano presenti, funzionanti e richiamabili dal flusso /video.
+105: - Elena interviene soltanto nella fase iniziale di negoziazione, durante la lettura degli output di /gap e /fake.
+106: - Associa /gap → /news e /fake → /contesto, sempre sugli stessi ticker, mercato e sessione dello scanner sorgente.
+121: Le soglie **10:50 EU** e **15:30 USA** sono orari di passaggio della conduzione da Elena a Colombo. Gli orari **10:01 EU** e **15:01 USA** restano invece riservati ai comandi **/gap** e **/fake**: non sono stati eliminati e non rappresentan
+125: ## Sorteggio dei presentatori per /gap e /fake
+126: Nella prima fase della rassegna, il personaggio che presenta ciascun risultato di /gap o /fake viene scelto casualmente tra **GIPO, IVO e FERNAN DALIO**. Associare sempre il quotidiano corretto: GIPO con LeSòle24ore, IVO con PorcLeMonde, Fe
+
+FILE: docs/graphic-output/GRAPH_DESCRIPTION_CONTRACT.md
+SHA256: 8ec65e2f1faa3a8814668eaf9810266357918e108970227da94b324c16518e64
+11: evidence_type: "GAP / FAKE_MOVE / CANDLE_PATTERN / TREND_BREAK / ..."
+50: ### GAP
+52: gap:
+
+FILE: docs/graphic-output/README.md
+SHA256: 9f0c64e74b75f66996ec5f0d775afb99dbc33d994f27c655bc307fb60051c52b
+22: - **Area della distanza dalla trendline**: nei grafici che mostrano prezzo corrente e trendline/livello di rottura, evidenziare con una fascia trasparente l'intero intervallo verticale tra prezzo e trendline, in modo analogo all'area GAP di
+75: ### /gap
+76: - Gap UP/DOWN o pre-market potenziale (mai chiamare confermato un pre-market).
+77: - Percentuale gap, apertura gap, chiusura precedente/livello di riempimento, area gap.
+82: - Candele con spike visibili, area gap evidenziata e linee distinte per apertura, prezzo e livello di chiusura completa.
+178:   eventuali gap/window e Tasuki solo quando il mercato e il timeframe rendono
+179:   il gap effettivamente osservabile.
+368: - Condividere componenti trasversali solo quando sono realmente generici (accesso dati, normalizzazione, calendario, indicatori comuni, rendering standard, logging); mantenere nei moduli specialistici le regole proprie di /trend, /candles, 
+455: - `/TOP` può usare il contesto come filtro e fattore di ranking, mantenendolo distinto dai voti tecnici; `/LONG`, `/SHORT`, `/trend`, `/gap`, `/candles`, `/clouds` e `/bands` possono consultare le evidenze pertinenti senza duplicare il data
+
+FILE: data/FRATTAB/README.md
+SHA256: 0b8f79785f81f10f1125dcc7e63e8fca3a75f91c6b7659cb39c613c0ddfb6cd0
+9: - 7 scanner censiti: FRATTALI, LONG, SHORT, TREND, CANDLE, BANDS_CLOUD, GAP_FAKE.
+
+FILE: data/FRATTAB/SCHEMA.md
+SHA256: a018af46ec2aa6c97ac9c525370d6976d54b1f0c12e3006f1433454762e001ff
+7: instrument_key, provider, provider_instrument_id, exchange/MIC, currency, timeframe, price_side, bar_timestamp_utc, open, high, low, close, volume, volume_unit, volume_semantics, origin (NATIVE/DERIVED), source_timeframe, aggregation_rule, 
+10: Una riga per strumento/timeframe. Deve contenere stato mapping, disponibilità nativa/derivata, prima/ultima barra, barre valide, gap, qualità, stato cache indicatori/pattern/sessioni, barre di warm-up, search_ready e ultimo aggiornamento. S
+16: - Pattern: candlestick single/multi-bar, gap/session discontinuities, false-break candidates.
+38: NOT_MAPPED, SOURCE_MAPPING_PENDING, SOURCE_COVERAGE_DECLARED_NOT_DOWNLOADED, NOT_STARTED, COLLECTING, PARTIAL, GAP_DETECTED, SOURCE_LIMITED, BLOCKED_RIGHTS, VERIFIED_COMPLETE. Feature: NOT_BUILT, BUILDING, BUILT_UNVERIFIED, VERIFIED. Solo V
+45: Registrare tempi reali di request/download, decode, normalize, validate, aggregate, index build, MEGA upload e totale; byte raw/decoded/normalized/derived/compressed; barre valide/gap/duplicati/errori; hash e status. Nessun tempo stimato va
+
+FILE: data/usage/daily/2026-11-27.json
+SHA256: 21b92183c54497fefb11c13442923f58d8f8f876cd96e4b4a31ddf197b2aeae4
+1: {"counts":{"analisi:NVDA":1,"analisi:SPCX":1,"analisi:STLAM.MI":3,"candele":5,"cloud:FCT.MI":1,"fake:PRY.MI":1,"fake:STLAM.MI":1,"frattale":1,"gap":3,"top":1},"date":"2026-11-27","schema_version":1}
+
+FILE: data/usage/daily/2026-11-30.json
+SHA256: a17d5004e444b9ac8abb2b97701c540e4adbb0549319e38d48875e37713ddd37
+1: {"counts":{"analisi:LAES":1,"analisi:PRY.MI":1,"analisi:QTEX":1,"analisi:SPCX":1,"analisi:STLAM.MI":1,"candele":2,"fake":1,"gap":1,"news:PRY.MI":1,"top":3,"trend":5},"date":"2026-11-30","schema_version":1}
+
+FILE: data/usage/daily/2026-12-01.json
+SHA256: b93d91f3b3cc3e4ae105dfa39f618f1fa23ade7630a96e392d1b1cbc7edd8d7b
+1: {"counts":{"analisi:BE":1,"analisi:CIR.MI":1,"analisi:GOOG":1,"analisi:NVDA":1,"analisi:PRY.MI":2,"fake":1,"gap":3,"trend":4},"date":"2026-12-01","schema_version":1}
+
+FILE: data/usage/daily/2026-12-02.json
+SHA256: bfdf265494cdd0340e5b2339299da7efd6a99252bd9176b6f1db948698bb230c
+1: {"counts":{"analisi:CLOUD":1,"analisi:PRY.MI":1,"analisi:STLA.MI":1,"bands:ENI":1,"candele":3,"cloud:STLAM.MI":1,"cloud:STLAN.MI":1,"gap":2,"top":5,"trend":1},"date":"2026-12-02","schema_version":1}
+
+FILE: assets/characters/README.md
+SHA256: 45f8d08bacc4a22a656e8ba1e9282fa58bd698db9140fb48101c3f63afa1ac7c
+66: - **ELENA ARUTTOB:** /gap→/news e /fake→/contesto nella fase iniziale della negoziazione.
+
+FILE: assets/characters/VOICE_BIBLE.md
+SHA256: 6a3f24e7546c656cfd78235e759fc22e599e8055039935448b30ad2744769078
+110: - **Funzione narrativa:** approfondimento informativo soltanto nella prima fase di negoziazione, collegato ai ticker di /gap e /fake.
+
+FILE: assets/characters/ELENA_ARUTTOB/PHRASES.md
+SHA256: 58b4e04992b1a7944f79b5902a515fd8bc20bc41f274139e1f9bd9859c2b2bf1
+8: Italiano con inflessione brianzola riconoscibile ma naturale e comprensibile. Conduzione chiara, sintetica e autorevole. Elena presenta approfondimenti informativi nella fase iniziale di negoziazione per i ticker di /gap e /fake; distingue 
+19: ## Frasi tipiche — /gap e /news
+
+FILE: assets/characters/ELENA_ARUTTOB/README.md
+SHA256: 92cd9c5a3eb8a9a3a53207e8f229d19ceb257c637d41e5d50f47d3c2d47337be
+17: - Elena è responsabile degli approfondimenti informativi **solo nella fase iniziale di negoziazione**, quando si analizzano i risultati di /gap e /fake.
+18: - Associa /gap → /news sul medesimo ticker e /fake → /contesto sul medesimo ticker; non introduce titoli estranei agli output degli scanner.
+
+FILE: assets/characters/ELENA_ARUTTOB/VOICE.md
+SHA256: 0b679db5fca416e33b930a4be5bba9c906b274ea225113ed9c97022ddd2f6158
+6: - Funzione: approfondimento informativo nella prima fase di negoziazione, per i ticker di /gap e /fake.
+
+FILE: assets/characters/LA_TRANFA_DI_SPADE/README.md
+SHA256: c8b7651a61e4b7564996669195bf96b5df41ea9bb173b52592dbe1cb7e20453b
+12: La TRANFA è la responsabile delle aree di mercato e dei titoli **non già coperti dagli scanner e dalle rubriche assegnati agli altri personaggi**. Il suo compito è completare la copertura dell'universo osservato, non duplicare i risultati d
+
+TOTALE CORRISPONDENZE: 809
+
+===========================================================================
+GRAFICI E VISUALIZZAZIONE
+
+FILE: MANCONF.TXT
+SHA256: d3b7e288acf89184793d7e94edd4cc2f6d0850ef75f21118969179729a3a47c9
+51: Il bot usa pandas + numpy + scipy + scikit-learn + yfinance + matplotlib.
+454: Priorità: pattern candlestick multi-candela forti e confermati, poi due
+
+FILE: PATTERN_ENGINE.md
+SHA256: f3aca13d6cbb86da7513147f136083f56e4381b8fbe6b20ef39b5ff78502c2bd
+1: # Shared Candlestick Pattern Engine
+
+FILE: candle_engine.py
+SHA256: 6e94dc966d63755383fddb42e7055c5196cf46b9ff3564d59a7dbc2fccae5086
+1: """Deterministic, point-in-time candlestick recognition engine.
+
+FILE: candlestick_scanner.py
+SHA256: 81c1100ec2a04b5a4a0d178fd5e302befd756f43a7e777d416039ae6b30b1294
+1: """Selective multi-timeframe candlestick scanner and branded chart cards."""
+66:     import matplotlib
+67:     matplotlib.use("Agg")
+68:     import matplotlib.pyplot as plt
+69:     from matplotlib.patches import Rectangle
+70:     import matplotlib.ticker as mticker
+88:         ax.add_patch(Rectangle((i-width/2, bottom), width, height,
+231:                 logging.warning("Candlestick PNG %s failed: %s", item["symbol"], type(exc).__name__)
+
+FILE: chart_branding.py
+SHA256: 5474919b9fdaf95019534e83e56d56028cc5ea64260a7930f288dd4e48f47aad
+39:     # Map the complete SVG viewBox into the fixed axes rectangle. Using 'auto'
+40:     # here prevents Matplotlib from shrinking the active axes to satisfy equal
+
+FILE: fractal_scanner.py
+SHA256: 9c91c06bd5e94c6650c55862e481343fe8ffbc57929af8bfe6dc840de782512b
+7: import matplotlib
+8: matplotlib.use("Agg")
+9: import matplotlib.pyplot as plt
+
+FILE: gap_scanner.py
+SHA256: f8cdb34feadd3bdfbf70b22ea0c114e572515bcbc2ee4af296a7cbc82ec420f4
+332:     """Create exactly one branded, white-background candlestick PNG per ticker."""
+333:     import matplotlib
+334:     matplotlib.use("Agg")
+335:     import matplotlib.pyplot as plt
+336:     from matplotlib.patches import Rectangle
+337:     from matplotlib.ticker import MaxNLocator
+374:     ax.add_patch(Rectangle((gap_x-.5, low), max(len(frame)-gap_x+.5, 1), high-low,
+384:         ax.add_patch(Rectangle((x-.32, bottom), .64, height,
+
+FILE: indicator_scanners.py
+SHA256: 82265639efd0a7d19927209d9c0c8d9c55f4917b1ddd75d92f28d0888d2e7725
+43:     import matplotlib
+44:     matplotlib.use("Agg")
+45:     import matplotlib.pyplot as plt
+46:     import matplotlib.dates as mdates
+65:     ax.fill_between(x,a.to_numpy(float),b.to_numpy(float),where=(a.to_numpy(float)>=b.to_numpy(float)),color="#2ca02c",alpha=.13,interpolate=True)
+66:     ax.fill_between(x,a.to_numpy(float),b.to_numpy(float),where=(a.to_numpy(float)<b.to_numpy(float)),color="#d62728",alpha=.12,interpolate=True)
+166:     import matplotlib
+167:     matplotlib.use("Agg")
+168:     import matplotlib.pyplot as plt
+169:     import matplotlib.dates as mdates
+177:     ax.fill_between(x,lower.reindex(q.index).to_numpy(float),upper.reindex(q.index).to_numpy(float),color="#8b5cf6",alpha=.13)
+
+FILE: pattern_engine.py
+SHA256: 08b7c2830b0f7253c720555e6ab583f1ae45b5d47ab1b993ee5d2290fa2e8e10
+1: """Shared Japanese candlestick taxonomy and evidence engine.
+
+FILE: projections.py
+SHA256: 5b37278be956377b89803646e66d1c815913c9bb4b87999e008dd6be1d166696
+12:     from matplotlib.ticker import MaxNLocator, FixedLocator, FormatStrFormatter
+39:     import matplotlib
+40:     matplotlib.use("Agg")
+41:     import matplotlib.pyplot as plt
+70:     ax.fill_between(dates,expected-0.45*atr,expected+0.45*atr,alpha=.16,label="Fascia indicativa ±0,45 ATR")
+82:     import matplotlib
+83:     matplotlib.use("Agg")
+84:     import matplotlib.pyplot as plt
+123:     from matplotlib.dates import AutoDateLocator, ConciseDateFormatter
+
+FILE: requirements.txt
+SHA256: 8dd828c40a13210520b1b6b88b47479f1d036e46ea0b545c2c6d5281ed77974c
+13: matplotlib>=3.8
+
+FILE: technical_analysis.py
+SHA256: 7091d31f1027c427cc881bba97f9e2e80899bf44b861335d3e81bac18859b2ac
+123:         import matplotlib
+124:         matplotlib.use("Agg")
+125:         import matplotlib.pyplot as plt
+126:         import matplotlib.dates as mdates
+127:         from matplotlib.patches import Rectangle
+128:         from matplotlib.ticker import FormatStrFormatter, MaxNLocator, FixedLocator
+152:             ax.add_patch(Rectangle((xi-candle_width/2,min(row.Open,row.Close)),candle_width,body,
+
+FILE: telegram_bot.py
+SHA256: b90118fc4f8f652d960c5bb1461026fbd8cdc15c442859f7cd28fdfb01f5b37d
+409:         from candlestick_scanner import scan_candles,format_candles
+421:                 logging.warning("Candlestick image send failed %s: %s",item.get("symbol"),type(exc).__name__)
+423:         logging.exception("candlestick scan failed")
+
+FILE: top_scanner.py
+SHA256: c49100f976a7e7808da99dbb4b5cfb494482c1b772cf9e251ef202b310aab52c
+254:     # Candlestick and directional targets are useful only when in the chosen
+260:             target=ct;eta=2;kind="pattern candlestick multi-TF · target tecnico"
+333:     import matplotlib
+334:     matplotlib.use("Agg")
+335:     import matplotlib.pyplot as plt
+336:     import matplotlib.dates as mdates
+339:     from matplotlib.lines import Line2D
+791:                 a["reserve_label"]="🕯️ Pattern candlestick eccezionale" if a.get("exceptional_candle") else "☁️ Cloud + Bands convergenti"
+
+FILE: trend_chart.py
+SHA256: ee98a864b4650e4ecfedeaec56f4b3dbd5502355269a4473f0a5b4dc65d65f5b
+27:     import matplotlib
+28:     matplotlib.use("Agg")
+29:     import matplotlib.pyplot as plt
+30:     from matplotlib.patches import Rectangle
+31:     from matplotlib.ticker import MaxNLocator
+84:         ax.add_patch(Rectangle(
+
+FILE: rdx_strategy_pro.py
+SHA256: b515c7ce0a0eeafcbf98af11d07462cbd373f746243be5bdbfb2a444f9a349ed
+419:     import mplfinance as mpf
+420:     import matplotlib.pyplot as plt
+424:     from matplotlib.lines import Line2D
+425:     from matplotlib.patches import Rectangle
+1244:         price_ax.fill_between(
+1249:         price_ax.fill_between(
+1284:                 price_ax.add_patch(
+1285:                     Rectangle(
+1600:             business_ax.fill_between(
+1759:         pdf.drawImage(
+1904:         pdf.drawImage(
+1994:         pdf.drawImage(
+2043:         pdf.drawImage(
+2064:         pdf.drawImage(
+
+FILE: AUDIT_FVG_STAGE_BUSINESS.py
+SHA256: 057769ff6e729f79bbc683db561b9d9e89d77ec08638b73d42743ba9c3c007d9
+20:         r"matplotlib|mplfinance|plotly|"
+21:         r"fill_between|Rectangle|add_patch|"
+22:         r"candlestick|PdfImage|drawImage",
+
+FILE: business_visual_style.py
+SHA256: bdc1296775ba3a1cfd428e5fe3fb35b65ec795ab21941bdb59969cb72f3388d2
+149: def matplotlib_colors():
+150:     """Colori condivisi con i grafici Matplotlib."""
+
+FILE: AUDIT_ABBINAMENTO_PALETTE_BUSINESS.txt
+SHA256: d8f1b00c8de521e7759712d670686a748a22a9c650ebdc62195e727f2af8ec48
+14:   424:     from matplotlib.lines import Line2D
+15:   425:     from matplotlib.patches import Rectangle
+1096:  1600:             business_ax.fill_between(
+
+FILE: docs/PR84_FUNCTIONAL_SPEC.md
+SHA256: 173a31906a7707b83d67b44ef833051cb392ada4ae78e06fafd4bcb7b8cd997a
+89: - A significant candlestick pattern, with confirmation state clearly stated.
+
+FILE: docs/PREMIUM_US_TREND_SELECTION.md
+SHA256: 2542340f58b0d18ba865c2f950aadc9458603de909620305ab90783e0be6cc2a
+53: 4. **Conferme intraday:** preferire 5m/1h/1h del ledger quando sufficienti; controllare direzione, EMA, volumi relativi, pattern candlestick, Ichimoku e Bollinger/Keltner.
+
+FILE: docs/SCANNER_REBUILD_M15_PLAN.md
+SHA256: ffde371e2bb634624562307243b91774727eb5806561f3b9dba8121b23134ff4
+13: - `candlestick_scanner.py`: canvas 11.5 × 7.0; area prezzo [0.09, 0.19, 0.84, 0.578]; intestazione, legenda, note e livelli ATTIVAZIONE/INVALIDAZIONE/OBIETTIVO/PREZZO.
+
+FILE: tests/test_chart_branding.py
+SHA256: 9c64e7db53ff35e4e5a16f42861b41f532134a992184c3c62d1baf23dd5c6273
+3: import matplotlib
+4: matplotlib.use("Agg")
+5: import matplotlib.pyplot as plt
+53:         "candlestick_scanner.py": "[.09, .19, .84, .578]",
+66:         if name == "candlestick_scanner.py":
+67:             assert "fig.text(.46, .89" in source, "candlestick header must clear enlarged logo"
+68:             assert "fig.text(.41, .845" not in source, "candlestick subtitle must align with central header"
+69:             assert 'fig.text(.625, .89' not in source, "candlestick score must not overlap widened legend"
+
+FILE: tests/test_chart_branding_raster.py
+SHA256: 6063912caa0201ad46b451e2736eddf383a8cbff2beccfa48f969bd6a22d0b10
+3: import matplotlib
+4: matplotlib.use("Agg")
+5: import matplotlib.pyplot as plt
+
+FILE: tests/test_indicator_scanners.py
+SHA256: 914f397f24be2504ee9df105e2c8baab12fc251b9ffd39db7a97aa3bd99abed6
+55:     import matplotlib
+56:     matplotlib.use("Agg")
+57:     import matplotlib.pyplot as plt
+
+FILE: tests/test_projection_terminal_labels.py
+SHA256: 6d543569dbef141f2230d09817e651bf22dec35fb825275624a13df4801d8a80
+21:     import matplotlib.axes
+24:     original = matplotlib.axes.Axes.annotate
+30:     monkeypatch.setattr(matplotlib.axes.Axes, "annotate", capture)
+
+FILE: tests/test_technical_analysis.py
+SHA256: 0a6d70e213276aecdcd7e9f9377a094772f1c51543975e3afc7417401986c78f
+54:     import matplotlib
+55:     matplotlib.use("Agg")
+56:     import matplotlib.pyplot as plt
+
+FILE: tests/test_top_scanner.py
+SHA256: 2788917f1b234267686e2b856cabaa5d3db1491dc6d56f9364c1a8123b64152a
+60:     for module, names in [(directional_screener,["screen"]),(trend_scanner,["scan","scan_recent_breakouts"]),(candlestick_scanner,["scan_candles"]),(fractal_scanner,["scan_fractals"])]:
+330: def test_collect_skips_candlestick_chart_and_dataframe_payload_for_top(monkeypatch):
+338:     monkeypatch.setattr(candlestick_scanner, "scan_candles", candles)
+364:     monkeypatch.setattr(candlestick_scanner,"scan_candles",lambda *a,**k:[])
+378: def test_collect_passes_filtered_equity_universe_to_candlestick_scanner(monkeypatch):
+385:     monkeypatch.setattr(candlestick_scanner, "scan_candles",
+
+FILE: tests/test_trend_chart.py
+SHA256: cda4cf67e880733d0932aaeea2f0b3a97666e285718c9bd0eca600ba2990fa96
+20:     import matplotlib.axes
+22:     original_axhspan = matplotlib.axes.Axes.axhspan
+28:     monkeypatch.setattr(matplotlib.axes.Axes, "axhspan", capture_band)
+
+FILE: tests/test_trend_scanner.py
+SHA256: 010d0c7e0fe6c78208f36995bf228fa0e65e8b945c76a0975785cd0cfd474c75
+206:         candlestick_scanner, "_pattern",
+
+FILE: TEST_FONT_H1_20261230T204823Z/font_diagnosi.txt
+SHA256: 0d40a36fd2dfe2aad4611203c264fd2e334365f7122fb0e563399aac7e185f86
+1: Matplotlib: 3.11.2
+2: Cache: /data/data/com.termux/files/home/.matplotlib
+3: DejaVu Sans -> /data/data/com.termux/files/usr/lib/python3.14/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSans.ttf
+4: DejaVu Sans Mono -> /data/data/com.termux/files/usr/lib/python3.14/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSansMono.ttf
+5: STIXGeneral -> /data/data/com.termux/files/usr/lib/python3.14/site-packages/matplotlib/mpl-data/fonts/ttf/STIXGeneral.ttf
+6: STIXNonUnicode -> /data/data/com.termux/files/usr/lib/python3.14/site-packages/matplotlib/mpl-data/fonts/ttf/STIXNonUni.ttf
+
+FILE: TEST_FONT_H1_20261230T204823Z/render_test.py
+SHA256: 885ce40ad658ed983db07af87a8b3d6984987978fcb2a82e6e7abcb1be3e5001
+2: import matplotlib
+3: matplotlib.use("Agg")
+5: from matplotlib import pyplot as plt
+6: from matplotlib.font_manager import FontProperties
+7: from matplotlib.backends.backend_pdf import PdfPages
+
+FILE: DISCOVERY_1H/MANCONF.TXT
+SHA256: d3b7e288acf89184793d7e94edd4cc2f6d0850ef75f21118969179729a3a47c9
+51: Il bot usa pandas + numpy + scipy + scikit-learn + yfinance + matplotlib.
+454: Priorità: pattern candlestick multi-candela forti e confermati, poi due
+
+FILE: DISCOVERY_1H/PATTERN_ENGINE.md
+SHA256: f3aca13d6cbb86da7513147f136083f56e4381b8fbe6b20ef39b5ff78502c2bd
+1: # Shared Candlestick Pattern Engine
+
+FILE: DISCOVERY_1H/candle_engine.py
+SHA256: 6e94dc966d63755383fddb42e7055c5196cf46b9ff3564d59a7dbc2fccae5086
+1: """Deterministic, point-in-time candlestick recognition engine.
+
+FILE: DISCOVERY_1H/candlestick_scanner.py
+SHA256: 81c1100ec2a04b5a4a0d178fd5e302befd756f43a7e777d416039ae6b30b1294
+1: """Selective multi-timeframe candlestick scanner and branded chart cards."""
+66:     import matplotlib
+67:     matplotlib.use("Agg")
+68:     import matplotlib.pyplot as plt
+69:     from matplotlib.patches import Rectangle
+70:     import matplotlib.ticker as mticker
+88:         ax.add_patch(Rectangle((i-width/2, bottom), width, height,
+231:                 logging.warning("Candlestick PNG %s failed: %s", item["symbol"], type(exc).__name__)
+
+FILE: DISCOVERY_1H/chart_branding.py
+SHA256: 5474919b9fdaf95019534e83e56d56028cc5ea64260a7930f288dd4e48f47aad
+39:     # Map the complete SVG viewBox into the fixed axes rectangle. Using 'auto'
+40:     # here prevents Matplotlib from shrinking the active axes to satisfy equal
+
+FILE: DISCOVERY_1H/fractal_scanner.py
+SHA256: 9c91c06bd5e94c6650c55862e481343fe8ffbc57929af8bfe6dc840de782512b
+7: import matplotlib
+8: matplotlib.use("Agg")
+9: import matplotlib.pyplot as plt
+
+FILE: DISCOVERY_1H/gap_scanner.py
+SHA256: 33e2f128bdbc9d983cca56f71b92bff24ac3335e8cee8cf83e03e398ca80d63b
+332:     """Create exactly one branded, white-background candlestick PNG per ticker."""
+333:     import matplotlib
+334:     matplotlib.use("Agg")
+335:     import matplotlib.pyplot as plt
+336:     from matplotlib.patches import Rectangle
+337:     from matplotlib.ticker import MaxNLocator
+374:     ax.add_patch(Rectangle((gap_x-.5, low), max(len(frame)-gap_x+.5, 1), high-low,
+384:         ax.add_patch(Rectangle((x-.32, bottom), .64, height,
+
+FILE: DISCOVERY_1H/indicator_scanners.py
+SHA256: 82265639efd0a7d19927209d9c0c8d9c55f4917b1ddd75d92f28d0888d2e7725
+43:     import matplotlib
+44:     matplotlib.use("Agg")
+45:     import matplotlib.pyplot as plt
+46:     import matplotlib.dates as mdates
+65:     ax.fill_between(x,a.to_numpy(float),b.to_numpy(float),where=(a.to_numpy(float)>=b.to_numpy(float)),color="#2ca02c",alpha=.13,interpolate=True)
+66:     ax.fill_between(x,a.to_numpy(float),b.to_numpy(float),where=(a.to_numpy(float)<b.to_numpy(float)),color="#d62728",alpha=.12,interpolate=True)
+166:     import matplotlib
+167:     matplotlib.use("Agg")
+168:     import matplotlib.pyplot as plt
+169:     import matplotlib.dates as mdates
+177:     ax.fill_between(x,lower.reindex(q.index).to_numpy(float),upper.reindex(q.index).to_numpy(float),color="#8b5cf6",alpha=.13)
+
+FILE: DISCOVERY_1H/pattern_engine.py
+SHA256: 08b7c2830b0f7253c720555e6ab583f1ae45b5d47ab1b993ee5d2290fa2e8e10
+1: """Shared Japanese candlestick taxonomy and evidence engine.
+
+FILE: DISCOVERY_1H/projections.py
+SHA256: 5b37278be956377b89803646e66d1c815913c9bb4b87999e008dd6be1d166696
+12:     from matplotlib.ticker import MaxNLocator, FixedLocator, FormatStrFormatter
+39:     import matplotlib
+40:     matplotlib.use("Agg")
+41:     import matplotlib.pyplot as plt
+70:     ax.fill_between(dates,expected-0.45*atr,expected+0.45*atr,alpha=.16,label="Fascia indicativa ±0,45 ATR")
+82:     import matplotlib
+83:     matplotlib.use("Agg")
+84:     import matplotlib.pyplot as plt
+123:     from matplotlib.dates import AutoDateLocator, ConciseDateFormatter
+
+FILE: DISCOVERY_1H/requirements.txt
+SHA256: 8dd828c40a13210520b1b6b88b47479f1d036e46ea0b545c2c6d5281ed77974c
+13: matplotlib>=3.8
+
+FILE: DISCOVERY_1H/technical_analysis.py
+SHA256: 7091d31f1027c427cc881bba97f9e2e80899bf44b861335d3e81bac18859b2ac
+123:         import matplotlib
+124:         matplotlib.use("Agg")
+125:         import matplotlib.pyplot as plt
+126:         import matplotlib.dates as mdates
+127:         from matplotlib.patches import Rectangle
+128:         from matplotlib.ticker import FormatStrFormatter, MaxNLocator, FixedLocator
+152:             ax.add_patch(Rectangle((xi-candle_width/2,min(row.Open,row.Close)),candle_width,body,
+
+FILE: DISCOVERY_1H/telegram_bot.py
+SHA256: b90118fc4f8f652d960c5bb1461026fbd8cdc15c442859f7cd28fdfb01f5b37d
+409:         from candlestick_scanner import scan_candles,format_candles
+421:                 logging.warning("Candlestick image send failed %s: %s",item.get("symbol"),type(exc).__name__)
+423:         logging.exception("candlestick scan failed")
+
+FILE: DISCOVERY_1H/top_scanner.py
+SHA256: c49100f976a7e7808da99dbb4b5cfb494482c1b772cf9e251ef202b310aab52c
+254:     # Candlestick and directional targets are useful only when in the chosen
+260:             target=ct;eta=2;kind="pattern candlestick multi-TF · target tecnico"
+333:     import matplotlib
+334:     matplotlib.use("Agg")
+335:     import matplotlib.pyplot as plt
+336:     import matplotlib.dates as mdates
+339:     from matplotlib.lines import Line2D
+791:                 a["reserve_label"]="🕯️ Pattern candlestick eccezionale" if a.get("exceptional_candle") else "☁️ Cloud + Bands convergenti"
+
+FILE: DISCOVERY_1H/trend_chart.py
+SHA256: ee98a864b4650e4ecfedeaec56f4b3dbd5502355269a4473f0a5b4dc65d65f5b
+27:     import matplotlib
+28:     matplotlib.use("Agg")
+29:     import matplotlib.pyplot as plt
+30:     from matplotlib.patches import Rectangle
+31:     from matplotlib.ticker import MaxNLocator
+84:         ax.add_patch(Rectangle(
+
+FILE: DISCOVERY_1H/rdx_strategy_pro.py
+SHA256: ea97fe940e67fa3babcbb800c8cff735298837d0f39431e077c874b593b6cb5a
+419:     import mplfinance as mpf
+420:     import matplotlib.pyplot as plt
+424:     from matplotlib.lines import Line2D
+425:     from matplotlib.patches import Rectangle
+1244:         price_ax.fill_between(
+1249:         price_ax.fill_between(
+1284:                 price_ax.add_patch(
+1285:                     Rectangle(
+1600:             business_ax.fill_between(
+1759:         pdf.drawImage(
+1904:         pdf.drawImage(
+1994:         pdf.drawImage(
+2043:         pdf.drawImage(
+2064:         pdf.drawImage(
+
+FILE: DISCOVERY_1H/business_visual_style.py
+SHA256: bdc1296775ba3a1cfd428e5fe3fb35b65ec795ab21941bdb59969cb72f3388d2
+149: def matplotlib_colors():
+150:     """Colori condivisi con i grafici Matplotlib."""
+
+FILE: DISCOVERY_1H/docs/PR84_FUNCTIONAL_SPEC.md
+SHA256: 173a31906a7707b83d67b44ef833051cb392ada4ae78e06fafd4bcb7b8cd997a
+89: - A significant candlestick pattern, with confirmation state clearly stated.
+
+FILE: DISCOVERY_1H/docs/PREMIUM_US_TREND_SELECTION.md
+SHA256: 2542340f58b0d18ba865c2f950aadc9458603de909620305ab90783e0be6cc2a
+53: 4. **Conferme intraday:** preferire 5m/1h/1h del ledger quando sufficienti; controllare direzione, EMA, volumi relativi, pattern candlestick, Ichimoku e Bollinger/Keltner.
+
+FILE: DISCOVERY_1H/docs/SCANNER_REBUILD_M15_PLAN.md
+SHA256: ffde371e2bb634624562307243b91774727eb5806561f3b9dba8121b23134ff4
+13: - `candlestick_scanner.py`: canvas 11.5 × 7.0; area prezzo [0.09, 0.19, 0.84, 0.578]; intestazione, legenda, note e livelli ATTIVAZIONE/INVALIDAZIONE/OBIETTIVO/PREZZO.
+
+FILE: DISCOVERY_1H/tests/test_chart_branding.py
+SHA256: 9c64e7db53ff35e4e5a16f42861b41f532134a992184c3c62d1baf23dd5c6273
+3: import matplotlib
+4: matplotlib.use("Agg")
+5: import matplotlib.pyplot as plt
+53:         "candlestick_scanner.py": "[.09, .19, .84, .578]",
+66:         if name == "candlestick_scanner.py":
+67:             assert "fig.text(.46, .89" in source, "candlestick header must clear enlarged logo"
+68:             assert "fig.text(.41, .845" not in source, "candlestick subtitle must align with central header"
+69:             assert 'fig.text(.625, .89' not in source, "candlestick score must not overlap widened legend"
+
+FILE: DISCOVERY_1H/tests/test_chart_branding_raster.py
+SHA256: 6063912caa0201ad46b451e2736eddf383a8cbff2beccfa48f969bd6a22d0b10
+3: import matplotlib
+4: matplotlib.use("Agg")
+5: import matplotlib.pyplot as plt
+
+FILE: DISCOVERY_1H/tests/test_indicator_scanners.py
+SHA256: 914f397f24be2504ee9df105e2c8baab12fc251b9ffd39db7a97aa3bd99abed6
+55:     import matplotlib
+56:     matplotlib.use("Agg")
+57:     import matplotlib.pyplot as plt
+
+FILE: DISCOVERY_1H/tests/test_projection_terminal_labels.py
+SHA256: 6d543569dbef141f2230d09817e651bf22dec35fb825275624a13df4801d8a80
+21:     import matplotlib.axes
+24:     original = matplotlib.axes.Axes.annotate
+30:     monkeypatch.setattr(matplotlib.axes.Axes, "annotate", capture)
+
+FILE: DISCOVERY_1H/tests/test_technical_analysis.py
+SHA256: 0a6d70e213276aecdcd7e9f9377a094772f1c51543975e3afc7417401986c78f
+54:     import matplotlib
+55:     matplotlib.use("Agg")
+56:     import matplotlib.pyplot as plt
+
+FILE: DISCOVERY_1H/tests/test_top_scanner.py
+SHA256: 2788917f1b234267686e2b856cabaa5d3db1491dc6d56f9364c1a8123b64152a
+60:     for module, names in [(directional_screener,["screen"]),(trend_scanner,["scan","scan_recent_breakouts"]),(candlestick_scanner,["scan_candles"]),(fractal_scanner,["scan_fractals"])]:
+330: def test_collect_skips_candlestick_chart_and_dataframe_payload_for_top(monkeypatch):
+338:     monkeypatch.setattr(candlestick_scanner, "scan_candles", candles)
+364:     monkeypatch.setattr(candlestick_scanner,"scan_candles",lambda *a,**k:[])
+378: def test_collect_passes_filtered_equity_universe_to_candlestick_scanner(monkeypatch):
+385:     monkeypatch.setattr(candlestick_scanner, "scan_candles",
+
+FILE: DISCOVERY_1H/tests/test_trend_chart.py
+SHA256: 36ae0397e9a453c2aef5a2e6b75ff560b66d29e550db2d5ef02219bc6caa864d
+20:     import matplotlib.axes
+22:     original_axhspan = matplotlib.axes.Axes.axhspan
+28:     monkeypatch.setattr(matplotlib.axes.Axes, "axhspan", capture_band)
+
+FILE: DISCOVERY_1H/tests/test_trend_scanner.py
+SHA256: 57e38f6237a599247647f062d6075721941ea95a7f4343cfd8d0502b97b42ef2
+206:         candlestick_scanner, "_pattern",
+
+FILE: DISCOVERY_1H/rdx/audit/pre_install_20261228T173551Z.txt
+SHA256: a88f66ed51a96654d805b4a710fe2676ed8a540ebaee3c7d4f64938efade1c39
+1037: [PROVIDER_REF] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/candlestick_scanner.py: market_data_hub
+1057: [PROVIDER_REF] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/tests/test_candlestick_scanner.py: market_data_hub
+
+FILE: DISCOVERY_1H/docs/graphic-output/README.md
+SHA256: 9f0c64e74b75f66996ec5f0d775afb99dbc33d994f27c655bc307fb60051c52b
+168: secondario, mai come criterio che soppianta un pattern candlestick forte.
+209:   testa e spalle rispetto alla figura candlestick individuata.
+216: - Test di ranking: priorità candlestick prima delle figure classiche.
+
+FILE: DISCOVERY_1H/data/FRATTAB/SCHEMA.md
+SHA256: a018af46ec2aa6c97ac9c525370d6976d54b1f0c12e3006f1433454762e001ff
+16: - Pattern: candlestick single/multi-bar, gap/session discontinuities, false-break candidates.
+
+FILE: DISCOVERY_1H/data/top_registry/decisions/2026/12/04/20261204T211301-b2937a5a.json
+SHA256: 83369aba4bd2bb79220f7e3789ac9d5405bd13aa2b5143a36f37726f45550d43
+1: {"candidate_count":33,"candidates":[{"entry_reference":null,"exclusion_reason":"consenso insufficiente: meno di due famiglie indipendenti o direzioni discordanti","families":["fake"],"independent_confirmations":1,"reference_price":null,"ris
+
+FILE: DISCOVERY_1H/assets/animation/routines/newspaper_closeup.py
+SHA256: a8116cc7443171507b3cbc7ed3a8deb0da02da844d0014c1f5c6645fce58177a
+65:             draw.rounded_rectangle((24, 20, width - 24, height - 20),
+80:             shadow_draw.rounded_rectangle(
+
+FILE: DISCOVERY_1H/.github/workflows/candle-m1-quality.yml
+SHA256: 9719eb51a061c2c459ef8227ced386ed4449e74ed7f74be8071a3af271fb4bb3
+52:         run: python -m pip install --upgrade pip pytest numpy pandas matplotlib cairosvg Pillow
+
+FILE: DISCOVERY_1H/.github/workflows/chart-layout-raster.yml
+SHA256: 6d0b84309177c3f01b7169cbd0db1218865df8cb0b4773cc7ea45b9c12e93444
+32:           python -m pip install pytest matplotlib numpy cairosvg Pillow
+
+FILE: rdx/audit/pre_install_20261228T173551Z.txt
+SHA256: a88f66ed51a96654d805b4a710fe2676ed8a540ebaee3c7d4f64938efade1c39
+1037: [PROVIDER_REF] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/candlestick_scanner.py: market_data_hub
+1057: [PROVIDER_REF] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/tests/test_candlestick_scanner.py: market_data_hub
+
+FILE: docs/graphic-output/README.md
+SHA256: 9f0c64e74b75f66996ec5f0d775afb99dbc33d994f27c655bc307fb60051c52b
+168: secondario, mai come criterio che soppianta un pattern candlestick forte.
+209:   testa e spalle rispetto alla figura candlestick individuata.
+216: - Test di ranking: priorità candlestick prima delle figure classiche.
+
+FILE: data/FRATTAB/SCHEMA.md
+SHA256: a018af46ec2aa6c97ac9c525370d6976d54b1f0c12e3006f1433454762e001ff
+16: - Pattern: candlestick single/multi-bar, gap/session discontinuities, false-break candidates.
+
+FILE: data/top_registry/decisions/2026/12/04/20261204T211301-b2937a5a.json
+SHA256: 83369aba4bd2bb79220f7e3789ac9d5405bd13aa2b5143a36f37726f45550d43
+1: {"candidate_count":33,"candidates":[{"entry_reference":null,"exclusion_reason":"consenso insufficiente: meno di due famiglie indipendenti o direzioni discordanti","families":["fake"],"independent_confirmations":1,"reference_price":null,"ris
+
+FILE: assets/animation/routines/newspaper_closeup.py
+SHA256: a8116cc7443171507b3cbc7ed3a8deb0da02da844d0014c1f5c6645fce58177a
+65:             draw.rounded_rectangle((24, 20, width - 24, height - 20),
+80:             shadow_draw.rounded_rectangle(
+
+FILE: .github/workflows/candle-m1-quality.yml
+SHA256: 9719eb51a061c2c459ef8227ced386ed4449e74ed7f74be8071a3af271fb4bb3
+52:         run: python -m pip install --upgrade pip pytest numpy pandas matplotlib cairosvg Pillow
+
+FILE: .github/workflows/chart-layout-raster.yml
+SHA256: 6d0b84309177c3f01b7169cbd0db1218865df8cb0b4773cc7ea45b9c12e93444
+32:           python -m pip install pytest matplotlib numpy cairosvg Pillow
+
+TOTALE CORRISPONDENZE: 279
+
+===========================================================================
+STAGE E MEDIA SETTIMANALE
+
+FILE: AUDIT_FVG_STAGE_BUSINESS.py
+SHA256: 057769ff6e729f79bbc683db561b9d9e89d77ec08638b73d42743ba9c3c007d9
+26:         r"stage[\s_-]*analysis|weinstein|"
+97:     output += ["", "=" * 75, "STATO MODULO WEINSTEIN"]
+99:     target = ROOT / "business_stage_analysis.py"
+
+TOTALE CORRISPONDENZE: 3
+
+===========================================================================
+STATO MODULO WEINSTEIN
+NON INSTALLATO
+
+FINE AUDIT
+NESSUN FILE SORGENTE MODIFICATO

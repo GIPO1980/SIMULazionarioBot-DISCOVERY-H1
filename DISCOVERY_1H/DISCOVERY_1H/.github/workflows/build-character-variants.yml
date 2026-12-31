@@ -1,0 +1,71 @@
+name: Build character zoom variants
+
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+
+# Variant builds are review artifacts only; superseded builds may be cancelled.
+concurrency:
+  group: character-variant-review-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip pillow requests
+      - name: Generate variants
+        run: python tools/build_character_variants.py
+      - name: Validate images and build contact sheet
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image, ImageOps, ImageDraw
+          root = Path("tools/variants")
+          files = sorted(root.glob("*/*.jpg")) + sorted(root.glob("*/*.jpeg"))
+          assert len(files) == 28, f"Expected 28 images from approved references, found {len(files)}"
+          expected = {"DONROPLI_IVO", "ELENA_ARUTTOB", "ERMAO_VONTRY", "GEORGE_COLOMBO", "GIPO", "STEFAN_INHO", "LA_TRANFA_DI_SPADE"}
+          folders = {p.name for p in root.iterdir() if p.is_dir()}
+          assert folders == expected, f"Character folders mismatch: {folders}"
+          thumbs = []
+          for path in files:
+              with Image.open(path) as im:
+                  im.verify()
+              with Image.open(path) as im:
+                  im = im.convert("RGB")
+                  assert im.width > 0 and im.height > 0, path
+                  thumb = ImageOps.contain(im, (320, 240))
+                  tile = Image.new("RGB", (340, 280), "white")
+                  tile.paste(thumb, ((340-thumb.width)//2, 8))
+                  ImageDraw.Draw(tile).text((8, 252), path.parent.name + " / " + path.stem, fill="black")
+                  thumbs.append(tile)
+          cols = 4
+          rows = (len(thumbs) + cols - 1) // cols
+          sheet = Image.new("RGB", (cols*340, rows*280), "#dddddd")
+          for i, tile in enumerate(thumbs):
+              sheet.paste(tile, ((i % cols)*340, (i // cols)*280))
+          Path("tools/variants").mkdir(exist_ok=True)
+          sheet.save("tools/variants/CONTACT_SHEET.jpg", quality=90)
+          print(f"PASS: {len(files)} readable images across {len(folders)} approved-reference characters; Fernan is withheld pending the approved first-layout master.")
+          PY
+      - name: Package output
+        run: |
+          cd tools
+          zip -qr character-variants.zip variants
+      - name: Upload generated images
+        uses: actions/upload-artifact@v4
+        with:
+          name: simulazionario-character-variants
+          path: |
+            tools/character-variants.zip
+            tools/variants/CONTACT_SHEET.jpg
+          if-no-files-found: error
+          retention-days: 1
